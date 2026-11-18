@@ -2,15 +2,110 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-ink font-sans text-base antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-navy;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    @apply bg-mustard text-ink;
+  }
+  a, button, summary, input, select, textarea {
+    @apply outline-none;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #1B2E4B;
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  .bg-navy a:focus-visible,
+  .bg-navy button:focus-visible,
+  .bg-navy:is(a, button):focus-visible {
+    outline-color: #E9B949;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 font-semibold text-lg leading-tight no-underline transition duration-200 active:scale-[0.98];
+    min-height: 52px;
+  }
+  .btn-primary {
+    @apply btn bg-navy text-white hover:bg-[#13213a];
+  }
+  .btn-whatsapp {
+    @apply btn text-white hover:bg-[#17603c];
+    background-color: #1F7A4D; /* 5.3:1 con texto blanco */
+  }
+  .btn-ghost {
+    @apply btn border-2 border-navy bg-transparent text-navy hover:bg-navy hover:text-white;
+  }
+  .btn-light {
+    @apply btn bg-white text-navy hover:bg-sand;
+  }
+
+  .card {
+    @apply rounded-3xl bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .eyebrow {
+    @apply inline-block font-semibold uppercase tracking-[0.14em] text-sm text-muted;
+  }
+
+  .link {
+    @apply font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 hover:decoration-navy;
+  }
+
+  /* Recorte orgánico para fotos */
+  .blob {
+    border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%;
+    overflow: hidden;
+  }
+  .blob-alt {
+    border-radius: 44% 56% 62% 38% / 52% 40% 60% 48%;
+    overflow: hidden;
+  }
+
+  .field-label {
+    @apply mb-2 block font-semibold text-ink;
+  }
+  .field {
+    @apply block w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/70 focus:border-navy focus:ring-4 focus:ring-mustard/40;
+    min-height: 52px;
+  }
+  .field-error {
+    @apply mt-2 text-base font-semibold text-error;
+  }
+
+  .icon {
+    @apply inline-block h-6 w-6 shrink-0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
 @layer utilities {
-  .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
-  }
-  .editorial-shadow {
-    box-shadow: 0 24px 32px -12px rgba(27, 27, 31, 0.04);
-  }
   .border-error {
-    border-color: #ba1a1a !important;
+    border-color: #B42318 !important;
   }
   button:disabled {
     opacity: 0.7;

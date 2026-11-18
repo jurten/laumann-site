@@ -32,8 +32,8 @@
 
   function showFormMessage(message, isError = false) {
     formMessage.textContent = message;
-    formMessage.classList.remove("hidden", "text-error", "text-primary-container");
-    formMessage.classList.add(isError ? "text-error" : "text-primary-container");
+    formMessage.classList.remove("hidden", "text-error", "text-navy");
+    formMessage.classList.add(isError ? "text-error" : "text-navy");
   }
 
   // ===== FORM SUBMIT =====
