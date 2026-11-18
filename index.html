@@ -21,11 +21,11 @@
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
 <meta property="og:image:alt" content="María Angélica Laumann, abogada previsional">
-<meta name="theme-color" content="#FAF6EF">
+<meta name="theme-color" content="#fbf8fe">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&amp;family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <!-- Sin "address" a propósito: la profesional atiende en su domicilio particular y no divulga la dirección. -->
 <script type="application/ld+json">
@@ -109,12 +109,12 @@
 <!-- PENDIENTE: validar con la abogada todas las respuestas de preguntas frecuentes (también las de este JSON-LD). La pregunta de costos no se incluye en el JSON-LD hasta tener la respuesta confirmada. -->
 </head>
 <body>
-<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-white">Saltar al contenido</a>
+<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-navy focus:px-5 focus:py-3 focus:text-white">Saltar al contenido</a>
 
 <!-- ================= NAV ================= -->
-<header class="sticky top-0 z-50 border-b border-line bg-cream/95 backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur">
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Principal">
-    <a href="/" class="font-display text-2xl font-semibold text-navy">Laumann &amp; Asociados</a>
+    <a href="/" class="font-display text-2xl italic text-navy">Laumann &amp; Asociados</a>
 
     <div class="hidden items-center gap-7 lg:flex">
       <a href="#servicios" class="inline-flex min-h-[44px] items-center font-semibold text-ink hover:text-navy hover:underline underline-offset-4">Servicios</a>
@@ -131,16 +131,16 @@
       </a>
     </div>
 
-    <button id="menu-btn" type="button" class="inline-flex h-12 w-12 items-center justify-center rounded-full text-navy hover:bg-sand lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <button id="menu-btn" type="button" class="inline-flex h-12 w-12 items-center justify-center rounded-md text-navy hover:bg-mist lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="icon h-7 w-7" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </nav>
 </header>
 
-<div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 lg:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
+<div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-canvas opacity-0 pointer-events-none invisible transition-opacity duration-300 lg:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="flex items-center justify-between px-4 py-3 sm:px-6">
-    <span class="font-display text-2xl font-semibold text-navy">Laumann &amp; Asociados</span>
-    <button id="close-menu-btn" type="button" class="inline-flex h-12 w-12 items-center justify-center rounded-full text-navy hover:bg-sand" aria-label="Cerrar menú">
+    <span class="font-display text-2xl italic text-navy">Laumann &amp; Asociados</span>
+    <button id="close-menu-btn" type="button" class="inline-flex h-12 w-12 items-center justify-center rounded-md text-navy hover:bg-mist" aria-label="Cerrar menú">
       <svg class="icon h-7 w-7" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
@@ -161,47 +161,45 @@
 
 <!-- ================= HERO ================= -->
 <section class="relative overflow-hidden">
-  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:px-8 lg:pb-24">
+  <div class="absolute inset-y-0 right-0 hidden w-[42%] rounded-l-[10rem] bg-mist lg:block" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:px-8 lg:pb-24">
     <div>
       <p class="eyebrow">Abogada previsional · La Plata</p>
-      <h1 class="mt-4 text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">Jubilarse no tiene por qué ser complicado</h1>
+      <h1 class="mt-4 text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl">Jubilarse no tiene por qué <span class="italic">ser complicado</span></h1>
       <p class="mt-6 max-w-xl text-xl text-muted">Soy María Angélica Laumann. Hace más de 30 años acompaño a personas como vos en sus trámites de jubilación, pensión y reclamos ante ANSES. Contame qué te pasa y lo vemos juntos.</p>
 
       <h2 class="mt-10 font-sans text-lg font-bold text-ink">¿En qué situación estás?</h2>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-        <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="me quiero jubilar" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Me quiero jubilar <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
-        <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="falleció mi pareja o un familiar y quiero saber si me corresponde una pensión" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Falleció mi pareja o un familiar <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
-        <li><a href="#consulta" data-tramite="Reajustes" data-situacion="creo que cobro menos de lo que me corresponde" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Cobro menos de lo que me corresponde <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
-        <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="me negaron una cobertura médica" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Me negaron una cobertura médica <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
-        <li class="sm:col-span-2"><a href="#consulta" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Necesito iniciar una sucesión <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
+        <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="me quiero jubilar" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-lg border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Me quiero jubilar <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
+        <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="falleció mi pareja o un familiar y quiero saber si me corresponde una pensión" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-lg border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Falleció mi pareja o un familiar <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
+        <li><a href="#consulta" data-tramite="Reajustes" data-situacion="creo que cobro menos de lo que me corresponde" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-lg border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Cobro menos de lo que me corresponde <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
+        <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="me negaron una cobertura médica" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-lg border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Me negaron una cobertura médica <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
+        <li class="sm:col-span-2"><a href="#consulta" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión" class="group flex min-h-[56px] items-center justify-between gap-3 rounded-lg border-2 border-line bg-white px-5 py-3 font-semibold text-navy transition hover:border-navy">Necesito iniciar una sucesión <span aria-hidden="true" class="transition group-hover:translate-x-1">→</span></a></li>
       </ul>
     </div>
 
-    <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-      <!-- Manchas decorativas -->
-      <svg class="absolute -right-6 -top-8 w-[85%] text-mustard" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M152 40c22 20 34 52 26 82-8 31-36 58-69 64-33 6-70-10-88-38S2 82 20 56 66 14 96 12c22-2 41 10 56 28z"/></svg>
-      <svg class="absolute -bottom-6 -left-6 w-36 text-sage" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M150 46c20 24 26 60 10 88s-54 50-88 42S8 130 12 94 46 26 80 18s50 4 70 28z"/></svg>
-      <svg class="absolute right-2 bottom-10 w-10 text-navy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="currentColor"/></svg>
+    <div class="relative mx-auto w-full max-w-md pr-4 pt-4 lg:max-w-[30rem]">
+      <div class="absolute bottom-4 left-4 right-0 top-0 rounded-2xl border border-navy/15" aria-hidden="true"></div>
       <!-- PENDIENTE: fotos adicionales de María (de cuerpo entero, trabajando) para variar las imágenes -->
-      <img src="/maria-laumann.webp" srcset="/maria-laumann-480.webp 480w, /maria-laumann.webp 1024w" sizes="(min-width: 1024px) 40vw, 90vw" width="1024" height="1024" alt="María Angélica Laumann, abogada previsional, sonriendo" class="blob relative aspect-square w-full object-cover" fetchpriority="high">
+      <img src="/maria-laumann.webp" srcset="/maria-laumann-480.webp 480w, /maria-laumann.webp 1024w" sizes="(min-width: 1024px) 40vw, 90vw" width="1024" height="1024" alt="María Angélica Laumann, abogada previsional, sonriendo" class="relative aspect-[4/5] w-full rounded-2xl object-cover object-[50%_25%] shadow-editorial" fetchpriority="high">
     </div>
   </div>
 </section>
 
 <!-- ================= CONFIANZA ================= -->
-<section aria-label="Por qué confiar" class="border-y border-line bg-sand/60">
+<section aria-label="Por qué confiar" class="border-y border-line/60 bg-mist">
   <ul class="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3 lg:px-8">
     <li class="flex items-center gap-4">
-      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-navy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-light text-navy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
       <p><strong class="block text-ink">Más de 30 años</strong><span class="text-muted">dedicada al derecho previsional</span></p>
     </li>
     <li class="flex items-center gap-4">
-      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-navy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span>
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-light text-navy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span>
       <!-- PENDIENTE: matrícula profesional (tomo, folio y colegio) -->
       <p><strong class="block text-ink">Abogada matriculada</strong><span class="text-muted">Matrícula [PENDIENTE: tomo/folio y Colegio]</span></p>
     </li>
     <li class="flex items-center gap-4">
-      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-navy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-light text-navy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
       <!-- PENDIENTE: confirmar si hay atención virtual (videollamada) -->
       <p><strong class="block text-ink">Atención presencial con turno</strong><span class="text-muted">y virtual [PENDIENTE: confirmar atención virtual]</span></p>
     </li>
@@ -213,60 +211,56 @@
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="max-w-2xl">
       <p class="eyebrow">Servicios</p>
-      <h2 class="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">¿En qué te puedo ayudar?</h2>
+      <h2 class="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">¿En qué te puedo <span class="italic">ayudar</span>?</h2>
       <p class="mt-4 text-xl text-muted">Elegí el tema y dejame tu consulta. Te respondo personalmente.</p>
     </div>
 
     <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       <li>
         <a href="#consulta" data-tramite="Jubilaciones" class="card group flex h-full flex-col overflow-hidden">
-          <div class="relative flex h-40 items-center justify-center bg-sand" aria-hidden="true">
-            <svg class="absolute h-32 w-32 text-mustard" viewBox="0 0 200 200"><path fill="currentColor" d="M152 40c22 20 34 52 26 82-8 31-36 58-69 64-33 6-70-10-88-38S2 82 20 56 66 14 96 12c22-2 41 10 56 28z"/></svg>
-            <svg class="icon relative h-12 w-12 text-navy" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>
+          <div class="px-6 pt-6" aria-hidden="true">
+            <span class="flex h-14 w-14 items-center justify-center rounded-lg bg-sky-light text-navy"><svg class="icon h-7 w-7" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span>
           </div>
-          <div class="flex flex-1 flex-col p-6">
+          <div class="flex flex-1 flex-col px-6 pb-6 pt-5">
             <h3 class="text-2xl font-semibold">Jubilaciones y pensiones</h3>
             <p class="mt-2 flex-1 text-muted">Inicio tu jubilación o tu pensión por fallecimiento y la sigo hasta que cobres.</p>
-            <span class="mt-5 font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 group-hover:decoration-navy">Consultar sobre esto →</span>
+            <span class="mt-5 font-semibold text-navy underline decoration-steel decoration-2 underline-offset-4 group-hover:decoration-navy">Consultar sobre esto →</span>
           </div>
         </a>
       </li>
       <li>
         <a href="#consulta" data-tramite="Reajustes" class="card group flex h-full flex-col overflow-hidden">
-          <div class="relative flex h-40 items-center justify-center bg-sage" aria-hidden="true">
-            <svg class="absolute h-32 w-32 text-white" viewBox="0 0 200 200"><path fill="currentColor" d="M150 46c20 24 26 60 10 88s-54 50-88 42S8 130 12 94 46 26 80 18s50 4 70 28z"/></svg>
-            <svg class="icon relative h-12 w-12 text-navy" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+          <div class="px-6 pt-6" aria-hidden="true">
+            <span class="flex h-14 w-14 items-center justify-center rounded-lg bg-sky-light text-navy"><svg class="icon h-7 w-7" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
           </div>
-          <div class="flex flex-1 flex-col p-6">
+          <div class="flex flex-1 flex-col px-6 pb-6 pt-5">
             <h3 class="text-2xl font-semibold">Reajustes de haberes</h3>
             <p class="mt-2 flex-1 text-muted">Reviso si tu haber está bien calculado y reclamo la diferencia si corresponde.</p>
-            <span class="mt-5 font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 group-hover:decoration-navy">Consultar sobre esto →</span>
+            <span class="mt-5 font-semibold text-navy underline decoration-steel decoration-2 underline-offset-4 group-hover:decoration-navy">Consultar sobre esto →</span>
           </div>
         </a>
       </li>
       <li>
         <a href="#consulta" data-tramite="Amparos de Salud" class="card group flex h-full flex-col overflow-hidden">
-          <div class="relative flex h-40 items-center justify-center bg-sand" aria-hidden="true">
-            <svg class="absolute h-32 w-32 text-white" viewBox="0 0 200 200"><path fill="currentColor" d="M44 30c30-22 82-20 112 6s32 74 10 104-70 50-104 38S6 128 8 94s6-42 36-64z"/></svg>
-            <svg class="icon relative h-12 w-12 text-navy" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M12 11v5M9.5 13.5h5"/></svg>
+          <div class="px-6 pt-6" aria-hidden="true">
+            <span class="flex h-14 w-14 items-center justify-center rounded-lg bg-sky-light text-navy"><svg class="icon h-7 w-7" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M12 11v5M9.5 13.5h5"/></svg></span>
           </div>
-          <div class="flex flex-1 flex-col p-6">
+          <div class="flex flex-1 flex-col px-6 pb-6 pt-5">
             <h3 class="text-2xl font-semibold">Amparos de salud</h3>
             <p class="mt-2 flex-1 text-muted">Si tu obra social o prepaga te niega un tratamiento, actuamos rápido.</p>
-            <span class="mt-5 font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 group-hover:decoration-navy">Consultar sobre esto →</span>
+            <span class="mt-5 font-semibold text-navy underline decoration-steel decoration-2 underline-offset-4 group-hover:decoration-navy">Consultar sobre esto →</span>
           </div>
         </a>
       </li>
       <li>
         <a href="#consulta" data-tramite="Sucesiones" class="card group flex h-full flex-col overflow-hidden">
-          <div class="relative flex h-40 items-center justify-center bg-sage" aria-hidden="true">
-            <svg class="absolute h-32 w-32 text-mustard" viewBox="0 0 200 200"><path fill="currentColor" d="M150 46c20 24 26 60 10 88s-54 50-88 42S8 130 12 94 46 26 80 18s50 4 70 28z"/></svg>
-            <svg class="icon relative h-12 w-12 text-navy" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg>
+          <div class="px-6 pt-6" aria-hidden="true">
+            <span class="flex h-14 w-14 items-center justify-center rounded-lg bg-sky-light text-navy"><svg class="icon h-7 w-7" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></svg></span>
           </div>
-          <div class="flex flex-1 flex-col p-6">
+          <div class="flex flex-1 flex-col px-6 pb-6 pt-5">
             <h3 class="text-2xl font-semibold">Sucesiones</h3>
             <p class="mt-2 flex-1 text-muted">Te acompaño en la sucesión de un familiar, con paciencia y sin conflictos innecesarios.</p>
-            <span class="mt-5 font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 group-hover:decoration-navy">Consultar sobre esto →</span>
+            <span class="mt-5 font-semibold text-navy underline decoration-steel decoration-2 underline-offset-4 group-hover:decoration-navy">Consultar sobre esto →</span>
           </div>
         </a>
       </li>
@@ -276,18 +270,16 @@
 
 <!-- ================= A UN MENSAJE ================= -->
 <section id="contacto" class="scroll-mt-24 px-4 sm:px-6 lg:px-8">
-  <div class="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-navy px-6 py-12 text-white sm:px-12 lg:py-16">
-    <svg class="absolute -right-16 -top-16 w-72 text-white/5" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M152 40c22 20 34 52 26 82-8 31-36 58-69 64-33 6-70-10-88-38S2 82 20 56 66 14 96 12c22-2 41 10 56 28z"/></svg>
+  <div class="relative mx-auto max-w-5xl overflow-hidden rounded-2xl bg-navy px-6 py-12 text-white sm:px-12 lg:py-16">
     <div class="relative grid items-center gap-10 md:grid-cols-[auto_1fr]">
       <div class="relative mx-auto w-40 sm:w-48">
-        <svg class="absolute -inset-3 text-mustard" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M150 46c20 24 26 60 10 88s-54 50-88 42S8 130 12 94 46 26 80 18s50 4 70 28z"/></svg>
-        <img src="/maria-laumann-480.webp" width="480" height="480" alt="" loading="lazy" decoding="async" class="blob-alt relative aspect-square w-full object-cover">
+        <img src="/maria-laumann-480.webp" width="480" height="480" alt="" loading="lazy" decoding="async" class="relative aspect-square w-full rounded-xl object-cover ring-1 ring-white/20">
       </div>
       <div>
-        <h2 class="text-3xl font-semibold text-white sm:text-4xl">Estoy a un mensaje de distancia</h2>
+        <h2 class="text-3xl font-semibold text-white sm:text-4xl">Estoy a un mensaje <span class="italic">de distancia</span></h2>
         <p class="mt-4 text-xl text-white/90">No hace falta que sepas cómo se llama tu trámite. Escribime o llamame, contame tu situación y te digo por dónde empezar.</p>
-        <p id="status-indicator" class="mt-5 inline-flex items-center gap-3 rounded-full bg-white/10 px-4 py-2 font-semibold" aria-live="polite">
-          <span id="status-dot" class="h-3 w-3 rounded-full bg-mustard" aria-hidden="true"></span>
+        <p id="status-indicator" class="mt-5 inline-flex items-center gap-3 rounded-md bg-white/10 px-4 py-2 font-semibold" aria-live="polite">
+          <span id="status-dot" class="h-3 w-3 rounded-full bg-sky" aria-hidden="true"></span>
           <span id="status-text">Lunes a viernes de 9 a 16 hs</span>
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -312,22 +304,22 @@
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="max-w-2xl">
       <p class="eyebrow">Cómo trabajo</p>
-      <h2 class="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">Tres pasos, sin vueltas</h2>
+      <h2 class="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">Tres pasos, <span class="italic">sin vueltas</span></h2>
       <p class="mt-4 text-xl text-muted">Cada caso es distinto, pero la forma de trabajar es siempre la misma: clara, cercana y con vos al tanto de todo.</p>
     </div>
     <ol class="mt-12 grid gap-6 md:grid-cols-3">
-      <li class="rounded-3xl bg-white p-8 shadow-soft">
-        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-mustard font-display text-2xl font-semibold text-ink" aria-hidden="true">1</span>
+      <li class="rounded-xl border border-line/60 bg-white p-8 shadow-editorial">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-navy font-display text-2xl text-white" aria-hidden="true">1</span>
         <h3 class="mt-6 text-2xl font-semibold">Consulta inicial</h3>
         <p class="mt-3 text-muted">Me contás tu situación y miro tu documentación. Te explico con palabras simples qué se puede hacer y qué no.</p>
       </li>
-      <li class="rounded-3xl bg-white p-8 shadow-soft">
-        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-mustard font-display text-2xl font-semibold text-ink" aria-hidden="true">2</span>
+      <li class="rounded-xl border border-line/60 bg-white p-8 shadow-editorial">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-navy font-display text-2xl text-white" aria-hidden="true">2</span>
         <h3 class="mt-6 text-2xl font-semibold">Plan de trabajo</h3>
         <p class="mt-3 text-muted">Armo el camino a seguir y te digo qué papeles hacen falta. Si algo falta, te ayudo a conseguirlo.</p>
       </li>
-      <li class="rounded-3xl bg-white p-8 shadow-soft">
-        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-mustard font-display text-2xl font-semibold text-ink" aria-hidden="true">3</span>
+      <li class="rounded-xl border border-line/60 bg-white p-8 shadow-editorial">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-navy font-display text-2xl text-white" aria-hidden="true">3</span>
         <h3 class="mt-6 text-2xl font-semibold">Gestión y seguimiento</h3>
         <p class="mt-3 text-muted">Presento el trámite o la demanda y lo sigo de cerca. Te aviso cada novedad hasta que se resuelva.</p>
       </li>
@@ -336,11 +328,11 @@
 </section>
 
 <!-- ================= SOBRE MÍ ================= -->
-<section id="sobre-mi" class="scroll-mt-24 bg-sage py-20 lg:py-28">
+<section id="sobre-mi" class="scroll-mt-24 overflow-hidden bg-mist py-20 lg:py-28">
   <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[1fr_1.3fr] lg:px-8">
-    <div class="relative mx-auto w-full max-w-sm">
-      <svg class="absolute -bottom-6 -right-6 w-[80%] text-sand" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M44 30c30-22 82-20 112 6s32 74 10 104-70 50-104 38S6 128 8 94s6-42 36-64z"/></svg>
-      <img src="/maria-laumann.webp" srcset="/maria-laumann-480.webp 480w, /maria-laumann.webp 1024w" sizes="(min-width: 768px) 384px, 90vw" width="1024" height="1024" alt="Retrato de María Angélica Laumann" loading="lazy" decoding="async" class="blob-alt relative aspect-square w-full object-cover">
+    <div class="relative mx-auto w-full max-w-sm pr-4 pt-4">
+      <div class="absolute bottom-4 left-4 right-0 top-0 rounded-2xl border border-navy/15" aria-hidden="true"></div>
+      <img src="/maria-laumann.webp" srcset="/maria-laumann-480.webp 480w, /maria-laumann.webp 1024w" sizes="(min-width: 768px) 384px, 90vw" width="1024" height="1024" alt="Retrato de María Angélica Laumann" loading="lazy" decoding="async" class="relative aspect-[4/5] w-full rounded-2xl object-cover object-[50%_25%] shadow-editorial">
     </div>
     <div>
       <p class="eyebrow">Sobre mí</p>
@@ -360,42 +352,42 @@
 <section id="preguntas" class="scroll-mt-24 py-20 lg:py-28">
   <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
     <p class="eyebrow">Preguntas frecuentes</p>
-    <h2 class="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">Lo que más me preguntan</h2>
+    <h2 class="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">Lo que más me <span class="italic">preguntan</span></h2>
     <p class="mt-4 text-lg text-muted">Respuestas generales para orientarte. Cada caso necesita un análisis propio. [PENDIENTE: validar respuestas con la abogada]</p>
     <!-- PENDIENTE: validar con la abogada todas las respuestas; reemplazar por preguntas frecuentes reales si las hay -->
-    <div class="mt-10 divide-y-2 divide-line rounded-3xl border-2 border-line bg-white">
+    <div class="mt-10 divide-y divide-line rounded-xl border border-line bg-white shadow-editorial">
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿A qué edad me puedo jubilar?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿A qué edad me puedo jubilar?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
         <p class="px-4 pb-4 text-ink">En el régimen general, las mujeres pueden jubilarse a partir de los 60 años y los varones a partir de los 65, con 30 años de aportes. Hay regímenes especiales (docentes, investigadores, tareas insalubres, entre otros) con requisitos distintos. Conviene revisar tu historia laboral antes de iniciar el trámite.</p>
       </details>
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">No llego a los 30 años de aportes. ¿Puedo jubilarme igual?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">No llego a los 30 años de aportes. ¿Puedo jubilarme igual?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
         <!-- PENDIENTE: validar con la abogada (vigencia actual de moratorias) -->
         <p class="px-4 pb-4 text-ink">Depende de tu caso y de la normativa vigente al momento de consultar. A lo largo de los años existieron moratorias para completar aportes faltantes, y también hay otras alternativas, como el reconocimiento de servicios no registrados o la Pensión Universal para el Adulto Mayor (PUAM). Revisamos juntos qué opción te conviene.</p>
       </details>
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">Falleció mi pareja. ¿Me corresponde una pensión?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">Falleció mi pareja. ¿Me corresponde una pensión?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
         <p class="px-4 pb-4 text-ink">En general, el cónyuge o conviviente de una persona jubilada o que estaba aportando puede pedir pensión por fallecimiento; también pueden corresponderles a hijas e hijos menores o con discapacidad. En el caso de convivientes se pide acreditar un tiempo mínimo de convivencia. Te ayudo a reunir la documentación y a presentar el pedido.</p>
       </details>
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">Creo que cobro menos de lo que me corresponde. ¿Qué puedo hacer?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">Creo que cobro menos de lo que me corresponde. ¿Qué puedo hacer?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
         <p class="px-4 pb-4 text-ink">Si tu haber se calculó mal o no se actualizó correctamente, se puede pedir un reajuste. Primero se hace un reclamo administrativo y, si no prospera, se puede iniciar una demanda judicial. Antes de empezar reviso tus recibos y tu historia laboral para decirte si vale la pena reclamar.</p>
       </details>
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Qué documentación tengo que llevar a la primera consulta?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Qué documentación tengo que llevar a la primera consulta?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
         <p class="px-4 pb-4 text-ink">Con tu DNI y número de CUIL alcanza para empezar. Si los tenés a mano, sumá tus últimos recibos de haberes, tu historia laboral de Mi ANSES, certificados de trabajo y, en caso de una pensión, la partida de defunción y la de matrimonio o la prueba de convivencia.</p>
       </details>
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Cuánto cuesta la consulta?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Cuánto cuesta la consulta?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
         <!-- PENDIENTE: costo y modalidad de la primera consulta y de los honorarios -->
         <p class="px-4 pb-4 text-ink">Antes de empezar cualquier trámite te explico con claridad cuáles son los honorarios, para que no haya sorpresas. [PENDIENTE: indicar si la primera consulta tiene costo y cómo se cobran los honorarios]</p>
       </details>
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Cuánto tarda un trámite?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Cuánto tarda un trámite?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
         <p class="px-4 pb-4 text-ink">Cada caso es distinto. Un trámite administrativo ante ANSES puede resolverse en algunos meses, mientras que un juicio de reajuste o un amparo tiene otros tiempos. En la primera charla te doy una idea realista de los plazos según tu situación.</p>
       </details>
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Tengo que ir en persona?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-md px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Tengo que ir en persona?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
         <p class="px-4 pb-4 text-ink">No hace falta para empezar: podés escribirme por WhatsApp, llamarme o completar el formulario de esta página. La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs, en La Plata. La dirección se comparte al confirmar el turno.</p>
       </details>
     </div>
@@ -403,11 +395,11 @@
 </section>
 
 <!-- ================= FORMULARIO ================= -->
-<section id="consulta" class="scroll-mt-24 bg-sand/60 py-20 lg:py-28">
+<section id="consulta" class="scroll-mt-24 bg-fog py-20 lg:py-28">
   <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8">
     <div>
       <p class="eyebrow">Dejame tu consulta</p>
-      <h2 class="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">Contame qué necesitás</h2>
+      <h2 class="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">Contame qué <span class="italic">necesitás</span></h2>
       <p class="mt-4 text-xl text-muted">Completá tus datos y te respondo personalmente. Si preferís, también podés escribirme por WhatsApp.</p>
       <ul class="mt-8 space-y-5">
         <li class="flex items-start gap-4">
@@ -430,7 +422,7 @@
       </ul>
     </div>
 
-    <div class="rounded-3xl bg-white p-6 shadow-soft sm:p-10">
+    <div class="rounded-xl border border-line/60 bg-white p-6 shadow-editorial sm:p-10">
       <form id="contact-form" class="space-y-6" novalidate>
         <div class="hidden" aria-hidden="true">
           <label for="company">No completar este campo</label>
@@ -493,7 +485,7 @@
 <footer class="bg-navy text-white">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
     <div>
-      <p class="font-display text-2xl font-semibold">Laumann &amp; Asociados</p>
+      <p class="font-display text-2xl italic">Laumann &amp; Asociados</p>
       <p class="mt-3 text-white/90">María Angélica Laumann<br>Abogada previsional · La Plata</p>
       <!-- PENDIENTE: matrícula profesional -->
       <p class="mt-3 text-white/90">Matrícula [PENDIENTE]</p>
