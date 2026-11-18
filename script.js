@@ -185,9 +185,9 @@
       }
 
       if (!telefonoValue && !emailValue) {
-        fail(telefono, telefonoError, "Dejame un teléfono o un email para poder responderte.");
+        fail(telefono, telefonoError, "Dejame un WhatsApp o un email para poder responderte.");
       } else if (telefonoValue && !phoneRegex.test(telefonoValue)) {
-        fail(telefono, telefonoError, "Revisá el teléfono. Ejemplo: 221 123 4567");
+        fail(telefono, telefonoError, "Revisá el número. Ejemplo: 221 123 4567");
       }
 
       if (emailValue && !emailRegex.test(emailValue)) {

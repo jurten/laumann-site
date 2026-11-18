@@ -94,7 +94,7 @@ export async function onRequestPost(context) {
         html: `
           <h2>Nueva consulta desde la web</h2>
           <p><strong>Nombre:</strong> ${escapeHtml(nombre)}</p>
-          <p><strong>Teléfono:</strong> ${escapeHtml(cleanTelefono) || "No proporcionado"}</p>
+          <p><strong>WhatsApp:</strong> ${escapeHtml(cleanTelefono) || "No proporcionado"}</p>
           <p><strong>Email:</strong> ${escapeHtml(cleanEmail) || "No proporcionado"}</p>
           <p><strong>Trámite:</strong> ${escapeHtml(tramite)}</p>
           <p><strong>Situación:</strong><br>
