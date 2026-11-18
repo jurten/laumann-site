@@ -27,17 +27,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&amp;family=Manrope:wght@400..800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<!-- Sin "address" a propósito: la profesional atiende en su domicilio particular y no divulga la dirección. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LegalService",
+  "@id": "https://laumannasociados.com.ar/#estudio",
   "name": "Laumann & Asociados",
+  "alternateName": "María Angélica Laumann, abogada previsional",
+  "description": "Abogada previsional en La Plata con más de 30 años de trayectoria: jubilaciones, pensiones, reajustes de haberes, amparos de salud y sucesiones.",
+  "url": "https://laumannasociados.com.ar/",
+  "image": "https://laumannasociados.com.ar/maria-laumann.jpg",
+  "logo": "https://laumannasociados.com.ar/favicon.png",
+  "telephone": "+54 9 221 525-0538",
+  "email": "malaumann@gmail.com",
+  "openingHours": "Mo-Fr 09:00-16:00",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "09:00",
+    "closes": "16:00"
+  }],
+  "areaServed": [
+    { "@type": "City", "name": "La Plata" },
+    { "@type": "State", "name": "Provincia de Buenos Aires" },
+    { "@type": "Country", "name": "Argentina" }
+  ],
+  "knowsAbout": ["Jubilaciones", "Pensiones", "Reajuste de haberes", "Amparos de salud", "Sucesiones", "Derecho previsional"],
+  "sameAs": ["https://instagram.com/estudiojuridicolaumann.as"],
   "founder": {
     "@type": "Person",
-    "name": "María Angélica Laumann"
-  },
-  "areaServed": "Argentina",
-  "description": "Estudio jurídico especializado en jubilaciones, pensiones y retiros."
+    "name": "María Angélica Laumann",
+    "jobTitle": "Abogada previsional",
+    "image": "https://laumannasociados.com.ar/maria-laumann.jpg"
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -77,8 +100,8 @@
     },
     {
       "@type": "Question",
-      "name": "¿Tengo que ir al estudio?",
-      "acceptedAnswer": { "@type": "Answer", "text": "La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs. Para empezar podés escribirme por WhatsApp, llamarme o completar el formulario de esta página." }
+      "name": "¿Tengo que ir en persona?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No hace falta para empezar: podés escribirme por WhatsApp, llamarme o completar el formulario de esta página. La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs, en La Plata. La dirección se comparte al confirmar el turno." }
     }
   ]
 }
@@ -94,9 +117,9 @@
     <a href="/" class="font-display text-2xl font-semibold text-navy">Laumann &amp; Asociados</a>
 
     <div class="hidden items-center gap-7 lg:flex">
-      <a href="#servicios" class="font-semibold text-ink hover:text-navy hover:underline underline-offset-4">Servicios</a>
-      <a href="#como-trabajo" class="font-semibold text-ink hover:text-navy hover:underline underline-offset-4">Cómo trabajo</a>
-      <a href="#preguntas" class="font-semibold text-ink hover:text-navy hover:underline underline-offset-4">Preguntas</a>
+      <a href="#servicios" class="inline-flex min-h-[44px] items-center font-semibold text-ink hover:text-navy hover:underline underline-offset-4">Servicios</a>
+      <a href="#como-trabajo" class="inline-flex min-h-[44px] items-center font-semibold text-ink hover:text-navy hover:underline underline-offset-4">Cómo trabajo</a>
+      <a href="#preguntas" class="inline-flex min-h-[44px] items-center font-semibold text-ink hover:text-navy hover:underline underline-offset-4">Preguntas</a>
       <a href="tel:+5492215250538" class="inline-flex min-h-[44px] items-center gap-2 font-semibold text-navy">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
         221 525-0538
@@ -159,7 +182,7 @@
       <svg class="absolute -right-6 -top-8 w-[85%] text-mustard" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M152 40c22 20 34 52 26 82-8 31-36 58-69 64-33 6-70-10-88-38S2 82 20 56 66 14 96 12c22-2 41 10 56 28z"/></svg>
       <svg class="absolute -bottom-6 -left-6 w-36 text-sage" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M150 46c20 24 26 60 10 88s-54 50-88 42S8 130 12 94 46 26 80 18s50 4 70 28z"/></svg>
       <svg class="absolute right-2 bottom-10 w-10 text-navy" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="currentColor"/></svg>
-      <!-- PENDIENTE: fotos adicionales de María (de cuerpo entero, en el estudio) para variar las imágenes -->
+      <!-- PENDIENTE: fotos adicionales de María (de cuerpo entero, trabajando) para variar las imágenes -->
       <img src="/maria-laumann.webp" srcset="/maria-laumann-480.webp 480w, /maria-laumann.webp 1024w" sizes="(min-width: 1024px) 40vw, 90vw" width="1024" height="1024" alt="María Angélica Laumann, abogada previsional, sonriendo" class="blob relative aspect-square w-full object-cover" fetchpriority="high">
     </div>
   </div>
@@ -278,7 +301,7 @@
             Llamar al 221 525-0538
           </a>
         </div>
-        <p class="mt-6 text-white/90">Atención presencial únicamente con turno previo.</p>
+        <p class="mt-6 text-white/90">Atención presencial únicamente con turno previo. La dirección se comparte al confirmar el turno.</p>
       </div>
     </div>
   </div>
@@ -372,8 +395,8 @@
         <p class="px-4 pb-4 text-ink">Cada caso es distinto. Un trámite administrativo ante ANSES puede resolverse en algunos meses, mientras que un juicio de reajuste o un amparo tiene otros tiempos. En la primera charla te doy una idea realista de los plazos según tu situación.</p>
       </details>
       <details class="group p-2">
-        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Tengo que ir al estudio?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
-        <p class="px-4 pb-4 text-ink">La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs. Para empezar podés escribirme por WhatsApp, llamarme o completar el formulario de esta página.</p>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy [&::-webkit-details-marker]:hidden">¿Tengo que ir en persona?<span class="text-3xl leading-none transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+        <p class="px-4 pb-4 text-ink">No hace falta para empezar: podés escribirme por WhatsApp, llamarme o completar el formulario de esta página. La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs, en La Plata. La dirección se comparte al confirmar el turno.</p>
       </details>
     </div>
   </div>
@@ -401,8 +424,8 @@
         </li>
         <li class="flex items-start gap-4">
           <svg class="icon mt-1 text-navy" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <!-- PENDIENTE: dirección o zona del estudio -->
-          <p><strong class="block">Dónde atiendo</strong>La Plata · [PENDIENTE: dirección o zona]</p>
+          <!-- La dirección NO se publica: atiende en su domicilio particular. -->
+          <p><strong class="block">Dónde atiendo</strong>La Plata<br><span class="text-muted">La dirección se comparte al confirmar el turno.</span></p>
         </li>
       </ul>
     </div>
@@ -478,26 +501,26 @@
     <div>
       <h2 class="font-sans text-lg font-bold text-white">Servicios</h2>
       <ul class="mt-4 space-y-2">
-        <li><a href="#consulta" data-tramite="Jubilaciones" class="inline-block py-1 text-white/90 hover:text-white hover:underline">Jubilaciones y pensiones</a></li>
-        <li><a href="#consulta" data-tramite="Reajustes" class="inline-block py-1 text-white/90 hover:text-white hover:underline">Reajustes de haberes</a></li>
-        <li><a href="#consulta" data-tramite="Amparos de Salud" class="inline-block py-1 text-white/90 hover:text-white hover:underline">Amparos de salud</a></li>
-        <li><a href="#consulta" data-tramite="Sucesiones" class="inline-block py-1 text-white/90 hover:text-white hover:underline">Sucesiones</a></li>
+        <li><a href="#consulta" data-tramite="Jubilaciones" class="inline-block py-2 text-white/90 hover:text-white hover:underline">Jubilaciones y pensiones</a></li>
+        <li><a href="#consulta" data-tramite="Reajustes" class="inline-block py-2 text-white/90 hover:text-white hover:underline">Reajustes de haberes</a></li>
+        <li><a href="#consulta" data-tramite="Amparos de Salud" class="inline-block py-2 text-white/90 hover:text-white hover:underline">Amparos de salud</a></li>
+        <li><a href="#consulta" data-tramite="Sucesiones" class="inline-block py-2 text-white/90 hover:text-white hover:underline">Sucesiones</a></li>
       </ul>
     </div>
     <div>
       <h2 class="font-sans text-lg font-bold text-white">Contacto</h2>
       <ul class="mt-4 space-y-2">
-        <li><a href="tel:+5492215250538" class="inline-block py-1 text-white/90 hover:text-white hover:underline">+54 9 221 525-0538</a></li>
-        <li><a href="mailto:malaumann@gmail.com" class="inline-block break-all py-1 text-white/90 hover:text-white hover:underline">malaumann@gmail.com</a></li>
-        <li><a href="https://instagram.com/estudiojuridicolaumann.as" target="_blank" rel="noopener" class="inline-block py-1 text-white/90 hover:text-white hover:underline">Instagram @estudiojuridicolaumann.as</a></li>
+        <li><a href="tel:+5492215250538" class="inline-block py-2 text-white/90 hover:text-white hover:underline">+54 9 221 525-0538</a></li>
+        <li><a href="mailto:malaumann@gmail.com" class="inline-block break-all py-2 text-white/90 hover:text-white hover:underline">malaumann@gmail.com</a></li>
+        <li><a href="https://instagram.com/estudiojuridicolaumann.as" target="_blank" rel="noopener" class="inline-block py-2 text-white/90 hover:text-white hover:underline">Instagram @estudiojuridicolaumann.as</a></li>
         <li class="pt-1 text-white/90">Lunes a viernes de 9 a 16 hs</li>
       </ul>
     </div>
     <div>
       <h2 class="font-sans text-lg font-bold text-white">Legales</h2>
       <ul class="mt-4 space-y-2">
-        <li><a href="/privacidad.html" class="inline-block py-1 text-white/90 hover:text-white hover:underline">Política de privacidad</a></li>
-        <li><a href="/accesibilidad.html" class="inline-block py-1 text-white/90 hover:text-white hover:underline">Accesibilidad</a></li>
+        <li><a href="/privacidad.html" class="inline-block py-2 text-white/90 hover:text-white hover:underline">Política de privacidad</a></li>
+        <li><a href="/accesibilidad.html" class="inline-block py-2 text-white/90 hover:text-white hover:underline">Accesibilidad</a></li>
       </ul>
     </div>
   </div>
