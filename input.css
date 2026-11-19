@@ -7,14 +7,14 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-canvas text-ink font-sans text-base antialiased;
+    @apply bg-cream text-ink font-sans text-base antialiased;
   }
   h1, h2, h3 {
     @apply font-display text-navy;
     font-optical-sizing: auto;
   }
   ::selection {
-    @apply bg-navy text-white;
+    @apply bg-mustard text-ink;
   }
   a, button, summary, input, select, textarea {
     @apply outline-none;
@@ -23,14 +23,14 @@
   button:focus-visible,
   summary:focus-visible,
   [tabindex]:focus-visible {
-    outline: 3px solid #001b3d;
+    outline: 3px solid #1B2E4B;
     outline-offset: 3px;
     border-radius: 0.5rem;
   }
   .bg-navy a:focus-visible,
   .bg-navy button:focus-visible,
   .bg-navy:is(a, button):focus-visible {
-    outline-color: #adc7f8;
+    outline-color: #E9B949;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
@@ -43,11 +43,11 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-7 font-semibold text-lg leading-tight no-underline transition duration-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 font-semibold text-lg leading-tight no-underline transition duration-200 active:scale-[0.98];
     min-height: 52px;
   }
   .btn-primary {
-    @apply btn bg-navy text-white hover:bg-[#0d2f5c];
+    @apply btn bg-navy text-white hover:bg-[#13213a];
   }
   .btn-whatsapp {
     @apply btn text-white hover:bg-[#17603c];
@@ -57,26 +57,36 @@
     @apply btn border-2 border-navy bg-transparent text-navy hover:bg-navy hover:text-white;
   }
   .btn-light {
-    @apply btn bg-white text-navy hover:bg-sky-light;
+    @apply btn bg-white text-navy hover:bg-sand;
   }
 
   .card {
-    @apply rounded-xl border border-line/60 bg-white shadow-editorial transition duration-300 hover:-translate-y-0.5 hover:border-navy hover:shadow-editorial-hover;
+    @apply rounded-3xl bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lg;
   }
 
   .eyebrow {
-    @apply inline-block font-semibold uppercase tracking-[0.16em] text-sm text-navy;
+    @apply inline-block font-semibold uppercase tracking-[0.14em] text-sm text-muted;
   }
 
   .link {
-    @apply font-semibold text-navy underline decoration-steel decoration-2 underline-offset-4 hover:decoration-navy;
+    @apply font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 hover:decoration-navy;
+  }
+
+  /* Recorte orgánico para fotos */
+  .blob {
+    border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%;
+    overflow: hidden;
+  }
+  .blob-alt {
+    border-radius: 44% 56% 62% 38% / 52% 40% 60% 48%;
+    overflow: hidden;
   }
 
   .field-label {
     @apply mb-2 block font-semibold text-ink;
   }
   .field {
-    @apply block w-full rounded-md border-2 border-line-strong bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/80 focus:border-navy focus:ring-4 focus:ring-sky-light;
+    @apply block w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/70 focus:border-navy focus:ring-4 focus:ring-mustard/40;
     min-height: 52px;
   }
   .field-error {
@@ -95,7 +105,7 @@
 
 @layer utilities {
   .border-error {
-    border-color: #ba1a1a !important;
+    border-color: #B42318 !important;
   }
   button:disabled {
     opacity: 0.7;
