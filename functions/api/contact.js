@@ -31,7 +31,7 @@ export async function onRequestPost(context) {
     }
 
     // Trámites aceptados (deben coincidir con las opciones del formulario)
-    const TRAMITES = ["Jubilaciones", "Reajustes", "Amparos de Salud", "Sucesiones", "Otro"];
+    const TRAMITES = ["Jubilaciones", "Reajustes", "Amparos de Salud", "Sucesiones", "Inmobiliario", "Otro"];
     if (!TRAMITES.includes(String(tramite).trim())) {
       return jsonResponse({ error: "Invalid tramite" }, 400);
     }

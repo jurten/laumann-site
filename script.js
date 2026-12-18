@@ -12,6 +12,7 @@
     "Reajustes": "un reajuste de haberes",
     "Amparos de Salud": "un amparo de salud",
     "Sucesiones": "una sucesión",
+    "Inmobiliario": "un tema inmobiliario (compra, venta o alquiler)",
     "Otro": "una consulta"
   };
 
@@ -21,11 +22,11 @@
   }
 
   function whatsappText(tramite, situacion) {
-    if (situacion) return "Hola María, te escribo porque " + situacion + ".";
+    if (situacion) return "Hola, les escribo al estudio porque " + situacion + ".";
     if (tramite && TRAMITE_LABELS[tramite]) {
-      return "Hola María, quería hacerte una consulta sobre " + TRAMITE_LABELS[tramite] + ".";
+      return "Hola, quería hacer una consulta al estudio sobre " + TRAMITE_LABELS[tramite] + ".";
     }
-    return "Hola María, quería hacerte una consulta.";
+    return "Hola, quería hacer una consulta al estudio.";
   }
 
   function updateWhatsappLinks(tramite, situacion) {
@@ -63,11 +64,11 @@
     if (isOpen) {
       message = "Atendiendo ahora";
     } else if (isWeekday && now.hour < OPEN_HOUR) {
-      message = "Te respondo hoy desde las 9 hs";
+      message = "Le respondemos hoy desde las 9 hs";
     } else if (now.weekday === "Fri" || now.weekday === "Sat" || now.weekday === "Sun") {
-      message = "Te respondo el lunes desde las 9 hs";
+      message = "Le respondemos el lunes desde las 9 hs";
     } else {
-      message = "Te respondo mañana desde las 9 hs";
+      message = "Le respondemos mañana desde las 9 hs";
     }
 
     text.textContent = message;
@@ -77,6 +78,28 @@
 
   updateStatus();
   setInterval(updateStatus, 60 * 1000);
+
+  // ===== TAMAÑO DE LETRA =====
+  const TEXT_SIZES = ["normal", "grande", "muy-grande"];
+  const sizeButtons = document.querySelectorAll(".text-size-btn");
+
+  function applyTextSize(size) {
+    if (TEXT_SIZES.indexOf(size) === -1) size = "normal";
+    if (size === "normal") {
+      document.documentElement.removeAttribute("data-text-size");
+    } else {
+      document.documentElement.setAttribute("data-text-size", size);
+    }
+    sizeButtons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-size") === size ? "true" : "false");
+    });
+    try { localStorage.setItem("textSize", size); } catch (e) { /* sin almacenamiento */ }
+  }
+
+  applyTextSize(document.documentElement.getAttribute("data-text-size") || "normal");
+  sizeButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () { applyTextSize(btn.getAttribute("data-size")); });
+  });
 
   // ===== FORM ELEMENTS =====
   const form = document.getElementById("contact-form");
@@ -181,21 +204,21 @@
 
       // ===== VALIDATION =====
       if (!nombreValue) {
-        fail(nombre, nombreError, "Por favor, escribí tu nombre.");
+        fail(nombre, nombreError, "Por favor, escriba su nombre.");
       }
 
       if (!telefonoValue && !emailValue) {
-        fail(telefono, telefonoError, "Dejame un WhatsApp o un email para poder responderte.");
+        fail(telefono, telefonoError, "Déjenos un WhatsApp o un email para poder responderle.");
       } else if (telefonoValue && !phoneRegex.test(telefonoValue)) {
-        fail(telefono, telefonoError, "Revisá el número. Ejemplo: 221 123 4567");
+        fail(telefono, telefonoError, "Revise el número. Ejemplo: 221 123 4567");
       }
 
       if (emailValue && !emailRegex.test(emailValue)) {
-        fail(email, emailError, "Revisá el email. Ejemplo: nombre@correo.com");
+        fail(email, emailError, "Revise el email. Ejemplo: nombre@correo.com");
       }
 
       if (!tramiteValue) {
-        fail(tramite, tramiteError, "Elegí sobre qué es tu consulta.");
+        fail(tramite, tramiteError, "Elija sobre qué es su consulta.");
       }
 
       if (!isValid) {
@@ -236,10 +259,10 @@
         }
         updateWhatsappLinks("", "");
 
-        showFormMessage("¡Gracias! Recibí tu consulta y te respondo a la brevedad.", false);
+        showFormMessage("¡Gracias! Recibimos su consulta y le respondemos a la brevedad.", false);
       } catch (error) {
         showFormMessage(
-          "No pude recibir tu consulta en este momento. Probá de nuevo o escribime por WhatsApp.",
+          "No pudimos recibir su consulta en este momento. Pruebe de nuevo o escríbanos por WhatsApp.",
           true
         );
       } finally {

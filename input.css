@@ -6,6 +6,9 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
+  /* Control de tamaño de letra: todo está en rem, así que escala la página entera */
+  html[data-text-size="grande"] { font-size: 112.5%; }
+  html[data-text-size="muy-grande"] { font-size: 125%; }
   body {
     @apply bg-cream text-ink font-sans text-base antialiased;
   }
@@ -92,6 +95,56 @@
   .field-error {
     @apply mt-2 text-base font-semibold text-error;
   }
+
+  .nav-link {
+    @apply inline-flex min-h-[48px] items-center text-lg font-semibold text-ink underline-offset-4 hover:text-navy hover:underline;
+  }
+  .footer-link {
+    @apply inline-block py-2 text-white/90 hover:text-white hover:underline;
+  }
+  .text-size-btn {
+    @apply inline-flex h-11 min-w-[44px] items-center justify-center rounded-lg border-2 border-white/40 px-2 font-bold leading-none text-white hover:bg-white/10;
+  }
+  .text-size-btn[aria-pressed="true"] {
+    @apply border-mustard bg-mustard text-navy;
+  }
+  .choice {
+    @apply flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border-2 border-line bg-white px-5 py-3 text-lg font-semibold text-navy transition hover:border-navy hover:bg-sand/40;
+  }
+  .choice-arrow {
+    @apply text-2xl transition;
+  }
+  .choice:hover .choice-arrow { transform: translateX(4px); }
+  .service-icon {
+    @apply flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-navy;
+  }
+  .service-list {
+    @apply mt-4 flex-1 space-y-2 text-ink;
+  }
+  .service-list li {
+    @apply relative pl-7;
+  }
+  .service-list li::before {
+    content: "";
+    @apply absolute left-0 top-[0.6em] h-3 w-3 rounded-full bg-mustard;
+  }
+  .service-cta {
+    @apply mt-6 inline-block text-lg font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 group-hover:decoration-navy;
+  }
+  .faq {
+    @apply p-2;
+  }
+  .faq summary {
+    @apply flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 text-xl font-semibold text-navy hover:bg-sand/40;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq > p {
+    @apply px-4 pb-4 text-ink;
+  }
+  .faq-icon {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand text-3xl leading-none transition;
+  }
+  .faq[open] .faq-icon { transform: rotate(45deg); }
 
   .icon {
     @apply inline-block h-6 w-6 shrink-0;
