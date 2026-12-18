@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" role="img" aria-labelledby="t">
   <title id="t">Ilustración del estudio: edificio institucional, una casa y documentos</title>
   <!-- Fondo orgánico -->
-  <path fill="#F3E3C3" d="M470 70c70 50 110 140 90 230s-100 170-200 190S140 470 80 400 10 230 50 150 190 30 280 20s130 0 190 50z"/>
-  <circle cx="470" cy="110" r="38" fill="#E9B949"/>
+  <path fill="#EFE7DC" d="M470 70c70 50 110 140 90 230s-100 170-200 190S140 470 80 400 10 230 50 150 190 30 280 20s130 0 190 50z"/>
+  <circle cx="470" cy="110" r="38" fill="#E8D3CF"/>
   <ellipse cx="300" cy="420" rx="275" ry="58" fill="#DDE7DF"/>
 
   <!-- Edificio institucional -->
@@ -18,12 +18,12 @@
     <rect x="248" y="290" width="24" height="84" rx="12" fill="#1B2E4B"/>
     <rect x="118" y="374" width="284" height="16" fill="#1B2E4B"/>
     <rect x="104" y="390" width="312" height="16" rx="3" fill="#1B2E4B"/>
-    <circle cx="260" cy="160" r="12" fill="#E9B949"/>
+    <circle cx="260" cy="160" r="12" fill="#8E3B46"/>
   </g>
 
   <!-- Casa (inmobiliario) -->
   <g>
-    <path fill="#E9B949" d="M400 300l70-58 70 58z"/>
+    <path fill="#8E3B46" d="M400 300l70-58 70 58z"/>
     <rect x="412" y="298" width="116" height="108" rx="6" fill="#FFFFFF" stroke="#1B2E4B" stroke-width="4"/>
     <rect x="456" y="344" width="30" height="62" rx="4" fill="#1B2E4B"/>
     <rect x="426" y="318" width="22" height="22" rx="3" fill="#DDE7DF" stroke="#1B2E4B" stroke-width="3"/>
@@ -36,6 +36,6 @@
     <g stroke="#1B2E4B" stroke-width="4" stroke-linecap="round">
       <path d="M58 298h60M58 318h60M58 338h40"/>
     </g>
-    <circle cx="110" cy="370" r="12" fill="#E9B949"/>
+    <circle cx="110" cy="370" r="12" fill="#8E3B46"/>
   </g>
 </svg>

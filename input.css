@@ -17,7 +17,7 @@
     font-optical-sizing: auto;
   }
   ::selection {
-    @apply bg-mustard text-ink;
+    @apply bg-accent text-white;
   }
   a, button, summary, input, select, textarea {
     @apply outline-none;
@@ -33,7 +33,7 @@
   .bg-navy a:focus-visible,
   .bg-navy button:focus-visible,
   .bg-navy:is(a, button):focus-visible {
-    outline-color: #E9B949;
+    outline-color: #E8D3CF;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
@@ -72,7 +72,7 @@
   }
 
   .link {
-    @apply font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 hover:decoration-navy;
+    @apply font-semibold text-navy underline decoration-accent decoration-2 underline-offset-4 hover:decoration-navy;
   }
 
   /* Recorte orgánico para fotos */
@@ -89,7 +89,7 @@
     @apply mb-2 block font-semibold text-ink;
   }
   .field {
-    @apply block w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/70 focus:border-navy focus:ring-4 focus:ring-mustard/40;
+    @apply block w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/70 focus:border-navy focus:ring-4 focus:ring-accent/25;
     min-height: 52px;
   }
   .field-error {
@@ -106,7 +106,7 @@
     @apply inline-flex h-11 min-w-[44px] items-center justify-center rounded-lg border-2 border-white/40 px-2 font-bold leading-none text-white hover:bg-white/10;
   }
   .text-size-btn[aria-pressed="true"] {
-    @apply border-mustard bg-mustard text-navy;
+    @apply border-white bg-white text-navy;
   }
   .choice {
     @apply flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border-2 border-line bg-white px-5 py-3 text-lg font-semibold text-navy transition hover:border-navy hover:bg-sand/40;
@@ -126,10 +126,10 @@
   }
   .service-list li::before {
     content: "";
-    @apply absolute left-0 top-[0.6em] h-3 w-3 rounded-full bg-mustard;
+    @apply absolute left-0 top-[0.6em] h-3 w-3 rounded-full bg-accent;
   }
   .service-cta {
-    @apply mt-6 inline-block text-lg font-semibold text-navy underline decoration-mustard decoration-2 underline-offset-4 group-hover:decoration-navy;
+    @apply mt-6 inline-block text-lg font-semibold text-navy underline decoration-accent decoration-2 underline-offset-4 group-hover:decoration-navy;
   }
   .faq {
     @apply p-2;

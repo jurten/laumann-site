@@ -73,7 +73,7 @@
 
     text.textContent = message;
     dot.classList.toggle("bg-[#5BD38D]", isOpen);
-    dot.classList.toggle("bg-mustard", !isOpen);
+    dot.classList.toggle("bg-accent-soft", !isOpen);
   }
 
   updateStatus();
