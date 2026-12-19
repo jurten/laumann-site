@@ -3,9 +3,6 @@
 
   // PENDIENTE: confirmar número de WhatsApp (se usa provisoriamente el mismo teléfono)
   const WHATSAPP_NUMBER = "5492215250538";
-  const TIMEZONE = "America/Argentina/Buenos_Aires";
-  const OPEN_HOUR = 9;
-  const CLOSE_HOUR = 16;
 
   const TRAMITE_LABELS = {
     "Jubilaciones": "jubilaciones y pensiones",
@@ -35,49 +32,6 @@
       link.setAttribute("href", url);
     });
   }
-
-  // ===== ESTADO "ATENDIENDO AHORA" =====
-  function nowInArgentina() {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone: TIMEZONE,
-      weekday: "short",
-      hour: "numeric",
-      hourCycle: "h23"
-    }).formatToParts(new Date());
-    const get = function (type) {
-      const part = parts.find(function (p) { return p.type === type; });
-      return part ? part.value : "";
-    };
-    return { weekday: get("weekday"), hour: parseInt(get("hour"), 10) };
-  }
-
-  function updateStatus() {
-    const text = document.getElementById("status-text");
-    const dot = document.getElementById("status-dot");
-    if (!text || !dot) return;
-
-    const now = nowInArgentina();
-    const isWeekday = ["Mon", "Tue", "Wed", "Thu", "Fri"].indexOf(now.weekday) !== -1;
-    const isOpen = isWeekday && now.hour >= OPEN_HOUR && now.hour < CLOSE_HOUR;
-
-    let message;
-    if (isOpen) {
-      message = "Atendiendo ahora";
-    } else if (isWeekday && now.hour < OPEN_HOUR) {
-      message = "Le respondemos hoy desde las 9 hs";
-    } else if (now.weekday === "Fri" || now.weekday === "Sat" || now.weekday === "Sun") {
-      message = "Le respondemos el lunes desde las 9 hs";
-    } else {
-      message = "Le respondemos mañana desde las 9 hs";
-    }
-
-    text.textContent = message;
-    dot.classList.toggle("bg-[#1F7A4D]", isOpen);
-    dot.classList.toggle("bg-ink/30", !isOpen);
-  }
-
-  updateStatus();
-  setInterval(updateStatus, 60 * 1000);
 
   // ===== TAMAÑO DE LETRA =====
   const TEXT_SIZES = ["normal", "grande", "muy-grande"];
@@ -228,7 +182,7 @@
 
       // ===== LOADING STATE =====
       submitBtn.disabled = true;
-      submitBtn.textContent = "Enviando...";
+      submitBtn.textContent = "Enviando…";
 
       try {
         const tokenInput = document.querySelector('[name="cf-turnstile-response"]');

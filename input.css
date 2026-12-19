@@ -49,25 +49,54 @@
 }
 
 @layer components {
-  /* Botones: rectos, sin sombra; solo cambian color y fondo */
+  /* Logotipo: una línea en pantallas anchas, dos líneas cuando el espacio es justo.
+     Alto en px para que no crezca con el control de tamaño de letra y empuje el menú. */
+  .logo-link {
+    @apply flex shrink-0 items-center;
+  }
+  .logo-img {
+    @apply h-[48px] w-auto sm:h-[24px] lg:h-[44px] xl:h-[24px];
+  }
+
+  /* Botones: rectos, sin sombra. Un solo alto, un solo peso, ícono de 20 px.
+     Hover cambia el fondo; al presionar baja 1 px. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-none px-6 text-lg font-semibold leading-tight no-underline transition-colors duration-150;
-    min-height: 52px;
+    @apply inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-none px-7 text-lg font-semibold leading-none tracking-[0.005em] no-underline transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px;
+    min-height: 56px;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .btn .icon {
+    @apply h-5 w-5;
+  }
   .btn-primary {
-    @apply btn bg-ink text-cream hover:bg-black;
+    @apply btn bg-ink text-cream hover:bg-[#3A3834];
   }
   .btn-whatsapp {
-    @apply btn text-white hover:bg-[#17603c];
-    background-color: #1F7A4D; /* 5.3:1 con texto blanco */
+    @apply btn text-white;
+    background-color: #1D6B45; /* 6.4:1 con texto blanco; verde apagado que convive con el papel */
+  }
+  .btn-whatsapp:hover {
+    background-color: #17573A;
   }
   .btn-ghost {
-    @apply btn border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-cream;
+    @apply btn border-[1.5px] border-ink bg-transparent text-ink hover:bg-ink hover:text-cream;
   }
   .btn-light {
     @apply btn bg-cream text-ink hover:bg-white;
   }
+  /* Variante compacta (encabezado); va después de las variantes para ganarles */
+  .btn-sm {
+    @apply px-5 text-base;
+    min-height: 48px;
+  }
+  .btn-arrow {
+    @apply h-5 w-5 shrink-0 transition-transform duration-150;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: square;
+  }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
 
   .section-title {
     @apply text-4xl font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl;
@@ -139,10 +168,10 @@
     @apply font-sans text-lg font-semibold text-cream;
   }
   .menu-btn {
-    @apply inline-flex min-h-[52px] items-center gap-2 rounded-none border-2 border-ink px-5 font-semibold text-ink transition-colors hover:bg-sand;
+    @apply inline-flex min-h-[48px] items-center gap-2 rounded-none border-[1.5px] border-ink px-4 font-semibold text-ink transition-colors hover:bg-ink hover:text-cream;
   }
   .text-size-btn {
-    @apply inline-flex h-11 min-w-[44px] items-center justify-center rounded-none border-2 border-white/40 px-2 font-semibold leading-none text-white transition-colors hover:bg-white/10;
+    @apply inline-flex h-11 min-w-[44px] items-center justify-center rounded-none border-[1.5px] border-white/40 px-2 font-semibold leading-none text-white transition-colors hover:border-white/80;
   }
   .text-size-btn[aria-pressed="true"] {
     @apply border-cream bg-cream text-ink;
