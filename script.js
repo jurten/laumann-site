@@ -384,20 +384,95 @@
     });
   }
 
-  // ===== APARICIÓN AL DESPLAZARSE =====
-  const revealTargets = document.querySelectorAll(".reveal, .reveal-img, .step, .wa-chat, .facts");
-  if (reduceMotion() || !("IntersectionObserver" in window)) {
-    revealTargets.forEach(el => el.classList.add("is-in"));
+  // ===== APARICIÓN AL DESPLAZARSE (Motion inView + animate) =====
+  // Motion (motion.dev) se sirve desde /vendor/motion.min.js. Sin Motion o con movimiento reducido,
+  // todo queda visible en su lugar.
+  const M = window.Motion;
+  const OUT_EXPO = [0.22, 1, 0.36, 1];
+  const chat = document.querySelector(".wa-chat");
+
+  function showAll() {
+    document.querySelectorAll(".reveal, .reveal-img, .step, .facts").forEach(el => el.classList.add("is-in"));
+    if (chat) chat.classList.add("is-played");
+  }
+
+  // Corre una sola vez por elemento
+  function once(selector, run, options) {
+    M.inView(selector, function (el) {
+      if (el.dataset.seen) return;
+      el.dataset.seen = "1";
+      run(el);
+    }, options);
+  }
+
+  function delayOf(el) {
+    return (parseFloat(el.style.getPropertyValue("--d")) || 0) / 1000;
+  }
+
+  if (reduceMotion() || !M) {
+    showAll();
   } else {
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in");
-        if (entry.target.classList.contains("facts")) countUp(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
-    revealTargets.forEach(el => observer.observe(el));
+    const view = { margin: "0px 0px -10% 0px", amount: 0.15 };
+
+    // Bloques sueltos: suben 16 px y aparecen
+    once(".reveal:not(.svc-card)", function (el) {
+      el.classList.add("is-in");
+      M.animate(el, { opacity: [0, 1], transform: ["translateY(16px)", "none"] }, { duration: 0.7, delay: delayOf(el), ease: OUT_EXPO });
+    }, view);
+
+    // Tarjetas de servicio: en cascada
+    once(".svc-grid", function (grid) {
+      const cards = grid.querySelectorAll(".svc-card");
+      cards.forEach(card => card.classList.add("is-in"));
+      M.animate(cards, { opacity: [0, 1], transform: ["translateY(24px)", "none"] }, { duration: 0.6, delay: M.stagger(0.07), ease: OUT_EXPO });
+    }, { amount: 0.1 });
+
+    // Foto de El estudio: se acerca levemente
+    once(".reveal-img", function (el) {
+      el.classList.add("is-in");
+      M.animate(el.querySelector("img"), { transform: ["scale(1.06)", "none"] }, { duration: 1.6, ease: OUT_EXPO });
+    }, view);
+
+    // Pasos: la línea superior se completa (transición CSS) y los números entran en cascada
+    once(".steps", function (list) {
+      list.querySelectorAll(".step").forEach(step => step.classList.add("is-in"));
+      M.animate(list.querySelectorAll(".step-num"), { opacity: [0, 1], transform: ["translateY(12px)", "none"] }, { duration: 0.6, delay: M.stagger(0.15, { startDelay: 0.2 }), ease: OUT_EXPO });
+    }, view);
+
+    once(".facts", function (el) {
+      el.classList.add("is-in");
+      countUp(el);
+    }, view);
+
+    if (chat) once(".wa-chat", playChat, { amount: 0.4 });
+  }
+
+  // Conversación de ejemplo: el asistente saluda, la persona responde, el asistente escribe y contesta.
+  function playChat(el) {
+    const rows = Array.from(el.querySelectorAll(".chat-row"));
+    const typing = el.querySelector(".chat-typing");
+    const messages = rows.filter(row => row !== typing);
+    const wait = s => new Promise(resolve => setTimeout(resolve, s * 1000));
+    const enter = (row, fromX) => M.animate(row, { opacity: [0, 1], transform: ["translate(" + fromX + "px, 8px)", "none"] }, { duration: 0.45, ease: OUT_EXPO });
+
+    messages.forEach(row => { row.style.opacity = "0"; });
+    el.classList.add("is-played");
+
+    (async function () {
+      await enter(messages[0], -12);
+      messages[0].style.opacity = "";
+      await wait(0.5);
+      await enter(messages[1], 12);
+      messages[1].style.opacity = "";
+      if (typing) {
+        typing.hidden = false;
+        await enter(typing, -12);
+        await wait(1.3);
+        typing.hidden = true;
+      }
+      await enter(messages[2], -12);
+      messages[2].style.opacity = "";
+    })();
   }
 
   function countUp(root) {

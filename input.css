@@ -1,8 +1,42 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+/* design/ tiene bocetos y el kit del logotipo: no se publica ni se escanea */
+@source not "./design";
+
+@theme {
+  --color-cream: #F2F1ED;   /* papel gris cálido (fondo), sin llegar a crema */
+  --color-ink: #1C1B19;     /* tinta: texto, botones y filetes fuertes (15:1 sobre papel) */
+  --color-sand: #E6E4DE;    /* papel más oscuro */
+  --color-accent: #8E3B46;  /* bordó: único acento (línea firma, subrayados, hover) */
+  --color-muted: #504C45;   /* texto secundario (7.4:1 sobre papel) */
+  --color-line: #D3D0C8;    /* filetes finos decorativos */
+  --color-field: #77736C;   /* bordes de campos (4.7:1 sobre blanco) */
+  --color-error: #B42318;   /* mensajes de error (6.6:1 sobre blanco) */
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.65;
+}
+
+/* Botón base: los botones del sitio lo componen con @apply btn */
+@utility btn {
+  @apply inline-flex select-none items-center justify-center gap-2.5 rounded-none px-3 text-center sm:px-7 text-lg font-semibold leading-none tracking-[0.005em] no-underline transition-[color,background-color,border-color,translate] duration-150 active:translate-y-px;
+  min-height: 56px;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  & .icon { @apply h-5 w-5; }
+  &:hover .btn-arrow { transform: translateX(4px); }
+}
 
 @layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-line);
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     scrollbar-color: #77736C #F2F1ED;
@@ -100,17 +134,9 @@
 
   /* Botones: rectos, sin sombra. Un solo alto, un solo peso, ícono de 20 px.
      Hover cambia el fondo; al presionar baja 1 px. */
-  .btn {
-    @apply inline-flex select-none items-center justify-center gap-2.5 rounded-none px-3 text-center sm:px-7 text-lg font-semibold leading-none tracking-[0.005em] no-underline transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px;
-    min-height: 56px;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
   @media (max-width: 379px) {
     .fixed.bottom-0 .icon { display: none; }
     .fixed.bottom-0 a { padding-inline: 0; }
-  }
-  .btn .icon {
-    @apply h-5 w-5;
   }
   .btn-primary {
     @apply btn bg-ink text-cream hover:bg-[#3A3834];
@@ -140,7 +166,6 @@
     stroke-width: 1.75;
     stroke-linecap: square;
   }
-  .btn:hover .btn-arrow { transform: translateX(4px); }
 
   .section-title {
     @apply text-4xl font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl;
@@ -280,22 +305,42 @@
   .wa-card {
     @apply border border-line bg-white p-5 sm:p-8;
   }
+  /* Burbujas de chat adaptadas de Penguin UI (MIT): nombre, hora, avatar e indicador de escritura */
   .wa-chat {
-    @apply flex flex-col gap-2 bg-[#ECE9E2] p-4;
+    @apply flex flex-col gap-3 bg-[#ECE9E2] p-4 sm:p-5;
   }
-  .wa-msg {
-    @apply max-w-[85%] px-3.5 py-2.5 text-base leading-snug text-ink;
+  .chat-row {
+    @apply flex items-end gap-2;
   }
-  .wa-in { @apply self-start bg-white; }
-  .wa-out { @apply self-end bg-[#D9EBDD]; }
-  .js .wa-chat .wa-msg {
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 400ms ease-out, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  .chat-avatar {
+    @apply size-8 shrink-0 rounded-full border border-line bg-white p-1;
   }
-  .js .wa-chat.is-in .wa-msg { opacity: 1; transform: none; }
-  .js .wa-chat.is-in .wa-msg:nth-child(2) { transition-delay: 700ms; }
-  .js .wa-chat.is-in .wa-msg:nth-child(3) { transition-delay: 1500ms; }
+  .bubble {
+    @apply flex max-w-[82%] flex-col gap-1 px-3.5 py-2.5 text-base leading-snug text-ink;
+  }
+  .bubble-in {
+    @apply mr-auto rounded-r-xl rounded-tl-xl bg-white;
+  }
+  .bubble-out {
+    @apply ml-auto rounded-l-xl rounded-tr-xl bg-[#D9EBDD];
+  }
+  .bubble-name {
+    @apply text-sm font-semibold text-accent;
+  }
+  .bubble-time {
+    @apply ml-auto text-sm text-muted;
+  }
+  .typing {
+    @apply flex items-center gap-1 rounded-r-xl rounded-tl-xl bg-white px-3.5 py-3.5;
+  }
+  .typing span {
+    @apply size-1.5 rounded-full bg-muted;
+    animation: typing-dot 1s ease-in-out infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 150ms; }
+  .typing span:nth-child(3) { animation-delay: 300ms; }
+  /* Con JavaScript, la conversación se arma al llegar a la tarjeta (Motion) */
+  .js .wa-chat:not(.is-played) .chat-row { opacity: 0; }
 
   .contact-row {
     @apply grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4 border-b border-line py-4 text-lg;
@@ -356,7 +401,7 @@
     @apply absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current;
   }
   .faq-icon::after {
-    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: rotate 250ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .faq:not([open]) .faq-icon::after,
   .faq.is-closing .faq-icon::after {
@@ -380,15 +425,9 @@
   .video-toggle .icon-play { display: none; }
   .video-toggle[aria-pressed="true"] .icon-play { display: inline-block; fill: currentColor; }
   .video-toggle[aria-pressed="true"] .icon-pause { display: none; }
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 700ms ease-out, transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--d, 0ms);
-  }
-  .js .reveal.is-in { opacity: 1; transform: none; }
-  .js .reveal-img img { transform: scale(1.06); transition: transform 1600ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .js .reveal-img.is-in img { transform: none; }
+  /* Apariciones: Motion inView las anima al entrar en pantalla; acá solo el estado inicial */
+  .js .reveal:not(.is-in) { opacity: 0; }
+  .js .reveal-img:not(.is-in) img { transform: scale(1.06); }
   html:not(.js) .js-only { display: none !important; }
   .js .contact-bar { animation: bar-in 500ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both; }
 
@@ -414,10 +453,12 @@
 @keyframes photo-in { from { transform: scale(1.08); } to { transform: none; } }
 @keyframes clip-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes bar-in { from { transform: translateY(100%); } }
+@keyframes typing-dot { 0%, 60%, 100% { transform: none; opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
 
 /* Sin movimiento si la persona lo pidió: todo aparece en su lugar final */
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal, .js .wa-chat .wa-msg { opacity: 1 !important; transform: none !important; }
+  .js .reveal, .js .wa-chat .chat-row { opacity: 1 !important; transform: none !important; }
+  .chat-typing { display: none !important; }
   .js .reveal-img img { transform: none !important; }
   .js .step::before { transform: none !important; }
 }
