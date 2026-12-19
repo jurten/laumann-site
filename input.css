@@ -54,9 +54,48 @@
     @apply flex min-w-0 items-center;
   }
   #mobile-menu .logo-img { max-width: 44%; }
-  .logo-img {
-    width: min(49vw, 184px);
+  .logo-img, .logo-svg {
+    width: min(52vw, 196px);
     height: auto;
+  }
+  .logo-svg { display: block; overflow: visible; }
+
+  /* El logotipo se arma una vez por visita: sube la L, aparecen las piernas de la A,
+     cruza el travesaño bordó y se extiende la línea bajo el nombre. */
+  .logo-anim .logo-svg path, .logo-anim .logo-svg g, .logo-anim .logo-svg rect { transform-box: fill-box; }
+  .logo-anim .lg-l { transform-origin: 50% 100%; animation: lg-grow-y 620ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
+  .logo-anim .lg-a1 { transform-origin: 0% 100%; animation: lg-grow-y 520ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both; }
+  .logo-anim .lg-a2 { transform-origin: 100% 100%; animation: lg-grow-y 520ms cubic-bezier(0.22, 1, 0.36, 1) 440ms both; }
+  .logo-anim .lg-bar { transform-origin: 0% 50%; animation: lg-grow-x 420ms cubic-bezier(0.22, 1, 0.36, 1) 760ms both; }
+  .logo-anim .lg-name { animation: lg-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+  .logo-anim .lg-rule { transform-origin: 0% 50%; animation: lg-grow-x 800ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both; }
+  .logo-anim .lg-sub { animation: lg-fade-up 500ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms both; }
+
+  /* Menú de servicios (escritorio) */
+  .nav-services { @apply relative; }
+  .nav-caret {
+    @apply h-4 w-4 transition-transform duration-200;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: square;
+  }
+  #services-btn[aria-expanded="true"] .nav-caret { transform: rotate(180deg); }
+  .services-menu {
+    @apply absolute left-1/2 top-full z-50 mt-3 w-[26rem] border-[1.5px] border-ink bg-cream;
+    transform: translateX(-50%);
+    animation: menu-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .services-menu li a {
+    @apply flex flex-col border-b border-line px-5 py-3.5 transition-colors hover:bg-white;
+  }
+  .services-menu li a span { @apply text-lg font-medium text-ink; }
+  .services-menu li a small { @apply text-base text-muted; }
+  .services-menu-all {
+    @apply flex min-h-[48px] items-center px-5 font-semibold text-ink underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent;
+  }
+  .mobile-services a {
+    @apply flex min-h-[44px] items-center pl-4 text-muted hover:text-ink;
   }
 
   /* Botones: rectos, sin sombra. Un solo alto, un solo peso, ícono de 20 px.
@@ -115,35 +154,148 @@
     @apply font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent;
   }
 
-  /* Servicios: lista grande con filetes (Snøhetta) */
-  .svc {
-    @apply border-b border-line py-7 sm:py-8;
+  /* Servicios: grilla de tarjetas separadas por filetes de 1 px */
+  .svc-grid {
+    @apply grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3;
   }
-  .svc-title {
-    @apply flex items-baseline justify-between gap-6 font-sans text-3xl font-normal leading-tight tracking-tight text-ink transition-colors hover:text-accent sm:text-4xl;
+  .svc-card {
+    @apply flex flex-col bg-cream p-6 transition-colors duration-300 sm:p-8 lg:p-9;
   }
-  .svc-arrow {
-    @apply h-7 w-7 shrink-0 self-center text-accent transition-transform duration-150;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: square;
+  .svc-card:not(.svc-card-dark):hover,
+  .svc-card:not(.svc-card-dark):focus-within {
+    background-color: #F8F7F4;
   }
-  .svc-title:hover .svc-arrow { transform: translateX(6px); }
-  .svc-links {
-    @apply mt-3 flex flex-wrap gap-x-8;
+  .svc-card:target {
+    box-shadow: inset 0 3px 0 #8E3B46;
   }
-  .svc-links a {
-    @apply inline-flex min-h-[44px] items-center text-lg text-muted underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-ink hover:decoration-accent;
+  .svc-card-title {
+    @apply text-[1.75rem] font-normal leading-tight tracking-[-0.01em] sm:text-3xl;
+  }
+  .svc-card-text {
+    @apply mt-3 text-lg text-muted;
+  }
+  .svc-chips {
+    @apply mt-6 flex flex-wrap gap-2;
+  }
+  .chip {
+    @apply inline-flex min-h-[44px] items-center rounded-none border-[1.5px] border-line bg-transparent px-3.5 py-2 text-left text-base font-medium leading-snug text-ink transition-[border-color,background-color,color] duration-150;
+  }
+  .chip:hover {
+    @apply border-ink;
+  }
+  a.chip:active { transform: translateY(1px); }
+  .chip[aria-pressed="true"] {
+    @apply border-ink bg-ink text-cream;
+  }
+  .svc-more {
+    @apply mt-auto inline-flex min-h-[48px] items-center gap-2 self-start pt-6 text-left text-lg font-semibold text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent;
+  }
+  .svc-more:hover .btn-arrow { transform: translateX(4px); }
+  .svc-card-dark {
+    @apply bg-ink text-cream;
+  }
+  .svc-card-dark .svc-card-title { @apply text-cream; }
+  .svc-card-dark .svc-card-text { @apply mb-8 text-cream/80; }
+
+  /* Panel lateral del servicio */
+  .drawer {
+    @apply m-0 ml-auto h-full max-h-none w-full max-w-xl bg-cream p-0 text-ink;
+    height: 100dvh;
+    border-left: 1.5px solid #1C1B19;
+  }
+  .drawer::backdrop {
+    background: rgb(28 27 25 / 0.45);
+  }
+  .drawer[open] { animation: drawer-in 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .drawer[open]::backdrop { animation: fade-in 300ms ease-out; }
+  .drawer.is-closing { animation: drawer-out 260ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+  .drawer.is-closing::backdrop { animation: fade-out 260ms ease-in forwards; }
+  .drawer-inner {
+    @apply flex h-full flex-col;
+  }
+  .drawer-head {
+    @apply flex items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-8 sm:py-6;
+  }
+  .drawer-body {
+    @apply flex-1 overflow-y-auto px-5 py-6 sm:px-8;
+  }
+  .drawer-body .svc-detail-lead {
+    @apply text-xl text-ink;
+  }
+  .drawer-body h3 {
+    @apply mt-8 font-sans text-lg font-semibold text-ink;
+  }
+  .drawer-body ul {
+    @apply mt-3 border-t border-line;
+  }
+  .drawer-body li {
+    @apply relative border-b border-line py-3 pl-6 text-lg text-muted;
+  }
+  .drawer-body li::before {
+    content: "";
+    @apply absolute left-0 top-[1.4em] h-0.5 w-3 bg-accent;
+  }
+  .drawer-foot {
+    @apply grid gap-3 border-t border-line px-5 py-4 sm:px-8 sm:py-6;
   }
 
-  /* Pasos: tres columnas separadas por filetes; el orden va en las palabras */
+  /* El estudio: datos en tres columnas */
+  .facts {
+    @apply grid max-w-xl grid-cols-3 border-t border-ink;
+  }
+  .facts > div {
+    @apply flex flex-col-reverse justify-end border-l border-line py-5 pl-4 first:border-l-0 first:pl-0 sm:pl-6;
+  }
+  .facts dd {
+    @apply font-display text-4xl font-light leading-none tracking-[-0.02em] text-ink sm:text-5xl;
+  }
+  .facts dt {
+    @apply mt-3 text-base leading-snug text-muted;
+  }
+
+  /* Pasos: la línea superior se completa al llegar a cada paso */
   .step {
-    @apply border-b border-line py-8 md:border-b-0 md:border-l md:px-8 md:py-10 md:first:border-l-0 md:first:pl-0;
+    @apply relative border-b border-line py-8 md:border-b-0 md:border-l md:px-8 md:py-10 md:first:border-l-0 md:first:pl-0;
+  }
+  .step::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-[1.5px] bg-ink;
+  }
+  .js .step::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js .step.is-in::before { transform: scaleX(1); }
+  .step:nth-child(2)::before { transition-delay: 150ms; }
+  .step:nth-child(3)::before { transition-delay: 300ms; }
+  .step-num {
+    @apply mb-6 block font-display text-5xl font-light leading-none text-accent;
   }
   .step-title {
     @apply text-2xl leading-snug sm:text-[1.75rem];
   }
+
+  /* WhatsApp: tarjeta con una conversación de ejemplo */
+  .wa-card {
+    @apply border border-line bg-white p-5 sm:p-8;
+  }
+  .wa-chat {
+    @apply flex flex-col gap-2 bg-[#ECE9E2] p-4;
+  }
+  .wa-msg {
+    @apply max-w-[85%] px-3.5 py-2.5 text-base leading-snug text-ink;
+  }
+  .wa-in { @apply self-start bg-white; }
+  .wa-out { @apply self-end bg-[#D9EBDD]; }
+  .js .wa-chat .wa-msg {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 400ms ease-out, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js .wa-chat.is-in .wa-msg { opacity: 1; transform: none; }
+  .js .wa-chat.is-in .wa-msg:nth-child(2) { transition-delay: 700ms; }
+  .js .wa-chat.is-in .wa-msg:nth-child(3) { transition-delay: 1500ms; }
 
   .contact-row {
     @apply grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4 border-b border-line py-4 text-lg;
@@ -186,8 +338,15 @@
     @apply flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl font-medium text-ink transition-colors hover:text-accent;
   }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq > p {
+  .faq-body {
+    @apply overflow-hidden;
+  }
+  .faq-body > p {
     @apply pb-6 sm:pr-10 text-lg text-muted;
+  }
+  .faq[hidden] { display: none; }
+  .faq-filters {
+    @apply flex flex-wrap gap-2;
   }
   .faq-icon {
     @apply relative h-6 w-6 shrink-0 text-accent;
@@ -196,7 +355,11 @@
     content: "";
     @apply absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current;
   }
-  .faq:not([open]) .faq-icon::after {
+  .faq-icon::after {
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .faq:not([open]) .faq-icon::after,
+  .faq.is-closing .faq-icon::after {
     @apply rotate-90;
   }
   #faq-toggle, .topic-index a {
@@ -206,6 +369,31 @@
     @apply block border-b border-line;
   }
 
+  .eyebrow {
+    @apply flex items-center gap-3 text-lg text-muted;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-10 shrink-0 bg-accent;
+  }
+
+  /* Entradas: solo con JavaScript y si la persona no pidió reducir el movimiento */
+  .js .hero-in { animation: lg-fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+  .js .hero-photo { animation: clip-up 1100ms cubic-bezier(0.65, 0, 0.35, 1) 120ms both; }
+  .js .hero-photo img { animation: photo-in 1600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 700ms ease-out, transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+  .js .reveal-img img { transform: scale(1.06); transition: transform 1600ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .js .reveal-img.is-in img { transform: none; }
+  html:not(.js) .js-only { display: none !important; }
+  .js .contact-bar { animation: bar-in 500ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both; }
+
+
   .icon {
     @apply inline-block h-6 w-6 shrink-0;
     fill: none;
@@ -214,6 +402,25 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+}
+
+@keyframes lg-grow-y { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes lg-grow-x { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes lg-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+@keyframes drawer-out { to { transform: translateX(100%); } }
+@keyframes menu-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes photo-in { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes clip-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes bar-in { from { transform: translateY(100%); } }
+
+/* Sin movimiento si la persona lo pidió: todo aparece en su lugar final */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js .wa-chat .wa-msg { opacity: 1 !important; transform: none !important; }
+  .js .reveal-img img { transform: none !important; }
+  .js .step::before { transform: none !important; }
 }
 
 @layer utilities {

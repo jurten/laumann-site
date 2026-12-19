@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laumann &amp; Asociados | Estudio jurídico en La Plata | Jubilaciones, sucesiones e inmobiliario</title>
-<meta name="description" content="Estudio jurídico en La Plata con más de 30 años de trayectoria. Jubilaciones y pensiones, reajustes de haberes, amparos de salud, sucesiones y derecho inmobiliario. Atención clara y personalizada.">
+<meta name="description" content="Estudio jurídico en La Plata con más de 30 años de trayectoria. Jubilaciones y pensiones, reajustes de haberes, amparos de salud, sucesiones y derecho inmobiliario. Consultas por WhatsApp las 24 horas.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://laumannasociados.com.ar/">
 <meta property="og:title" content="Laumann &amp; Asociados | Estudio jurídico en La Plata">
@@ -21,11 +21,12 @@
 <meta name="twitter:description" content="Jubilaciones, pensiones, reajustes, amparos de salud, sucesiones y derecho inmobiliario. Más de 30 años de trayectoria.">
 <meta name="twitter:image" content="https://laumannasociados.com.ar/og-image.png">
 <meta name="theme-color" content="#F2F1ED">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
-<!-- Aplica el tamaño de letra elegido antes de pintar la página (evita saltos) -->
-<script>try{var s=localStorage.getItem("textSize");if(s)document.documentElement.setAttribute("data-text-size",s);}catch(e){}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<!-- Antes de pintar: tamaño de letra elegido, y si el logotipo se arma (una vez por visita) -->
+<script>try{var d=document.documentElement,s=localStorage.getItem("textSize");if(s)d.setAttribute("data-text-size",s);d.classList.add("js");if(!sessionStorage.getItem("logoPlayed")){d.classList.add("logo-anim");sessionStorage.setItem("logoPlayed","1");}}catch(e){document.documentElement.classList.add("js");}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -41,7 +42,7 @@
   "description": "Estudio jurídico en La Plata con más de 30 años de trayectoria: jubilaciones, pensiones, reajustes de haberes, amparos de salud, sucesiones y derecho inmobiliario.",
   "url": "https://laumannasociados.com.ar/",
   "image": "https://laumannasociados.com.ar/og-image.png",
-  "logo": "https://laumannasociados.com.ar/favicon.png",
+  "logo": "https://laumannasociados.com.ar/icon-512.png",
   "email": "malaumann@gmail.com",
   "openingHours": "Mo-Fr 09:00-16:00",
   "openingHoursSpecification": [{
@@ -55,7 +56,7 @@
     { "@type": "State", "name": "Provincia de Buenos Aires" },
     { "@type": "Country", "name": "Argentina" }
   ],
-  "knowsAbout": ["Jubilaciones", "Pensiones", "Reajuste de haberes", "Amparos de salud", "Sucesiones", "Derecho inmobiliario", "Compraventa de inmuebles", "Contratos de alquiler", "Derecho previsional"],
+  "knowsAbout": ["Jubilaciones", "Pensiones", "Reajuste de haberes", "Amparos de salud", "Sucesiones", "Declaratoria de herederos", "Derecho inmobiliario", "Compraventa de inmuebles", "Contratos de alquiler", "Derecho previsional"],
   "sameAs": ["https://instagram.com/estudiojuridicolaumann.as"],
   "founder": {
     "@type": "Person",
@@ -91,6 +92,21 @@
     },
     {
       "@type": "Question",
+      "name": "Mi obra social o prepaga no me cubre un medicamento o tratamiento. ¿Qué puedo hacer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Primero conviene pedir la cobertura por escrito y guardar la respuesta. Si se la niegan o no contestan a tiempo, se puede presentar un amparo de salud. En casos urgentes se pide además una medida cautelar para que la cobertura empiece mientras dura el juicio." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es obligatorio hacer la sucesión?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No hay un plazo para iniciarla, pero sin la declaratoria de herederos no se pueden vender ni poner a nombre de los herederos los bienes de la persona fallecida, como una casa, un auto o una cuenta bancaria. Cuanto antes se ordene la documentación, más simple suele ser el trámite." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tarda una sucesión?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Depende de la cantidad de bienes, de que los herederos estén de acuerdo y de los tiempos del juzgado. En la primera consulta revisamos su caso y le damos una estimación realista." }
+    },
+    {
+      "@type": "Question",
       "name": "Voy a comprar o vender una propiedad. ¿Por qué conviene consultar a un abogado?",
       "acceptedAnswer": { "@type": "Answer", "text": "Antes de firmar un boleto o pagar una seña conviene verificar que el título esté en regla, que no haya deudas, embargos ni inhibiciones, y que el contrato proteja sus intereses. Revisamos la documentación, redactamos o revisamos el boleto y lo acompañamos hasta la escritura." }
     },
@@ -106,13 +122,18 @@
     },
     {
       "@type": "Question",
+      "name": "¿Quién me responde por WhatsApp?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Fuera del horario del estudio y mientras espera, le responde un asistente automático. Le pregunta sobre su caso y le pide los datos y papeles que el equipo necesita. Cuando hace falta, le pasa la conversación a una persona del estudio, que sigue su consulta en horario de atención." }
+    },
+    {
+      "@type": "Question",
       "name": "¿Tengo que ir en persona?",
       "acceptedAnswer": { "@type": "Answer", "text": "No hace falta para empezar: puede escribirnos por WhatsApp, por email o completar el formulario de esta página. La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs, en La Plata. La dirección se comparte al confirmar el turno." }
     }
   ]
 }
 </script>
-<!-- PENDIENTE: validar con el estudio todas las respuestas de preguntas frecuentes (también las de este JSON-LD), en especial las nuevas de derecho inmobiliario. -->
+<!-- PENDIENTE: validar con el estudio todas las respuestas de preguntas frecuentes (también las de este JSON-LD) y los paneles de cada servicio, en especial sucesiones y derecho inmobiliario. -->
 </head>
 <body class="pb-20 lg:pb-0">
 <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-none focus:bg-ink focus:px-5 focus:py-3 focus:text-white">Saltar al contenido</a>
@@ -120,7 +141,7 @@
 <!-- ================= BARRA DE AYUDA ================= -->
 <div class="bg-ink text-white">
   <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
-    <p class="hidden text-base sm:block">Lunes a viernes de 9 a 16 hs · Atención con turno previo</p>
+    <p class="hidden text-base text-white/90 sm:block">WhatsApp las 24 horas · Atención presencial con turno previo</p>
     <div class="flex items-center gap-1 sm:gap-3" role="group" aria-label="Tamaño de letra">
       <span class="text-base font-semibold">Tamaño de letra:</span>
       <button type="button" class="text-size-btn" data-size="normal" aria-pressed="true" aria-label="Letra normal">A</button>
@@ -131,14 +152,31 @@
 </div>
 
 <!-- ================= NAV ================= -->
-<header class="sticky top-0 z-50 border-b border-line bg-cream">
+<header id="site-header" class="sticky top-0 z-50 border-b border-line bg-cream/95 backdrop-blur-sm">
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Principal">
     <a href="/" class="logo-link" aria-label="Laumann &amp; Asociados, ir al inicio">
-      <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="logo-img">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 256" width="816" height="256" class="logo-svg" focusable="false" aria-hidden="true"><g transform="translate(0.5 29) scale(0.8)"><g transform="translate(-2 0)"><path class="lg-bar" fill="#8E3B46" d="M122.6 142 L181.3 142 L183.5 150 L119.8 150Z"/><path class="lg-l" fill="#1C1B19" d="M31 40H78V43.9Q65 45.5 65 57V199Q65 207 73 207H232V216H31V212.1Q44 210.5 44 199V57Q44 45.5 31 43.9Z"/><path class="lg-a1" fill="#1C1B19" d="M152 40 L160 40 L101 210 L93 210Z"/><path class="lg-a2" fill="#1C1B19" d="M152 40 L161 40 L217.8 210 L197.6 210Z"/></g></g><g transform="translate(203.9 28.2) scale(0.8)"><g class="lg-name"><g transform="translate(8 126.4)" fill="#1C1B19"><path d="M66.4 3.2H65.9L58.2 0H18.5V-3.6H66.1L56.9 -2.1L71.2 -24.1L72.7 -23.7ZM27.2 -81.6V0H4.1V-1.7L14.8 -4.3V-81.6L4.1 -84.1V-85.8H37.9V-84.1Z M113.9 -33.3V-36.9H156.4V-33.3ZM173.5 -4.3 182.9 -1.7V0H149.6V-1.7L160.5 -4.2L130.5 -72.1H132L105.3 -4.6L116.7 -1.7V0H92.2V-1.7L101.3 -4.8L134.2 -87H136.5Z M272 -33.6V-81.5L260.1 -84.1V-85.8H286.7V-84.1L276 -81.5V-32.6Q276 -21.8 272 -14.2Q268.1 -6.7 260.5 -2.8Q252.9 1.2 242.1 1.2Q230.8 1.2 223 -2.8Q215.2 -6.9 211.1 -14.9Q207 -22.9 207 -34.8V-81.6L196.3 -84.1V-85.8H230.1V-84.1L219.4 -81.6V-33.6Q219.4 -24.3 222.3 -18.1Q225.2 -11.9 231.1 -8.9Q236.9 -5.9 245.8 -5.9Q254.3 -5.9 260.1 -8.9Q266 -11.9 269 -18.1Q272 -24.2 272 -33.6Z M418.6 -4.3 429.4 -1.7V0H395.3V-1.7L406 -4.3L400.3 -79.6L401.2 -79.5L367.3 1.2H365.2L328.9 -77.5L329.7 -77.6L324.9 -4.3L336.8 -1.7V0H310.4V-1.7L321.1 -4.3L326.1 -80.2L315.1 -84.1V-85.8H338.3L371.9 -13.1H369.6L399.8 -85.8H424.3V-84.1L412.4 -81.6Z M470.9 -33.3V-36.9H513.3V-33.3ZM530.5 -4.3 539.8 -1.7V0H506.5V-1.7L517.4 -4.2L487.4 -72.1H488.9L462.2 -4.6L473.6 -1.7V0H449.1V-1.7L458.3 -4.8L491.2 -87H493.4Z M571.9 -4.3V-80.6L559.9 -84.1V-85.8H584.3L635.2 -16.6L632 -4.2V-81.5L620.1 -84.1V-85.8H646.7V-84.1L636 -81.5V1.2H633.7L574.1 -79.3L575.8 -81.6V-4.3L587.8 -1.7V0H561.1V-1.7Z M684.5 -4.3V-80.6L672.6 -84.1V-85.8H697L747.9 -16.6L744.7 -4.2V-81.5L732.8 -84.1V-85.8H759.4V-84.1L748.7 -81.5V1.2H746.4L686.8 -79.3L688.5 -81.6V-4.3L700.4 -1.7V0H673.8V-1.7Z"/></g></g><rect class="lg-rule" x="8" y="152.4" width="762.8" height="3" fill="#8E3B46"/><g class="lg-sub"><g transform="translate(154.6 209.2)" fill="#1C1B19"><path d="M14.3 -17.1 12 -16.1Q10.2 -15.1 9.1 -14Q8 -12.9 7.5 -11.7Q7.1 -10.4 7.1 -8.9Q7.1 -6.8 7.8 -5.4Q8.6 -4.1 10.1 -3.3Q11.6 -2.6 13.8 -2.6Q16 -2.6 18 -3.5Q19.9 -4.4 21.6 -6.5L22.4 -7.4Q23.5 -9.1 24.4 -11.3Q25.3 -13.6 26.1 -16.7L22.6 -17.7V-19.1H33.1V-17.7L29.5 -16.7Q28.2 -13 26.8 -10.3Q25.4 -7.5 23.9 -5.5L23.2 -4.7Q21.6 -2.8 19.9 -1.7Q18.2 -0.5 16.4 -0Q14.5 0.5 12.4 0.5Q9 0.5 6.9 -0.6Q4.7 -1.6 3.7 -3.5Q2.7 -5.3 2.7 -7.8Q2.7 -9.8 3.5 -11.6Q4.4 -13.4 6.3 -15Q8.1 -16.5 11.2 -17.8L13.4 -18.8Q16.2 -20.3 17.4 -21.9Q18.6 -23.5 18.6 -25.5Q18.6 -27.4 17.6 -28.5Q16.6 -29.6 14.5 -29.6Q12.5 -29.6 11.4 -28.6Q10.2 -27.6 10.2 -25.8Q10.2 -24.8 10.5 -24Q10.7 -23.1 11.4 -22.1Q12.1 -21.2 13.3 -19.8L28.8 -2.6L33.3 -1.4V0H25.4L10.1 -17.1Q8.5 -18.8 7.7 -20.1Q6.8 -21.5 6.5 -22.6Q6.2 -23.7 6.2 -24.9Q6.2 -27 7.1 -28.6Q8.1 -30.1 10 -31Q11.9 -31.9 14.6 -31.9Q17.3 -31.9 19 -31.1Q20.7 -30.3 21.5 -28.9Q22.3 -27.5 22.3 -25.8Q22.3 -24.6 21.9 -23.5Q21.5 -22.4 20.6 -21.3Q19.7 -20.2 18.1 -19.2Q16.6 -18.2 14.3 -17.1Z M80 -11.1V-13.8H95.7V-11.1ZM102 -2.6 105.7 -1.4V0H92.9V-1.4L96.9 -2.6L86.4 -28.3H87.7L78 -2.6L81.9 -1.4V0H71.2V-1.4L74.8 -2.6L86.5 -31.8H89.8Z M141.7 -30 138.3 -30.7 140.8 -32.9H142.1L143.1 -22.2L141.1 -22.1L137.7 -29L138.9 -27.7Q137.6 -28.6 136.2 -28.9Q134.9 -29.3 133.3 -29.3Q130.2 -29.3 128.5 -28.1Q126.8 -26.8 126.8 -24.5Q126.8 -23 127.4 -22Q128.1 -21 129.2 -20.3Q130.4 -19.7 131.8 -19.2Q133.3 -18.7 134.9 -18.3Q136.5 -17.8 138.1 -17.2Q139.7 -16.6 141.1 -15.6Q142.5 -14.6 143.3 -13Q144.1 -11.5 144.1 -9.1Q144.1 -5.9 142.6 -3.7Q141.1 -1.6 138.4 -0.6Q135.6 0.5 132 0.5Q129.5 0.5 127.6 0.2Q125.7 -0.1 123.6 -0.8L121.9 -9.4H124L129.1 -0.9L124.7 -4Q126.6 -3 128.1 -2.6Q129.7 -2.2 131.6 -2.2Q134.3 -2.2 136.1 -2.8Q138 -3.4 138.9 -4.6Q139.8 -5.9 139.8 -7.9Q139.8 -9.6 139 -10.7Q138.2 -11.8 136.9 -12.5Q135.6 -13.2 134 -13.7Q132.4 -14.1 130.8 -14.6Q129.2 -15.2 127.8 -15.8Q126.3 -16.4 125.2 -17.4Q124 -18.3 123.4 -19.8Q122.7 -21.2 122.7 -23.3Q122.7 -26 124.1 -27.9Q125.4 -29.8 127.8 -30.9Q130.3 -31.9 133.7 -31.9Q135.9 -31.9 137.8 -31.4Q139.7 -31 141.7 -30Z M179.5 -31.9Q183.1 -31.9 186 -30.7Q189 -29.5 191.1 -27.4Q193.2 -25.2 194.3 -22.3Q195.5 -19.3 195.5 -15.7Q195.5 -12.2 194.3 -9.2Q193.2 -6.2 191.1 -4Q188.9 -1.9 186 -0.7Q183.1 0.5 179.5 0.5Q175.9 0.5 173 -0.7Q170.1 -1.9 167.9 -4Q165.8 -6.2 164.7 -9.1Q163.5 -12.1 163.5 -15.6Q163.5 -19.2 164.7 -22.2Q165.8 -25.2 168 -27.3Q170.1 -29.5 173 -30.7Q176 -31.9 179.5 -31.9ZM179.7 -2.4Q183.1 -2.4 185.5 -3.9Q187.9 -5.4 189.2 -8.2Q190.5 -11 190.5 -14.9Q190.5 -19.4 189.1 -22.5Q187.8 -25.7 185.3 -27.3Q182.7 -29 179.3 -29Q175.9 -29 173.5 -27.5Q171.1 -26 169.8 -23.2Q168.5 -20.4 168.5 -16.5Q168.5 -12 169.9 -8.9Q171.3 -5.7 173.8 -4.1Q176.3 -2.4 179.7 -2.4Z M233 -2.3Q234.8 -2.3 236.6 -2.6Q238.4 -3 240.2 -3.6L238.3 -2.1L241.6 -9H243.5L242.7 -1.4Q241 -0.6 238.3 -0Q235.6 0.5 232.5 0.5Q228.4 0.5 225.1 -0.6Q221.9 -1.6 219.5 -3.7Q217.2 -5.7 216 -8.7Q214.8 -11.6 214.8 -15.4Q214.8 -20.5 217 -24.2Q219.2 -27.9 223.2 -29.9Q227.3 -31.9 233.1 -31.9Q234.9 -31.9 236.5 -31.6Q238.1 -31.4 240 -30.9L238.6 -30.7L241.2 -32.9H242.5L243.4 -21.6L241.4 -21.5L238.2 -28.7L239.4 -27.2Q237.5 -28.2 235.9 -28.6Q234.2 -29 232.3 -29Q229.2 -29 226.8 -28.2Q224.5 -27.4 222.9 -25.9Q221.4 -24.3 220.6 -22Q219.8 -19.8 219.8 -16.9Q219.7 -13.3 220.7 -10.6Q221.6 -7.9 223.4 -6Q225.2 -4.2 227.6 -3.2Q230 -2.3 233 -2.3Z M275 -1.4V0H262.5V-1.4L266.4 -2.6V-28.8L262.5 -29.9V-31.4H275V-29.9L271.1 -28.8V-2.6Z M300.6 -11.1V-13.8H316.3V-11.1ZM322.6 -2.6 326.3 -1.4V0H313.4V-1.4L317.5 -2.6L307 -28.3H308.3L298.6 -2.6L302.5 -1.4V0H291.7V-1.4L295.4 -2.6L307 -31.8H310.4Z M369.5 -16.1Q369.5 -22.5 365.9 -25.5Q362.3 -28.6 355.6 -28.6H348.8L348.7 -31.4H356.8Q362.7 -31.4 366.7 -29.7Q370.6 -28.1 372.6 -24.8Q374.5 -21.5 374.5 -16.5Q374.5 -11.2 372.3 -7.6Q370 -3.9 366 -1.9Q362 0 356.8 0H348.7L348.8 -2.8H356.3Q360.4 -2.8 363.3 -4.2Q366.3 -5.5 367.9 -8.5Q369.5 -11.4 369.5 -16.1ZM342.9 0V-1.4L346.8 -2.6V-28.8L342.9 -29.9V-31.4H351.5V0Z M409.9 -31.9Q413.5 -31.9 416.4 -30.7Q419.3 -29.5 421.4 -27.4Q423.5 -25.2 424.7 -22.3Q425.8 -19.3 425.8 -15.7Q425.8 -12.2 424.7 -9.2Q423.5 -6.2 421.4 -4Q419.3 -1.9 416.3 -0.7Q413.4 0.5 409.8 0.5Q406.3 0.5 403.3 -0.7Q400.4 -1.9 398.3 -4Q396.2 -6.2 395 -9.1Q393.9 -12.1 393.9 -15.6Q393.9 -19.2 395 -22.2Q396.2 -25.2 398.3 -27.3Q400.5 -29.5 403.4 -30.7Q406.3 -31.9 409.9 -31.9ZM410.1 -2.4Q413.5 -2.4 415.9 -3.9Q418.3 -5.4 419.6 -8.2Q420.8 -11 420.8 -14.9Q420.8 -19.4 419.5 -22.5Q418.1 -25.7 415.6 -27.3Q413.1 -29 409.7 -29Q406.3 -29 403.9 -27.5Q401.4 -26 400.2 -23.2Q398.9 -20.4 398.9 -16.5Q398.9 -12 400.3 -8.9Q401.6 -5.7 404.1 -4.1Q406.7 -2.4 410.1 -2.4Z M464.8 -30 461.4 -30.7 464 -32.9H465.2L466.2 -22.2L464.3 -22.1L460.9 -29L462 -27.7Q460.7 -28.6 459.4 -28.9Q458 -29.3 456.4 -29.3Q453.3 -29.3 451.6 -28.1Q449.9 -26.8 449.9 -24.5Q449.9 -23 450.6 -22Q451.2 -21 452.4 -20.3Q453.5 -19.7 455 -19.2Q456.4 -18.7 458 -18.3Q459.6 -17.8 461.3 -17.2Q462.9 -16.6 464.3 -15.6Q465.6 -14.6 466.4 -13Q467.3 -11.5 467.3 -9.1Q467.3 -5.9 465.7 -3.7Q464.2 -1.6 461.5 -0.6Q458.8 0.5 455.1 0.5Q452.7 0.5 450.7 0.2Q448.8 -0.1 446.8 -0.8L445 -9.4H447.1L452.3 -0.9L447.8 -4Q449.7 -3 451.3 -2.6Q452.8 -2.2 454.7 -2.2Q457.4 -2.2 459.3 -2.8Q461.1 -3.4 462 -4.6Q463 -5.9 463 -7.9Q463 -9.6 462.2 -10.7Q461.4 -11.8 460.1 -12.5Q458.7 -13.2 457.1 -13.7Q455.5 -14.1 453.9 -14.6Q452.4 -15.2 450.9 -15.8Q449.5 -16.4 448.3 -17.4Q447.2 -18.3 446.5 -19.8Q445.9 -21.2 445.9 -23.3Q445.9 -26 447.2 -27.9Q448.5 -29.8 451 -30.9Q453.4 -31.9 456.9 -31.9Q459.1 -31.9 461 -31.4Q462.9 -31 464.8 -30Z"/></g></g></g></svg>
+
+
     </a>
 
     <div class="hidden items-center gap-5 min-[1180px]:flex xl:gap-6">
-      <a href="#servicios" class="nav-link">Servicios</a>
+      <div class="nav-services">
+        <button type="button" id="services-btn" class="nav-link gap-1.5" aria-expanded="false" aria-controls="services-menu">
+          Servicios
+          <svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="services-menu" class="services-menu" hidden>
+          <ul>
+            <li><a href="#servicio-jubilaciones" data-open-panel="panel-jubilaciones"><span>Jubilaciones y pensiones</span><small>Jubilarse, pensión, aportes que faltan</small></a></li>
+            <li><a href="#servicio-reajustes" data-open-panel="panel-reajustes"><span>Reajustes de haberes</span><small>Cobrar lo que le corresponde</small></a></li>
+            <li><a href="#servicio-salud" data-open-panel="panel-salud"><span>Amparos de salud</span><small>Medicamentos, tratamientos, prepagas</small></a></li>
+            <li><a href="#servicio-sucesiones" data-open-panel="panel-sucesiones"><span>Sucesiones</span><small>Herederos, bienes y acuerdos de familia</small></a></li>
+            <li><a href="#servicio-inmobiliario" data-open-panel="panel-inmobiliario"><span>Derecho inmobiliario</span><small>Compra, venta, alquiler y títulos</small></a></li>
+          </ul>
+          <a href="#servicios" class="services-menu-all">Ver todos los servicios</a>
+        </div>
+      </div>
       <a href="#el-estudio" class="nav-link">El estudio</a>
       <a href="#como-trabajamos" class="nav-link">Cómo trabajamos</a>
       <a href="#preguntas" class="nav-link">Preguntas</a>
@@ -159,7 +197,7 @@
 
 <div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 min-[1180px]:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="flex items-center justify-between px-4 py-3 sm:px-6">
-    <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="logo-img">
+    <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="816" height="256" class="logo-img">
     <button id="close-menu-btn" type="button" class="menu-btn" aria-label="Cerrar menú">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       Cerrar
@@ -167,6 +205,13 @@
   </div>
   <div class="flex flex-col px-6 pt-4 text-2xl">
     <a href="#servicios" class="border-b border-line py-4 font-display text-ink">Servicios</a>
+    <ul class="mobile-services border-b border-line py-2 text-lg">
+      <li><a href="#servicio-jubilaciones">Jubilaciones y pensiones</a></li>
+      <li><a href="#servicio-reajustes">Reajustes de haberes</a></li>
+      <li><a href="#servicio-salud">Amparos de salud</a></li>
+      <li><a href="#servicio-sucesiones">Sucesiones</a></li>
+      <li><a href="#servicio-inmobiliario">Derecho inmobiliario</a></li>
+    </ul>
     <a href="#el-estudio" class="border-b border-line py-4 font-display text-ink">El estudio</a>
     <a href="#como-trabajamos" class="border-b border-line py-4 font-display text-ink">Cómo trabajamos</a>
     <a href="#preguntas" class="border-b border-line py-4 font-display text-ink">Preguntas frecuentes</a>
@@ -180,23 +225,23 @@
 
 <main id="contenido">
 
-<!-- ================= HERO ================= -->
-<!-- Mezcla A+B: papel cálido y foto de arquitectura a sangre (Fantastic Frank / Norm Architects)
-     + una sola línea vertical bordó como firma (BAHR). -->
+<!-- ================= PORTADA ================= -->
 <section class="border-b border-line">
   <div class="grid lg:grid-cols-[1.2fr_1fr]">
     <div class="flex flex-col justify-center px-4 py-14 sm:px-6 md:py-20 lg:px-12 lg:py-24 xl:pl-[max(3rem,calc((100vw-80rem)/2+2rem))]">
-      <h1 class="font-display text-[2.75rem] font-light leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem] 2xl:text-[4.25rem]">Jubilaciones, sucesiones y propiedades en La&nbsp;Plata</h1>
-      <p class="mt-8 max-w-lg text-xl text-muted">Hace más de 30 años acompañamos a personas y familias con estos trámites. Le explicamos todo con palabras simples y nos ocupamos del papeleo.</p>
-      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <p class="eyebrow hero-in" style="--d:0ms">Estudio jurídico · Más de 30 años en La Plata</p>
+      <h1 class="hero-in mt-6 font-display text-[2.75rem] font-light leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem] 2xl:text-[4.25rem]" style="--d:80ms">Jubilaciones, sucesiones y propiedades en La&nbsp;Plata</h1>
+      <p class="hero-in mt-8 max-w-lg text-xl text-muted" style="--d:160ms">Acompañamos a personas y familias con sus trámites previsionales, de salud, de herencia y de vivienda. Le explicamos todo con palabras simples y nos ocupamos del papeleo.</p>
+      <div class="hero-in mt-10 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
         <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp" target="_blank" rel="noopener">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.3l1.2-1.1 2 .9c-.2 1-1 1.7-2 1.7C10.6 15.3 8 12.6 8 9.5c0-1 .8-1.8 1.7-2l.9 2-1.1 1"/></svg>
           Escribir por WhatsApp
         </a>
         <a href="#consulta" class="btn-ghost">Dejar una consulta <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+      <p class="hero-in mt-6 max-w-md text-base text-muted" style="--d:320ms">Puede escribirnos a cualquier hora. Un asistente toma su consulta y una persona del estudio la sigue.</p>
     </div>
-    <figure class="relative min-h-[22rem] sm:min-h-[30rem] lg:min-h-[40rem]">
+    <figure class="hero-photo relative min-h-[22rem] overflow-hidden sm:min-h-[30rem] lg:min-h-[40rem]">
       <picture>
         <source srcset="/img/casa-curutchet.webp" type="image/webp">
         <img src="/img/casa-curutchet.jpg" width="1040" height="1300" alt="Patio de la Casa Curutchet de La Plata: el árbol crece entre los parasoles de hormigón blanco de Le Corbusier" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high">
@@ -207,83 +252,199 @@
 </section>
 
 <!-- ================= SERVICIOS ================= -->
-<!-- Lista grande con filetes (Snøhetta). Cada sub-tema precarga el formulario. -->
+<!-- Cada situación precarga el formulario y el mensaje de WhatsApp. "Qué hacemos" abre el panel lateral. -->
 <section id="servicios" class="scroll-mt-24 border-b border-line py-20 lg:py-28">
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8">
-    <div>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="reveal grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
       <h2 class="section-title">¿En qué lo podemos ayudar?</h2>
-      <p class="section-lead">Toque el tema que se parece a su caso. Lo llevamos al formulario con la consulta preparada.</p>
+      <p class="section-lead lg:mt-0 lg:max-w-lg">Toque la situación que se parece a la suya y le preparamos la consulta. Si quiere saber más antes de escribir, abra el detalle de cada servicio.</p>
     </div>
-    <ul class="border-t border-ink">
-      <li class="svc">
-        <h3><a href="#consulta" data-tramite="Jubilaciones" class="svc-title">Jubilaciones y pensiones <svg class="svc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
-        <ul class="svc-links">
-          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="me quiero jubilar">Me quiero jubilar</a></li>
-          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="falleció mi pareja o un familiar y quiero saber si me corresponde una pensión">Pensión por fallecimiento</a></li>
-          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="me faltan años de aportes">Me faltan años de aportes</a></li>
+
+    <ul class="svc-grid mt-14">
+      <!-- Jubilaciones -->
+      <li id="servicio-jubilaciones" class="svc-card reveal scroll-mt-28">
+        <h3 class="svc-card-title">Jubilaciones y pensiones</h3>
+        <p class="svc-card-text">Iniciar la jubilación, pedir una pensión o completar los aportes que faltan.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de jubilaciones y pensiones">
+          <li><a href="#consulta" class="chip" data-tramite="Jubilaciones" data-situacion="me quiero jubilar">Me quiero jubilar</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Jubilaciones" data-situacion="falleció mi pareja o un familiar y quiero saber si me corresponde una pensión">Pensión por fallecimiento</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Jubilaciones" data-situacion="me faltan años de aportes">Me faltan aportes</a></li>
         </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-jubilaciones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div id="panel-jubilaciones" class="svc-detail" data-tramite="Jubilaciones" hidden>
+          <p class="svc-detail-lead">Lo acompañamos desde el primer papel hasta que empieza a cobrar.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Revisamos su historia laboral y sus aportes.</li>
+            <li>Le decimos qué régimen le corresponde y desde cuándo puede iniciar.</li>
+            <li>Presentamos el trámite ante ANSES o la caja que corresponda y lo seguimos.</li>
+            <li>Pedimos pensiones por fallecimiento para cónyuges, convivientes e hijos.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>DNI y número de CUIL.</li>
+            <li>Clave de Mi ANSES, si la tiene.</li>
+            <li>Recibos de sueldo o certificados de trabajo.</li>
+          </ul>
+        </div>
       </li>
-      <li class="svc">
-        <h3><a href="#consulta" data-tramite="Reajustes" class="svc-title">Reajustes de haberes <svg class="svc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
-        <ul class="svc-links">
-          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="creo que cobro menos de lo que me corresponde">Cobro menos de lo que me corresponde</a></li>
-          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="quiero hacer un reclamo administrativo">Reclamo administrativo</a></li>
-          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="quiero saber si conviene una demanda judicial">Demanda judicial</a></li>
+      <!-- Reajustes -->
+      <li id="servicio-reajustes" class="svc-card reveal scroll-mt-28" style="--d:60ms">
+        <h3 class="svc-card-title">Reajustes de haberes</h3>
+        <p class="svc-card-text">Si su jubilación o pensión se calculó mal o quedó atrasada, se puede reclamar.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de reajustes">
+          <li><a href="#consulta" class="chip" data-tramite="Reajustes" data-situacion="creo que cobro menos de lo que me corresponde">Cobro menos de lo que me corresponde</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Reajustes" data-situacion="quiero saber si conviene una demanda judicial">¿Conviene un juicio?</a></li>
         </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-reajustes" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div id="panel-reajustes" class="svc-detail" data-tramite="Reajustes" hidden>
+          <p class="svc-detail-lead">Antes de reclamar, revisamos sus números y le decimos con franqueza si conviene.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Revisamos cómo se calculó su haber y cómo se actualizó.</li>
+            <li>Presentamos el reclamo administrativo.</li>
+            <li>Si no prospera, iniciamos la demanda judicial y la seguimos hasta el final.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>DNI y número de CUIL.</li>
+            <li>Sus últimos recibos de haberes.</li>
+            <li>La resolución de su jubilación o pensión, si la tiene.</li>
+          </ul>
+        </div>
       </li>
-      <li class="svc">
-        <h3><a href="#consulta" data-tramite="Amparos de Salud" class="svc-title">Amparos de salud <svg class="svc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
-        <ul class="svc-links">
-          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento o tratamiento</a></li>
-          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
-          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="es un caso urgente">Es un caso urgente</a></li>
+      <!-- Amparos de salud -->
+      <li id="servicio-salud" class="svc-card reveal scroll-mt-28" style="--d:120ms">
+        <h3 class="svc-card-title">Amparos de salud</h3>
+        <p class="svc-card-text">Cuando la obra social o la prepaga niega o demora un medicamento, un tratamiento o una prestación.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de amparos de salud">
+          <li><a href="#consulta" class="chip" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Amparos de Salud" data-situacion="es un caso urgente de salud">Es urgente</a></li>
         </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-salud" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div id="panel-salud" class="svc-detail" data-tramite="Amparos de Salud" hidden>
+          <p class="svc-detail-lead">Si es urgente, escríbanos por WhatsApp y dígalo en el primer mensaje.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Reclamamos por escrito a su obra social o prepaga.</li>
+            <li>Si niegan la cobertura o no responden, presentamos un amparo.</li>
+            <li>En casos urgentes pedimos una medida cautelar para que la cobertura empiece mientras dura el juicio.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>DNI y credencial de la obra social o prepaga.</li>
+            <li>La receta u orden médica y un informe de su médico.</li>
+            <li>La respuesta negativa, si se la dieron por escrito.</li>
+          </ul>
+        </div>
       </li>
-      <li class="svc">
-        <h3><a href="#consulta" data-tramite="Sucesiones" class="svc-title">Sucesiones <svg class="svc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
-        <ul class="svc-links">
-          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
-          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
-          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdos entre familiares</a></li>
+      <!-- Sucesiones -->
+      <li id="servicio-sucesiones" class="svc-card reveal scroll-mt-28">
+        <h3 class="svc-card-title">Sucesiones</h3>
+        <p class="svc-card-text">Para que los bienes de un familiar fallecido pasen a nombre de sus herederos.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de sucesiones">
+          <li><a href="#consulta" class="chip" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdo entre familiares</a></li>
         </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-sucesiones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div id="panel-sucesiones" class="svc-detail" data-tramite="Sucesiones" hidden>
+          <p class="svc-detail-lead">Ordenamos los papeles de la familia y llevamos el trámite en el juzgado.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Iniciamos la sucesión y obtenemos la declaratoria de herederos.</li>
+            <li>Inscribimos los bienes a nombre de los herederos: casas, autos y cuentas.</li>
+            <li>Ayudamos a la familia a llegar a un acuerdo para repartir los bienes.</li>
+            <li>Lo orientamos si quieren vender un bien heredado.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>Partida de defunción.</li>
+            <li>DNI de los herederos y partidas que muestren el parentesco.</li>
+            <li>Escrituras o títulos de los bienes, si los tiene.</li>
+          </ul>
+        </div>
       </li>
-      <li class="svc">
-        <h3><a href="#consulta" data-tramite="Inmobiliario" class="svc-title">Derecho inmobiliario <svg class="svc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
-        <!-- PENDIENTE: confirmar con el estudio el alcance exacto de los servicios inmobiliarios -->
-        <ul class="svc-links">
-          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="voy a comprar o vender una propiedad">Comprar o vender una propiedad</a></li>
-          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="necesito un contrato de alquiler">Contrato de alquiler</a></li>
-          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="quiero regularizar una propiedad">Regularizar una propiedad</a></li>
+      <!-- Inmobiliario -->
+      <!-- PENDIENTE: confirmar con el estudio el alcance exacto de los servicios inmobiliarios -->
+      <li id="servicio-inmobiliario" class="svc-card reveal scroll-mt-28" style="--d:60ms">
+        <h3 class="svc-card-title">Derecho inmobiliario</h3>
+        <p class="svc-card-text">Comprar, vender o alquilar con los papeles en regla y un contrato que lo proteja.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de derecho inmobiliario">
+          <li><a href="#consulta" class="chip" data-tramite="Inmobiliario" data-situacion="voy a comprar o vender una propiedad">Comprar o vender</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Inmobiliario" data-situacion="necesito un contrato de alquiler">Contrato de alquiler</a></li>
+          <li><a href="#consulta" class="chip" data-tramite="Inmobiliario" data-situacion="quiero regularizar una propiedad">Regularizar una propiedad</a></li>
         </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-inmobiliario" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div id="panel-inmobiliario" class="svc-detail" data-tramite="Inmobiliario" hidden>
+          <p class="svc-detail-lead">Revisamos todo antes de que firme o pague una seña.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Verificamos el título y que no haya deudas, embargos ni inhibiciones.</li>
+            <li>Redactamos o revisamos la reserva y el boleto, y lo acompañamos hasta la escritura.</li>
+            <li>Redactamos y revisamos contratos de alquiler, para propietarios e inquilinos.</li>
+            <li>Lo asesoramos si surge un problema durante el alquiler o con los papeles de una propiedad.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>Escritura o título de la propiedad.</li>
+            <li>Reserva, boleto o contrato, si ya existen.</li>
+            <li>Boletas de impuestos y servicios.</li>
+          </ul>
+        </div>
       </li>
-      <li class="svc">
-        <h3><a href="#consulta" data-tramite="Otro" class="svc-title text-muted">¿No sabe cómo se llama su trámite? <svg class="svc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
-        <p class="mt-3 text-lg text-muted">No hace falta. Cuéntenos qué le pasa con sus palabras y le decimos por dónde empezar.</p>
+      <!-- Otro -->
+      <li class="svc-card svc-card-dark reveal" style="--d:120ms">
+        <h3 class="svc-card-title">¿No sabe cómo se llama su trámite?</h3>
+        <p class="svc-card-text">No hace falta. Cuéntenos qué le pasa con sus palabras y le decimos por dónde empezar.</p>
+        <a href="#consulta" data-tramite="Otro" class="btn-light mt-auto self-start">Contarnos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </li>
     </ul>
   </div>
 </section>
 
+<!-- Panel lateral del servicio (se completa con el detalle de la tarjeta) -->
+<dialog id="svc-panel" class="drawer" aria-labelledby="svc-panel-title">
+  <div class="drawer-inner">
+    <div class="drawer-head">
+      <h2 id="svc-panel-title" class="font-display text-3xl font-light leading-tight sm:text-4xl"></h2>
+      <button type="button" class="menu-btn" data-close-panel aria-label="Cerrar el detalle del servicio">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        Cerrar
+      </button>
+    </div>
+    <div id="svc-panel-body" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <a href="https://wa.me/5492215250538" class="btn-whatsapp js-panel-whatsapp" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>
+        Consultar por WhatsApp
+      </a>
+      <a href="#consulta" class="btn-ghost js-panel-form">Dejar una consulta</a>
+    </div>
+  </div>
+</dialog>
+
 <!-- ================= EL ESTUDIO ================= -->
 <section id="el-estudio" class="scroll-mt-24 border-b border-line">
   <div class="grid lg:grid-cols-2">
-    <picture class="block">
+    <picture class="reveal-img block overflow-hidden">
       <source srcset="/img/biblioteca-suprema-corte.webp" type="image/webp">
       <img src="/img/biblioteca-suprema-corte.jpg" width="1200" height="900" loading="lazy" alt="Sala de lectura de la Biblioteca de la Suprema Corte de Justicia de la Provincia de Buenos Aires, en La Plata" class="h-72 w-full object-cover sm:h-96 lg:h-full">
     </picture>
     <div class="px-4 py-16 sm:px-6 lg:px-12 lg:py-24 xl:pr-[max(3rem,calc((100vw-80rem)/2+2rem))]">
-      <h2 class="section-title">Laumann &amp; Asociados</h2>
-      <div class="mt-8 max-w-xl space-y-5 text-lg">
-        <p>Somos un estudio jurídico de La Plata con más de tres décadas de trayectoria. Empezamos dedicados al derecho previsional y hoy acompañamos también sucesiones, amparos de salud y operaciones inmobiliarias.</p>
+      <h2 class="section-title reveal">Laumann &amp; Asociados</h2>
+      <div class="reveal mt-8 max-w-xl space-y-5 text-lg">
+        <p>Somos un estudio jurídico de La Plata con más de tres décadas de trayectoria. Empezamos dedicados al derecho previsional y hoy acompañamos también amparos de salud, sucesiones y operaciones inmobiliarias.</p>
         <p>Sabemos que detrás de cada trámite hay una vida de trabajo, una familia o un hogar. Por eso trabajamos de forma simple: escuchar, explicar con claridad y ocuparnos de que reciba lo que le corresponde.</p>
       </div>
-      <ul class="mt-10 max-w-xl border-t border-line text-lg">
-        <li class="border-b border-line py-4">Le explicamos cada paso sin términos complicados.</li>
-        <li class="border-b border-line py-4">Atención personalizada y respuestas a sus dudas.</li>
-        <li class="border-b border-line py-4">Seguimos su caso de principio a fin.</li>
-      </ul>
-      <p class="mt-8 text-muted">Dirección profesional: Dra. María Angélica Laumann.</p>
-      <a href="#consulta" class="btn-primary mt-8">Cuéntenos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <dl class="facts reveal mt-12">
+        <div><dt>años de trayectoria</dt><dd><span data-count="30">30</span>+</dd></div>
+        <div><dt>áreas de trabajo</dt><dd><span data-count="5">5</span></dd></div>
+        <div><dt>de atención por WhatsApp</dt><dd>24&nbsp;h</dd></div>
+      </dl>
+      <p class="reveal mt-10 text-muted">Dirección profesional: Dra. María Angélica Laumann.</p>
+      <a href="#consulta" class="btn-primary reveal mt-8">Cuéntenos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -291,20 +452,23 @@
 <!-- ================= CÓMO TRABAJAMOS ================= -->
 <section id="como-trabajamos" class="scroll-mt-24 border-b border-line py-20 lg:py-28">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl">
+    <div class="reveal max-w-2xl">
       <h2 class="section-title">Cómo trabajamos</h2>
       <p class="section-lead max-w-xl">Cada caso es distinto, pero la forma de trabajar no cambia, y usted está al tanto de todo.</p>
     </div>
-    <ol class="mt-14 grid border-t border-ink md:grid-cols-3">
+    <ol class="steps mt-14 grid md:grid-cols-3">
       <li class="step">
+        <span class="step-num" aria-hidden="true">1</span>
         <h3 class="step-title">Primero, la consulta</h3>
-        <p class="mt-3 text-lg text-muted">Nos cuenta su situación y miramos su documentación. Para empezar alcanza con su DNI y su número de CUIL.</p>
+        <p class="mt-3 text-lg text-muted">Nos cuenta su situación por WhatsApp, por email o en persona. Para empezar alcanza con su DNI y su número de CUIL.</p>
       </li>
       <li class="step">
+        <span class="step-num" aria-hidden="true">2</span>
         <h3 class="step-title">Después, el plan</h3>
         <p class="mt-3 text-lg text-muted">Armamos el camino a seguir y le decimos qué papeles hacen falta. Si falta algo, lo ayudamos a conseguirlo.</p>
       </li>
       <li class="step">
+        <span class="step-num" aria-hidden="true">3</span>
         <h3 class="step-title">Hasta el final, el seguimiento</h3>
         <p class="mt-3 text-lg text-muted">Presentamos el trámite y lo seguimos de cerca. Le avisamos cada novedad hasta que se resuelva.</p>
       </li>
@@ -315,71 +479,108 @@
 <!-- ================= PREGUNTAS FRECUENTES ================= -->
 <section id="preguntas" class="scroll-mt-24 border-b border-line bg-sand/40 py-20 lg:py-28">
   <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-    <div>
+    <div class="reveal">
       <h2 class="section-title">Preguntas frecuentes</h2>
-      <p class="section-lead max-w-xl">Puede abrir cada pregunta por separado. Las respuestas son generales y cada caso requiere un análisis propio.</p>
+      <p class="section-lead max-w-xl">Elija un tema o abra cada pregunta por separado. Las respuestas son generales y cada caso requiere un análisis propio.</p>
     </div>
-    <!-- PENDIENTE: validar con el estudio todas las respuestas -->
+    <div class="faq-filters js-only mt-8" role="group" aria-label="Filtrar preguntas por tema">
+      <button type="button" class="chip" data-topic="todas" aria-pressed="true">Todas</button>
+      <button type="button" class="chip" data-topic="jubilaciones" aria-pressed="false">Jubilaciones</button>
+      <button type="button" class="chip" data-topic="salud" aria-pressed="false">Salud</button>
+      <button type="button" class="chip" data-topic="sucesiones" aria-pressed="false">Sucesiones</button>
+      <button type="button" class="chip" data-topic="propiedades" aria-pressed="false">Propiedades</button>
+      <button type="button" class="chip" data-topic="consulta" aria-pressed="false">La consulta</button>
+    </div>
+    <p id="faq-count" class="sr-only" aria-live="polite"></p>
     <button type="button" id="faq-toggle" class="mt-6 hidden" aria-controls="respuestas">Mostrar todas las respuestas</button>
     <div id="respuestas" class="mt-4 divide-y divide-line border-y border-ink">
-      <details class="faq group">
+      <details class="faq" data-topic="jubilaciones">
         <summary>¿A qué edad me puedo jubilar?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <p>En el régimen general, las mujeres pueden jubilarse a partir de los 60 años y los varones a partir de los 65, con 30 años de aportes. Hay regímenes especiales (docentes, investigadores, tareas insalubres, entre otros) con requisitos distintos. Conviene revisar su historia laboral antes de iniciar el trámite.</p>
+        <div class="faq-body"><p>En el régimen general, las mujeres pueden jubilarse a partir de los 60 años y los varones a partir de los 65, con 30 años de aportes. Hay regímenes especiales (docentes, investigadores, tareas insalubres, entre otros) con requisitos distintos. Conviene revisar su historia laboral antes de iniciar el trámite.</p></div>
       </details>
-      <details class="faq group">
+      <details class="faq" data-topic="jubilaciones">
         <summary>No llego a los 30 años de aportes. ¿Puedo jubilarme igual?<span class="faq-icon" aria-hidden="true"></span></summary>
         <!-- PENDIENTE: validar vigencia actual de moratorias -->
-        <p>Depende de cada caso y de la normativa vigente al momento de consultar. A lo largo de los años existieron moratorias para completar aportes faltantes, y también hay otras alternativas, como el reconocimiento de servicios no registrados o la Pensión Universal para el Adulto Mayor (PUAM). En la consulta revisamos qué opción le conviene.</p>
+        <div class="faq-body"><p>Depende de cada caso y de la normativa vigente al momento de consultar. A lo largo de los años existieron moratorias para completar aportes faltantes, y también hay otras alternativas, como el reconocimiento de servicios no registrados o la Pensión Universal para el Adulto Mayor (PUAM). En la consulta revisamos qué opción le conviene.</p></div>
       </details>
-      <details class="faq group">
+      <details class="faq" data-topic="jubilaciones">
         <summary>Falleció mi pareja. ¿Me corresponde una pensión?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <p>En general, el cónyuge o conviviente de una persona jubilada o que estaba aportando puede pedir pensión por fallecimiento; también pueden corresponderles a hijas e hijos menores o con discapacidad. En el caso de convivientes se pide acreditar un tiempo mínimo de convivencia. Lo ayudamos a reunir la documentación y a presentar el pedido.</p>
+        <div class="faq-body"><p>En general, el cónyuge o conviviente de una persona jubilada o que estaba aportando puede pedir pensión por fallecimiento; también pueden corresponderles a hijas e hijos menores o con discapacidad. En el caso de convivientes se pide acreditar un tiempo mínimo de convivencia. Lo ayudamos a reunir la documentación y a presentar el pedido.</p></div>
       </details>
-      <details class="faq group">
+      <details class="faq" data-topic="jubilaciones">
         <summary>Creo que cobro menos de lo que me corresponde. ¿Qué puedo hacer?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <p>Si su haber se calculó mal o no se actualizó correctamente, se puede pedir un reajuste. Primero se hace un reclamo administrativo y, si no prospera, se puede iniciar una demanda judicial. Antes de empezar revisamos sus recibos y su historia laboral para decirle si conviene reclamar.</p>
+        <div class="faq-body"><p>Si su haber se calculó mal o no se actualizó correctamente, se puede pedir un reajuste. Primero se hace un reclamo administrativo y, si no prospera, se puede iniciar una demanda judicial. Antes de empezar revisamos sus recibos y su historia laboral para decirle si conviene reclamar.</p></div>
       </details>
-      <details class="faq group">
+      <details class="faq" data-topic="salud">
+        <summary>Mi obra social o prepaga no me cubre un medicamento o tratamiento. ¿Qué puedo hacer?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Primero conviene pedir la cobertura por escrito y guardar la respuesta. Si se la niegan o no contestan a tiempo, se puede presentar un amparo de salud. En casos urgentes se pide además una medida cautelar para que la cobertura empiece mientras dura el juicio.</p></div>
+      </details>
+      <details class="faq" data-topic="sucesiones">
+        <summary>¿Es obligatorio hacer la sucesión?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>No hay un plazo para iniciarla, pero sin la declaratoria de herederos no se pueden vender ni poner a nombre de los herederos los bienes de la persona fallecida, como una casa, un auto o una cuenta bancaria. Cuanto antes se ordene la documentación, más simple suele ser el trámite.</p></div>
+      </details>
+      <details class="faq" data-topic="sucesiones">
+        <summary>¿Cuánto tarda una sucesión?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Depende de la cantidad de bienes, de que los herederos estén de acuerdo y de los tiempos del juzgado. En la primera consulta revisamos su caso y le damos una estimación realista.</p></div>
+      </details>
+      <details class="faq" data-topic="propiedades">
         <summary>Voy a comprar o vender una propiedad. ¿Por qué conviene consultar a un abogado?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <p>Antes de firmar un boleto o pagar una seña conviene verificar que el título esté en regla, que no haya deudas, embargos ni inhibiciones, y que el contrato proteja sus intereses. Revisamos la documentación, redactamos o revisamos el boleto y lo acompañamos hasta la escritura.</p>
+        <div class="faq-body"><p>Antes de firmar un boleto o pagar una seña conviene verificar que el título esté en regla, que no haya deudas, embargos ni inhibiciones, y que el contrato proteja sus intereses. Revisamos la documentación, redactamos o revisamos el boleto y lo acompañamos hasta la escritura.</p></div>
       </details>
-      <details class="faq group">
+      <details class="faq" data-topic="propiedades">
         <summary>¿Me pueden ayudar con un contrato de alquiler?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <p>Sí. Redactamos y revisamos contratos de alquiler, tanto para propietarios como para inquilinos, y asesoramos ante problemas durante el contrato: actualizaciones, reparaciones, garantías, devolución del inmueble o reclamos por falta de pago.</p>
+        <div class="faq-body"><p>Sí. Redactamos y revisamos contratos de alquiler, tanto para propietarios como para inquilinos, y asesoramos ante problemas durante el contrato: actualizaciones, reparaciones, garantías, devolución del inmueble o reclamos por falta de pago.</p></div>
       </details>
-      <details class="faq group">
+      <details class="faq" data-topic="consulta">
         <summary>¿Qué documentación tengo que llevar a la primera consulta?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <p>Con su DNI y número de CUIL alcanza para empezar. Si los tiene a mano, sume los papeles relacionados con su consulta: recibos de haberes, historia laboral de Mi ANSES, partidas, escrituras, boletos o contratos.</p>
+        <div class="faq-body"><p>Con su DNI y número de CUIL alcanza para empezar. Si los tiene a mano, sume los papeles relacionados con su consulta: recibos de haberes, historia laboral de Mi ANSES, partidas, escrituras, boletos o contratos.</p></div>
       </details>
-      <details class="faq group">
+      <details class="faq" data-topic="consulta">
         <summary>¿Cuánto cuesta la consulta?<span class="faq-icon" aria-hidden="true"></span></summary>
         <!-- PENDIENTE: costo y modalidad de la primera consulta y de los honorarios -->
-        <p>Puede <a class="link" href="#consulta">consultar el costo antes de pedir un turno</a>. Indique qué trámite necesita y pregunte por los honorarios y las formas de pago.</p>
+        <div class="faq-body"><p>Puede <a class="link" href="#consulta">consultar el costo antes de pedir un turno</a>. Indique qué trámite necesita y pregunte por los honorarios y las formas de pago.</p></div>
       </details>
-      <details class="faq group">
+      <details class="faq" data-topic="consulta">
+        <summary>¿Quién me responde por WhatsApp?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Fuera del horario del estudio y mientras espera, le responde un asistente automático. Le pregunta sobre su caso y le pide los datos y papeles que el equipo necesita. Cuando hace falta, le pasa la conversación a una persona del estudio, que sigue su consulta en horario de atención.</p></div>
+      </details>
+      <details class="faq" data-topic="consulta">
         <summary>¿Tengo que ir en persona?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <p>No hace falta para empezar: puede escribirnos por WhatsApp, por email o completar el formulario de esta página. La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs, en La Plata. La dirección se comparte al confirmar el turno.</p>
+        <div class="faq-body"><p>No hace falta para empezar: puede escribirnos por WhatsApp, por email o completar el formulario de esta página. La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs, en La Plata. La dirección se comparte al confirmar el turno.</p></div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ================= FORMULARIO ================= -->
+<!-- ================= CONTACTO ================= -->
 <section id="consulta" class="scroll-mt-24 py-20 lg:py-28">
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8">
-    <div>
-      <h2 class="section-title">Escríbanos</h2>
-      <p class="section-lead">Complete el formulario y le respondemos el siguiente día hábil. Si prefiere, escríbanos directamente.</p>
-      <dl class="mt-10 border-t border-line">
-        <div class="contact-row"><dt>WhatsApp</dt><dd><a class="link js-whatsapp" href="https://wa.me/5492215250538" target="_blank" rel="noopener">+54 9 221 525-0538</a><span class="block text-base text-muted">Solo mensajes</span></dd></div>
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:px-8">
+    <div class="min-w-0">
+      <h2 class="section-title reveal">Escríbanos</h2>
+      <p class="section-lead reveal">La forma más rápida es WhatsApp. Si prefiere, complete el formulario y le respondemos el siguiente día hábil.</p>
+
+      <div class="wa-card reveal mt-10">
+        <div class="wa-chat" aria-hidden="true">
+          <p class="wa-msg wa-in">Hola, soy el asistente del estudio Laumann. ¿Sobre qué es su consulta?</p>
+          <p class="wa-msg wa-out">Quiero iniciar la sucesión de mi papá.</p>
+          <p class="wa-msg wa-in">Gracias. Para prepararla, ¿me envía una foto de la partida de defunción? Después le paso con una persona del estudio.</p>
+        </div>
+        <p class="mt-6 text-lg"><strong class="font-semibold">WhatsApp, las 24 horas.</strong> Un asistente toma su consulta, le pide los datos y papeles importantes y le pasa con una persona del estudio cuando hace falta.</p>
+        <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp mt-6 w-full sm:w-auto" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.3l1.2-1.1 2 .9c-.2 1-1 1.7-2 1.7C10.6 15.3 8 12.6 8 9.5c0-1 .8-1.8 1.7-2l.9 2-1.1 1"/></svg>
+          +54 9 221 525-0538
+        </a>
+      </div>
+
+      <dl class="reveal mt-10 border-t border-line">
         <div class="contact-row"><dt>Email</dt><dd><a class="link break-all" href="mailto:malaumann@gmail.com">malaumann@gmail.com</a></dd></div>
-        <div class="contact-row"><dt>Horario</dt><dd>Lunes a viernes de 9 a 16 hs</dd></div>
+        <div class="contact-row"><dt>Atención</dt><dd>Lunes a viernes de 9 a 16 hs<span class="block text-base text-muted">WhatsApp recibe mensajes a toda hora.</span></dd></div>
         <!-- La dirección NO se publica. -->
         <div class="contact-row"><dt>Dónde</dt><dd>La Plata, solo con turno previo<span class="block text-base text-muted">La dirección se comparte al confirmar el turno.</span></dd></div>
       </dl>
     </div>
 
-    <div class="min-w-0 border border-line bg-white p-3 sm:p-10">
+    <div class="reveal min-w-0 border border-line bg-white p-4 sm:p-10">
       <p class="mb-6 text-muted">Los campos marcados como <span class="font-semibold">(opcional)</span> se pueden dejar vacíos.</p>
       <form id="contact-form" class="space-y-6" novalidate>
         <div class="hidden" aria-hidden="true">
@@ -440,11 +641,11 @@
 
 </main>
 
-<!-- ================= FOOTER ================= -->
+<!-- ================= PIE ================= -->
 <footer class="bg-ink text-white">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
     <div>
-      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="h-[64px] w-auto" loading="lazy">
+      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="816" height="256" class="h-[64px] w-auto" loading="lazy">
       <p class="mt-3 text-white/90">Estudio jurídico · La Plata</p>
       <!-- PENDIENTE: matrícula profesional -->
       <a href="#contenido" class="mt-4 inline-block py-2 font-semibold text-white underline underline-offset-4">↑ Volver arriba</a>
@@ -452,20 +653,20 @@
     <div>
       <h2 class="footer-title">Servicios</h2>
       <ul class="mt-4 space-y-2">
-        <li><a href="#consulta" data-tramite="Jubilaciones" class="footer-link">Jubilaciones y pensiones</a></li>
-        <li><a href="#consulta" data-tramite="Reajustes" class="footer-link">Reajustes de haberes</a></li>
-        <li><a href="#consulta" data-tramite="Amparos de Salud" class="footer-link">Amparos de salud</a></li>
-        <li><a href="#consulta" data-tramite="Sucesiones" class="footer-link">Sucesiones</a></li>
-        <li><a href="#consulta" data-tramite="Inmobiliario" class="footer-link">Derecho inmobiliario</a></li>
+        <li><a href="#servicio-jubilaciones" class="footer-link">Jubilaciones y pensiones</a></li>
+        <li><a href="#servicio-reajustes" class="footer-link">Reajustes de haberes</a></li>
+        <li><a href="#servicio-salud" class="footer-link">Amparos de salud</a></li>
+        <li><a href="#servicio-sucesiones" class="footer-link">Sucesiones</a></li>
+        <li><a href="#servicio-inmobiliario" class="footer-link">Derecho inmobiliario</a></li>
       </ul>
     </div>
     <div>
       <h2 class="footer-title">Contacto</h2>
       <ul class="mt-4 space-y-2">
-        <li><a href="https://instagram.com/estudiojuridicolaumann.as" target="_blank" rel="noopener" class="footer-link">Instagram @estudiojuridicolaumann.as</a></li>
         <li><a href="https://wa.me/5492215250538" target="_blank" rel="noopener" class="footer-link">WhatsApp +54 9 221 525-0538</a></li>
         <li><a href="mailto:malaumann@gmail.com" class="footer-link break-all">malaumann@gmail.com</a></li>
-        <li class="pt-1 text-white/90">Lunes a viernes de 9 a 16 hs</li>
+        <li><a href="https://instagram.com/estudiojuridicolaumann.as" target="_blank" rel="noopener" class="footer-link">Instagram @estudiojuridicolaumann.as</a></li>
+        <li class="pt-1 text-white/90">Atención: lunes a viernes de 9 a 16 hs</li>
       </ul>
     </div>
     <div>
@@ -482,8 +683,8 @@
   </div>
 </footer>
 
-<!-- ================= BARRA FIJA DE CONTACTO (móvil) ================= -->
-<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-cream p-2 lg:hidden" aria-label="Contacto rápido">
+<!-- ================= BARRA FIJA DE CONTACTO (celular) ================= -->
+<div class="contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-cream p-2 lg:hidden" aria-label="Contacto rápido">
   <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp px-3" target="_blank" rel="noopener">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>
     WhatsApp

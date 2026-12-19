@@ -13,24 +13,72 @@
     "Otro": "una consulta"
   };
 
+  const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function reduceMotion() { return reduceMotionQuery.matches; }
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+  // ===== PREGUNTAS FRECUENTES: filtros, abrir todas y apertura suave =====
   const faqToggle = document.getElementById("faq-toggle");
+  const questions = Array.from(document.querySelectorAll("#respuestas details"));
+  const faqCount = document.getElementById("faq-count");
+
+  function visibleQuestions() {
+    return questions.filter(question => !question.hidden);
+  }
+  function updateToggle() {
+    if (!faqToggle) return;
+    const visible = visibleQuestions();
+    const allOpen = visible.length > 0 && visible.every(question => question.open);
+    faqToggle.textContent = allOpen ? "Ocultar estas respuestas" : "Mostrar estas respuestas";
+  }
   if (faqToggle) {
-    const questions = Array.from(document.querySelectorAll("#respuestas details"));
-    function allOpen() {
-      return questions.every(question => question.open);
-    }
-    function updateToggle() {
-      faqToggle.textContent = allOpen() ? "Ocultar todas las respuestas" : "Mostrar todas las respuestas";
-    }
     faqToggle.addEventListener("click", function () {
-      const open = !allOpen();
-      questions.forEach(question => { question.open = open; });
+      const visible = visibleQuestions();
+      const open = !visible.every(question => question.open);
+      visible.forEach(question => { question.open = open; });
       updateToggle();
     });
     questions.forEach(question => question.addEventListener("toggle", updateToggle));
-    updateToggle();
     faqToggle.classList.remove("hidden");
   }
+
+  document.querySelectorAll(".faq-filters [data-topic]").forEach(function (chip, _, chips) {
+    chip.addEventListener("click", function () {
+      const topic = chip.getAttribute("data-topic");
+      chips.forEach(other => other.setAttribute("aria-pressed", other === chip ? "true" : "false"));
+      questions.forEach(function (question) {
+        question.hidden = topic !== "todas" && question.getAttribute("data-topic") !== topic;
+      });
+      const n = visibleQuestions().length;
+      if (faqCount) faqCount.textContent = n === 1 ? "Se muestra 1 pregunta." : "Se muestran " + n + " preguntas.";
+      updateToggle();
+    });
+  });
+  updateToggle();
+
+  // Apertura y cierre con altura animada (sin animación si se pidió reducir movimiento)
+  questions.forEach(function (question) {
+    const summary = question.querySelector("summary");
+    const body = question.querySelector(".faq-body");
+    if (!summary || !body || !body.animate) return;
+    summary.addEventListener("click", function (e) {
+      if (reduceMotion()) return;
+      e.preventDefault();
+      if (question.classList.contains("is-closing")) return;
+      if (!question.open) {
+        question.open = true;
+        const h = body.scrollHeight;
+        body.animate([{ height: "0px", opacity: 0 }, { height: h + "px", opacity: 1 }], { duration: 320, easing: EASE });
+      } else {
+        question.classList.add("is-closing");
+        const anim = body.animate([{ height: body.offsetHeight + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 240, easing: "ease-in" });
+        anim.onfinish = function () {
+          question.open = false;
+          question.classList.remove("is-closing");
+        };
+      }
+    });
+  });
 
   // ===== WHATSAPP =====
   function whatsappUrl(text) {
@@ -96,27 +144,29 @@
   // ===== PRESELECCIÓN DE TRÁMITE (tarjetas y links del hero) =====
   let currentSituacion = "";
 
-  document.querySelectorAll("[data-tramite]").forEach(function (link) {
+  // Elige el trámite en el formulario, ajusta los enlaces de WhatsApp y lleva al formulario.
+  function goToForm(value, situacion) {
+    if (!tramite || !value) return false;
+    const option = Array.prototype.find.call(tramite.options, function (o) { return o.value === value; });
+    if (!option) return false;
+    tramite.value = value;
+    clearError(tramite, tramiteError);
+    currentSituacion = situacion || "";
+    updateWhatsappLinks(value, currentSituacion);
+
+    const target = document.getElementById("consulta");
+    if (target) {
+      target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", "#consulta");
+    }
+    // Foco en el primer campo sin volver a desplazar la página
+    setTimeout(function () { nombre && nombre.focus({ preventScroll: true }); }, 400);
+    return true;
+  }
+
+  document.querySelectorAll("a[data-tramite]").forEach(function (link) {
     link.addEventListener("click", function (e) {
-      const value = link.getAttribute("data-tramite");
-      if (!tramite || !value) return;
-      const option = Array.prototype.find.call(tramite.options, function (o) { return o.value === value; });
-      if (!option) return;
-
-      e.preventDefault();
-      tramite.value = value;
-      clearError(tramite, tramiteError);
-      currentSituacion = link.getAttribute("data-situacion") || "";
-      updateWhatsappLinks(value, currentSituacion);
-
-      const target = document.getElementById("consulta");
-      if (target) {
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        history.replaceState(null, "", "#consulta");
-      }
-      // Foco en el primer campo sin volver a desplazar la página
-      setTimeout(function () { nombre && nombre.focus({ preventScroll: true }); }, 400);
+      if (goToForm(link.getAttribute("data-tramite"), link.getAttribute("data-situacion"))) e.preventDefault();
     });
   });
 
@@ -242,6 +292,125 @@
         submitBtn.disabled = false;
         submitBtn.textContent = "Enviar consulta";
       }
+    });
+  }
+
+  // ===== PANEL LATERAL DE SERVICIOS =====
+  const panel = document.getElementById("svc-panel");
+  const panelTitle = document.getElementById("svc-panel-title");
+  const panelBody = document.getElementById("svc-panel-body");
+  const panelWhatsapp = panel ? panel.querySelector(".js-panel-whatsapp") : null;
+  const panelForm = panel ? panel.querySelector(".js-panel-form") : null;
+  let panelTramite = "";
+  let panelOpener = null;
+
+  function openPanel(id, opener) {
+    const detail = document.getElementById(id);
+    if (!panel || !detail || typeof panel.showModal !== "function") return false;
+    const card = detail.closest(".svc-card");
+    const heading = card ? card.querySelector(".svc-card-title") : null;
+    panelTramite = detail.getAttribute("data-tramite") || "";
+    panelTitle.textContent = heading ? heading.textContent.trim() : "";
+    panelBody.innerHTML = detail.innerHTML.replace(/<(\/?)h4/g, "<$1h3"); // bajo el título h2 del panel
+    panelBody.scrollTop = 0;
+    if (panelWhatsapp) panelWhatsapp.setAttribute("href", whatsappUrl(whatsappText(panelTramite, "")));
+    panelOpener = opener || null;
+    panel.classList.remove("is-closing");
+    panel.showModal();
+    return true;
+  }
+
+  function closePanel(then) {
+    if (!panel || !panel.open) return;
+    function done() {
+      panel.classList.remove("is-closing");
+      panel.close();
+      if (typeof then === "function") then();
+      else if (panelOpener && document.contains(panelOpener)) panelOpener.focus();
+    }
+    if (reduceMotion()) { done(); return; }
+    panel.classList.add("is-closing");
+    panel.addEventListener("animationend", done, { once: true });
+  }
+
+  if (panel) {
+    panel.addEventListener("cancel", function (e) { e.preventDefault(); closePanel(); });
+    panel.addEventListener("click", function (e) { if (e.target === panel) closePanel(); });
+    panel.querySelectorAll("[data-close-panel]").forEach(function (btn) {
+      btn.addEventListener("click", function () { closePanel(); });
+    });
+    if (panelForm) {
+      panelForm.addEventListener("click", function (e) {
+        e.preventDefault();
+        const value = panelTramite;
+        closePanel(function () { goToForm(value, ""); });
+      });
+    }
+  }
+
+  document.querySelectorAll("button[data-open-panel]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openPanel(btn.getAttribute("data-open-panel"), btn); });
+  });
+
+  // ===== MENÚ DE SERVICIOS (escritorio) =====
+  const servicesBtn = document.getElementById("services-btn");
+  const servicesMenu = document.getElementById("services-menu");
+  if (servicesBtn && servicesMenu) {
+    function setServicesMenu(open) {
+      servicesMenu.hidden = !open;
+      servicesBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    servicesBtn.addEventListener("click", function () { setServicesMenu(servicesMenu.hidden); });
+    document.addEventListener("click", function (e) {
+      if (!servicesMenu.hidden && !servicesMenu.contains(e.target) && !servicesBtn.contains(e.target)) setServicesMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !servicesMenu.hidden) { setServicesMenu(false); servicesBtn.focus(); }
+    });
+    servicesMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        setServicesMenu(false);
+        const id = link.getAttribute("data-open-panel");
+        if (!id) return;
+        // Lleva a la tarjeta y abre su detalle
+        const card = document.querySelector(link.getAttribute("href"));
+        if (card) card.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+        const opener = card ? card.querySelector("button[data-open-panel]") : null;
+        if (openPanel(id, opener)) {
+          e.preventDefault();
+          history.replaceState(null, "", link.getAttribute("href"));
+        }
+      });
+    });
+  }
+
+  // ===== APARICIÓN AL DESPLAZARSE =====
+  const revealTargets = document.querySelectorAll(".reveal, .reveal-img, .step, .wa-chat, .facts");
+  if (reduceMotion() || !("IntersectionObserver" in window)) {
+    revealTargets.forEach(el => el.classList.add("is-in"));
+  } else {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        if (entry.target.classList.contains("facts")) countUp(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+    revealTargets.forEach(el => observer.observe(el));
+  }
+
+  function countUp(root) {
+    root.querySelectorAll("[data-count]").forEach(function (el) {
+      const end = parseInt(el.getAttribute("data-count"), 10);
+      const start = performance.now();
+      const duration = 1100;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
     });
   }
 
