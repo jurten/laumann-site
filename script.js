@@ -414,6 +414,57 @@
     });
   }
 
+  // ===== VIDEO DE PORTADA =====
+  // Solo se reproduce si no se pidió reducir el movimiento ni ahorrar datos. Se pausa fuera de pantalla
+  // y tiene un botón para pausarlo (contenido en movimiento de más de 5 segundos).
+  const heroVideo = document.getElementById("hero-video");
+  const videoToggle = document.getElementById("video-toggle");
+  if (heroVideo && videoToggle) {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    let userPaused = false;
+    let onScreen = true;
+
+    function setToggle(paused) {
+      videoToggle.setAttribute("aria-pressed", paused ? "true" : "false");
+      videoToggle.querySelector("span").textContent = paused ? "Reproducir video" : "Pausar video";
+    }
+    function tryPlay() {
+      if (userPaused || !onScreen) return;
+      const p = heroVideo.play();
+      if (p && p.catch) p.catch(function () { setToggle(true); });
+    }
+
+    if (!reduceMotion() && !saveData) {
+      heroVideo.preload = "auto";
+      videoToggle.hidden = false;
+      tryPlay();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          onScreen = entries[0].isIntersecting;
+          if (onScreen) tryPlay(); else heroVideo.pause();
+        }).observe(heroVideo);
+      }
+    } else {
+      videoToggle.hidden = false;
+      setToggle(true);
+      userPaused = true;
+    }
+
+    heroVideo.addEventListener("play", function () { setToggle(false); });
+    heroVideo.addEventListener("pause", function () { setToggle(true); });
+    videoToggle.addEventListener("click", function () {
+      if (heroVideo.paused) {
+        userPaused = false;
+        heroVideo.preload = "auto";
+        tryPlay();
+      } else {
+        userPaused = true;
+        heroVideo.pause();
+        setToggle(true);
+      }
+    });
+  }
+
   // ===== MOBILE MENU =====
   const menuBtn = document.getElementById("menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");

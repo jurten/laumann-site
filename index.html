@@ -229,8 +229,7 @@
 <section class="border-b border-line">
   <div class="grid lg:grid-cols-[1.2fr_1fr]">
     <div class="flex flex-col justify-center px-4 py-14 sm:px-6 md:py-20 lg:px-12 lg:py-24 xl:pl-[max(3rem,calc((100vw-80rem)/2+2rem))]">
-      <p class="eyebrow hero-in" style="--d:0ms">Estudio jurídico · Más de 30 años en La Plata</p>
-      <h1 class="hero-in mt-6 font-display text-[2.75rem] font-light leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem] 2xl:text-[4.25rem]" style="--d:80ms">Jubilaciones, sucesiones y propiedades en La&nbsp;Plata</h1>
+      <h1 class="hero-in font-display text-[2.75rem] font-light leading-[1.05] tracking-[-0.02em] [text-wrap:balance] sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem] 2xl:text-[4.25rem]" style="--d:80ms">Jubilaciones, sucesiones y propiedades en La&nbsp;Plata</h1>
       <p class="hero-in mt-8 max-w-lg text-xl text-muted" style="--d:160ms">Acompañamos a personas y familias con sus trámites previsionales, de salud, de herencia y de vivienda. Le explicamos todo con palabras simples y nos ocupamos del papeleo.</p>
       <div class="hero-in mt-10 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
         <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp" target="_blank" rel="noopener">
@@ -242,11 +241,17 @@
       <p class="hero-in mt-6 max-w-md text-base text-muted" style="--d:320ms">Puede escribirnos a cualquier hora. Un asistente toma su consulta y una persona del estudio la sigue.</p>
     </div>
     <figure class="hero-photo relative min-h-[22rem] overflow-hidden sm:min-h-[30rem] lg:min-h-[40rem]">
-      <picture>
-        <source srcset="/img/casa-curutchet.webp" type="image/webp">
-        <img src="/img/casa-curutchet.jpg" width="1040" height="1300" alt="Patio de la Casa Curutchet de La Plata: el árbol crece entre los parasoles de hormigón blanco de Le Corbusier" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high">
-      </picture>
-      <figcaption class="absolute bottom-0 left-0 bg-cream px-4 py-2 text-base text-muted">Casa Curutchet, La Plata</figcaption>
+      <!-- Video sin sonido. Arranca solo si la persona no pidió reducir el movimiento; si no, queda el póster. -->
+      <video id="hero-video" class="absolute inset-0 h-full w-full object-cover" muted loop playsinline preload="none" poster="/img/la-plata-poster.jpg" width="720" height="810" aria-hidden="true">
+        <source src="/img/la-plata.webm" type="video/webm">
+        <source src="/img/la-plata.mp4" type="video/mp4">
+      </video>
+      <figcaption class="absolute bottom-0 left-0 bg-cream px-4 py-2 text-base text-muted">Postales de La Plata</figcaption>
+      <button type="button" id="video-toggle" class="video-toggle js-only" aria-pressed="false" hidden>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+        <span>Pausar video</span>
+      </button>
     </figure>
   </div>
 </section>
@@ -679,7 +684,7 @@
   </div>
   <div class="border-t border-white/15">
     <p class="mx-auto max-w-7xl px-4 py-6 text-base text-white/80 sm:px-6 lg:px-8">© 2026 Laumann &amp; Asociados. La información de este sitio es general y no reemplaza una consulta profesional.</p>
-    <p class="mx-auto max-w-7xl px-4 pb-6 text-sm text-white/70 sm:px-6 lg:px-8">Fotos: «Casa Curutchet 01», Roberto Fiadone, y «Biblioteca de la Suprema Corte de Buenos Aires», Juanchilp, vía <a class="underline" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, licencia <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Recortadas para este sitio.</p>
+    <p class="mx-auto max-w-7xl px-4 pb-6 text-sm text-white/70 sm:px-6 lg:px-8">Fotos: «Casa Curutchet 01», Roberto Fiadone, y «Biblioteca de la Suprema Corte de Buenos Aires», Juanchilp, licencia <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. El video de portada suma fotos de la Catedral («CATEDRAL - LA PLATA-221», Embajada de EE. UU. en Argentina, <a class="underline" href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>; «20090808-32-Catedral», Gurugwg, <a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>) y del Palacio Municipal («Frente Municipalidad», Federico Pinto, CC BY-SA 3.0; «Interior Municipalidad de La Plata III», Sergio Panei Pitrau, y «Municipalidad de La Plata», Angelmdq23, <a class="underline" href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a>). Todas vía <a class="underline" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, recortadas y animadas para este sitio; el video se comparte con licencia CC BY-SA 4.0.</p>
   </div>
 </footer>
 
