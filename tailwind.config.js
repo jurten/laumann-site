@@ -22,7 +22,6 @@ module.exports = {
       },
       boxShadow: {
         soft: "0 1px 2px rgba(30, 36, 51, 0.05)",
-        paper: "0 1px 2px rgba(30, 36, 51, 0.06), 0 8px 24px rgba(30, 36, 51, 0.06)",
       },
     },
   },

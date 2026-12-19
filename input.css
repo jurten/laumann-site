@@ -65,40 +65,6 @@
     @apply btn bg-white text-navy hover:bg-sand;
   }
 
-  /* Firma del sitio: la hoja con el margen bordó del papel de actuación.
-     Se usa solo en la hoja del inicio y en el formulario de consulta. */
-  .paper {
-    @apply relative rounded-lg border border-line bg-white shadow-paper;
-  }
-  @media (min-width: 640px) {
-    .paper-margin { padding-left: 4.5rem !important; }
-    .paper-margin::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 2.75rem;
-      width: 2px;
-      background: #8E3B46;
-      opacity: 0.55;
-    }
-  }
-
-  .hero-check {
-    @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-md border-2 border-navy/40;
-  }
-  .hero-check.is-on {
-    @apply border-navy bg-navy text-white;
-  }
-  .hero-check svg {
-    @apply h-5 w-5;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   .section-title {
     @apply text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl;
   }
@@ -122,7 +88,7 @@
   }
 
   .nav-link {
-    @apply inline-flex min-h-[48px] items-center text-lg font-semibold text-ink underline-offset-4 hover:text-navy hover:underline;
+    @apply inline-flex min-h-[48px] items-center whitespace-nowrap text-lg font-semibold text-ink underline-offset-4 hover:text-navy hover:underline;
   }
   .footer-link {
     @apply inline-block py-2 text-white/90 hover:text-white hover:underline;
@@ -139,45 +105,58 @@
   .text-size-btn[aria-pressed="true"] {
     @apply border-white bg-white text-navy;
   }
-  .choice {
-    @apply flex min-h-[60px] items-center justify-between gap-3 rounded-xl border-2 border-line bg-white px-5 py-3 text-lg font-semibold text-navy transition-colors hover:border-navy;
-  }
-  .choice-arrow {
-    @apply text-2xl text-muted transition-transform duration-150;
-  }
-  .choice:hover .choice-arrow { transform: translateX(4px); }
-
-  .service {
-    @apply flex h-full flex-col py-8;
-  }
-  .service h3 {
-    @apply text-2xl font-medium sm:text-3xl;
-  }
-  .service-list {
-    @apply mt-4 flex-1 space-y-2 text-ink;
-  }
-  .service-list li {
-    @apply relative pl-6;
-  }
-  .service-list li::before {
-    content: "";
-    @apply absolute left-0 top-[0.65em] h-2 w-2 rounded-full bg-navy;
-  }
-  .service-cta {
-    @apply mt-6 inline-block text-lg font-semibold text-navy underline decoration-line decoration-2 underline-offset-4 transition-colors group-hover:decoration-navy;
-  }
-
   .faq summary {
-    @apply flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-xl font-semibold text-navy transition-colors hover:bg-cream;
+    @apply flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl font-semibold text-navy transition-colors hover:text-accent;
   }
   .faq summary::-webkit-details-marker { display: none; }
   .faq > p {
-    @apply px-6 pb-6 text-ink;
+    @apply pb-6 pr-14 text-ink;
   }
   .faq-icon {
     @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-2 border-line text-2xl font-normal leading-none transition-transform duration-150;
   }
   .faq[open] .faq-icon { transform: rotate(45deg); }
+
+  /* Filete corto bordó: separa título y contenido (patrón de Irwin Mitchell) */
+  .rule {
+    @apply block h-[3px] w-16 rounded-full bg-accent;
+  }
+  .btn-sm {
+    min-height: 48px;
+    @apply self-start px-5 text-base;
+  }
+
+  /* Áreas de práctica: columna con sub-temas, filete y botón */
+  .area {
+    @apply flex flex-col rounded-2xl bg-sand p-7 sm:p-8;
+  }
+  .area h3 {
+    @apply text-2xl font-medium leading-tight sm:text-[1.75rem];
+  }
+  .area-links {
+    @apply mb-6 mt-5 flex-1 divide-y divide-navy/10;
+  }
+  .area-links a {
+    @apply flex min-h-[52px] items-center justify-between gap-3 py-3 font-semibold text-ink transition-colors hover:text-accent;
+  }
+  .area-links a span {
+    @apply text-xl text-accent transition-transform duration-150;
+  }
+  .area-links a:hover span { transform: translateX(4px); }
+  .area .rule { @apply mb-6; }
+  .area-dark {
+    @apply bg-navy text-white;
+  }
+  .area-dark h3 { @apply text-white; }
+  .area-dark .rule { @apply bg-white/60; }
+
+  .step-num {
+    @apply flex h-14 w-14 items-center justify-center rounded-full border-2 border-accent font-display text-2xl font-medium text-accent;
+  }
+
+  .contact-card {
+    @apply flex items-center gap-4 rounded-xl border border-line bg-white px-5 py-4;
+  }
 
   .icon {
     @apply inline-block h-6 w-6 shrink-0;
