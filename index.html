@@ -20,13 +20,13 @@
 <meta name="twitter:title" content="Laumann &amp; Asociados | Estudio jurídico en La Plata">
 <meta name="twitter:description" content="Jubilaciones, pensiones, reajustes, amparos de salud, sucesiones y derecho inmobiliario. Más de 30 años de trayectoria.">
 <meta name="twitter:image" content="https://laumannasociados.com.ar/og-image.png">
-<meta name="theme-color" content="#1B2E4B">
+<meta name="theme-color" content="#F3EFE7">
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- Aplica el tamaño de letra elegido antes de pintar la página (evita saltos) -->
 <script>try{var s=localStorage.getItem("textSize");if(s)document.documentElement.setAttribute("data-text-size",s);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <!-- Sin "address" a propósito: la atención es con turno y la dirección no se divulga. -->
 <script type="application/ld+json">
@@ -113,10 +113,10 @@
 <!-- PENDIENTE: validar con el estudio todas las respuestas de preguntas frecuentes (también las de este JSON-LD), en especial las nuevas de derecho inmobiliario. -->
 </head>
 <body class="pb-20 lg:pb-0">
-<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-navy focus:px-5 focus:py-3 focus:text-white">Saltar al contenido</a>
+<a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-none focus:bg-ink focus:px-5 focus:py-3 focus:text-white">Saltar al contenido</a>
 
 <!-- ================= BARRA DE AYUDA ================= -->
-<div class="bg-navy text-white">
+<div class="bg-ink text-white">
   <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
     <p class="hidden text-base sm:block">Lunes a viernes de 9 a 16 hs · Atención con turno previo</p>
     <div class="flex items-center gap-3" role="group" aria-label="Tamaño de letra">
@@ -129,11 +129,12 @@
 </div>
 
 <!-- ================= NAV ================= -->
-<header class="sticky top-0 z-50 border-b border-line bg-white">
+<header class="sticky top-0 z-50 border-b border-line bg-cream">
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Principal">
-    <a href="/" class="flex items-center gap-2 whitespace-nowrap font-display text-lg font-medium text-navy min-[400px]:text-xl sm:gap-3 sm:text-2xl">
-      <svg class="h-9 w-9 shrink-0" viewBox="0 0 40 40" aria-hidden="true"><path fill="#1B2E4B" d="M4 15 20 6l16 9z"/><rect x="6" y="16" width="28" height="3" fill="#1B2E4B"/><g fill="#1B2E4B"><rect x="9" y="20" width="4" height="12" rx="1"/><rect x="18" y="20" width="4" height="12" rx="1"/><rect x="27" y="20" width="4" height="12" rx="1"/></g><rect x="5" y="32" width="30" height="3" rx="1" fill="#1B2E4B"/></svg>
-      <span>Laumann &amp; Asociados</span>
+    <a href="/" class="flex items-center gap-3 whitespace-nowrap text-ink">
+      <span class="font-display text-2xl sm:text-[1.75rem]">Laumann</span>
+      <span class="h-7 w-[2px] bg-accent" aria-hidden="true"></span>
+      <span class="text-base font-medium sm:text-lg">&amp; Asociados</span>
     </a>
 
     <div class="hidden items-center gap-5 lg:flex xl:gap-6">
@@ -158,18 +159,18 @@
 
 <div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 lg:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="flex items-center justify-between px-4 py-3 sm:px-6">
-    <span class="font-display text-2xl font-medium text-navy">Laumann &amp; Asociados</span>
+    <span class="font-display text-2xl text-ink">Laumann &amp; Asociados</span>
     <button id="close-menu-btn" type="button" class="menu-btn" aria-label="Cerrar menú">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       Cerrar
     </button>
   </div>
   <div class="flex flex-col px-6 pt-4 text-2xl">
-    <a href="#servicios" class="border-b border-line py-4 font-display text-navy">Servicios</a>
-    <a href="#el-estudio" class="border-b border-line py-4 font-display text-navy">El estudio</a>
-    <a href="#como-trabajamos" class="border-b border-line py-4 font-display text-navy">Cómo trabajamos</a>
-    <a href="#preguntas" class="border-b border-line py-4 font-display text-navy">Preguntas frecuentes</a>
-    <a href="#consulta" class="py-4 font-display text-navy">Dejar una consulta</a>
+    <a href="#servicios" class="border-b border-line py-4 font-display text-ink">Servicios</a>
+    <a href="#el-estudio" class="border-b border-line py-4 font-display text-ink">El estudio</a>
+    <a href="#como-trabajamos" class="border-b border-line py-4 font-display text-ink">Cómo trabajamos</a>
+    <a href="#preguntas" class="border-b border-line py-4 font-display text-ink">Preguntas frecuentes</a>
+    <a href="#consulta" class="py-4 font-display text-ink">Dejar una consulta</a>
     <div class="mt-6 flex flex-col gap-3 pb-10">
       <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       <a href="mailto:malaumann@gmail.com" class="btn-ghost">Enviar un email</a>
@@ -180,190 +181,172 @@
 <main id="contenido">
 
 <!-- ================= HERO ================= -->
-<!-- Estructura tomada de Irwin Mitchell (private client): título serif sobre azul, foto real a la derecha, acciones claras. -->
-<section class="bg-navy text-white">
-  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-8 lg:py-20">
-    <div>
-      <p class="font-display text-xl italic text-white/80">Estudio jurídico en La Plata desde hace más de 30 años</p>
-      <h1 class="mt-4 text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">Jubilaciones, pensiones, sucesiones y propiedades, explicadas con claridad</h1>
-      <p class="mt-6 max-w-xl text-xl text-white/90">Cuéntenos su situación por WhatsApp o email. Le decimos qué se puede hacer y nos ocupamos del papeleo.</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.3l1.2-1.1 2 .9c-.2 1-1 1.7-2 1.7C10.6 15.3 8 12.6 8 9.5c0-1 .8-1.8 1.7-2l.9 2-1.1 1"/></svg>
-          Escribir por WhatsApp
-        </a>
-        <a href="#consulta" class="btn-light">Dejar una consulta</a>
+<!-- Mezcla A+B: papel cálido y foto de arquitectura a sangre (Fantastic Frank / Norm Architects)
+     + una sola línea vertical bordó como firma (BAHR). -->
+<section class="border-b border-line">
+  <div class="grid lg:grid-cols-2">
+    <div class="flex flex-col px-4 py-12 sm:px-6 md:py-16 lg:px-12 lg:py-20 xl:pl-[max(3rem,calc((100vw-80rem)/2+2rem))]">
+      <p class="label">Estudio jurídico en La Plata</p>
+      <div class="sig mt-8 lg:mt-12">
+        <h1 class="font-display text-5xl font-light leading-[1.04] tracking-tight sm:text-6xl xl:text-7xl">Jubilaciones, sucesiones y propiedades, <em class="italic">con calma y claridad</em></h1>
+        <p class="mt-8 max-w-lg text-xl text-muted">Hace más de 30 años acompañamos a personas y familias de La Plata. Le explicamos todo con palabras simples y nos ocupamos del papeleo.</p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.3l1.2-1.1 2 .9c-.2 1-1 1.7-2 1.7C10.6 15.3 8 12.6 8 9.5c0-1 .8-1.8 1.7-2l.9 2-1.1 1"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <a href="#consulta" class="btn-ghost">Dejar una consulta</a>
+        </div>
+        <p id="status-indicator" class="mt-6 inline-flex items-center gap-3 font-semibold" aria-live="polite">
+          <span id="status-dot" class="h-3 w-3 rounded-full bg-ink/30" aria-hidden="true"></span>
+          <span id="status-text">Lunes a viernes de 9 a 16 hs</span>
+        </p>
       </div>
-      <p id="status-indicator" class="mt-6 inline-flex items-center gap-3 font-semibold" aria-live="polite">
-        <span id="status-dot" class="h-3 w-3 rounded-full bg-white/50" aria-hidden="true"></span>
-        <span id="status-text">Lunes a viernes de 9 a 16 hs</span>
-      </p>
+      <dl class="mt-14 grid gap-6 border-t border-line pt-6 sm:grid-cols-3 lg:mt-auto lg:pt-8">
+        <div><dt class="font-display text-2xl">Más de 30 años</dt><dd class="mt-1 text-muted">de trayectoria</dd></div>
+        <!-- PENDIENTE: matrícula profesional (tomo, folio y colegio) -->
+        <div><dt class="font-display text-2xl">Matriculados</dt><dd class="mt-1 text-muted">[PENDIENTE: matrícula]</dd></div>
+        <div><dt class="font-display text-2xl">Con turno</dt><dd class="mt-1 text-muted">lunes a viernes, 9 a 16 hs</dd></div>
+      </dl>
     </div>
-    <figure class="relative">
+    <figure class="relative min-h-[22rem] sm:min-h-[30rem] lg:min-h-[44rem]">
       <picture>
-        <source srcset="/img/casa-de-justicia.webp" type="image/webp">
-        <img src="/img/casa-de-justicia.jpg" width="880" height="1073" alt="Frente del Palacio de Justicia de La Plata, con la inscripción Casa de Justicia y la estatua de la Justicia" class="aspect-[4/5] w-full rounded-2xl object-cover lg:aspect-[4/4.6]" fetchpriority="high">
+        <source srcset="/img/casa-curutchet.webp" type="image/webp">
+        <img src="/img/casa-curutchet.jpg" width="1040" height="1300" alt="Patio de la Casa Curutchet de La Plata: el árbol crece entre los parasoles de hormigón blanco de Le Corbusier" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high">
       </picture>
-      <figcaption class="mt-3 text-base text-white/75">Palacio de Justicia, La Plata</figcaption>
+      <figcaption class="absolute bottom-0 left-0 bg-cream px-4 py-2 text-base text-muted">Casa Curutchet, La Plata</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ================= CONFIANZA ================= -->
-<section aria-label="Por qué confiar" class="border-b border-line bg-white">
-  <ul class="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line lg:px-8">
-    <li class="md:pr-8">
-      <p class="font-display text-2xl font-medium text-navy">Más de 30 años</p>
-      <p class="mt-1 text-muted">de trayectoria en La Plata</p>
-    </li>
-    <li class="md:px-8">
-      <!-- PENDIENTE: matrícula profesional (tomo, folio y colegio) -->
-      <p class="font-display text-2xl font-medium text-navy">Abogados matriculados</p>
-      <p class="mt-1 text-muted">Colegio de Abogados [PENDIENTE: matrícula]</p>
-    </li>
-    <li class="md:pl-8">
-      <p class="font-display text-2xl font-medium text-navy">Sin vueltas</p>
-      <p class="mt-1 text-muted">Le explicamos todo con palabras simples</p>
-    </li>
-  </ul>
-</section>
-
 <!-- ================= SERVICIOS ================= -->
-<!-- Columnas de áreas con sub-temas y flechas, filete bordó corto y botón azul (patrón Irwin Mitchell). -->
-<section id="servicios" class="scroll-mt-24 py-20 lg:py-24">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-3xl text-center">
-      <h2 class="section-title">¿En qué lo podemos ayudar?</h2>
-      <p class="section-lead">Toque el tema que se parece a su caso. Lo llevamos directo al formulario con la consulta preparada.</p>
-      <span class="rule mx-auto mt-6" aria-hidden="true"></span>
+<!-- Lista grande con filetes (Snøhetta). Cada sub-tema precarga el formulario. -->
+<section id="servicios" class="scroll-mt-24 border-b border-line py-20 lg:py-28">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8">
+    <div>
+      <p class="label">Servicios</p>
+      <h2 class="section-title mt-4">¿En qué lo podemos ayudar?</h2>
+      <p class="section-lead">Toque el tema que se parece a su caso. Lo llevamos al formulario con la consulta preparada.</p>
     </div>
-
-    <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      <li class="area">
-        <h3>Jubilaciones y pensiones</h3>
-        <ul class="area-links">
-          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="me quiero jubilar">Me quiero jubilar <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="falleció mi pareja o un familiar y quiero saber si me corresponde una pensión">Pensión por fallecimiento <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="me faltan años de aportes">Me faltan años de aportes <span aria-hidden="true">→</span></a></li>
+    <ul class="border-t border-ink">
+      <li class="svc">
+        <h3><a href="#consulta" data-tramite="Jubilaciones" class="svc-title">Jubilaciones y pensiones <span aria-hidden="true">→</span></a></h3>
+        <ul class="svc-links">
+          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="me quiero jubilar">Me quiero jubilar</a></li>
+          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="falleció mi pareja o un familiar y quiero saber si me corresponde una pensión">Pensión por fallecimiento</a></li>
+          <li><a href="#consulta" data-tramite="Jubilaciones" data-situacion="me faltan años de aportes">Me faltan años de aportes</a></li>
         </ul>
-        <span class="rule" aria-hidden="true"></span>
-        <a href="#consulta" data-tramite="Jubilaciones" class="btn-primary btn-sm">Consultar</a>
       </li>
-      <li class="area">
-        <h3>Reajustes de haberes</h3>
-        <ul class="area-links">
-          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="creo que cobro menos de lo que me corresponde">Cobro menos de lo que me corresponde <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="quiero hacer un reclamo administrativo">Reclamo administrativo <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="quiero saber si conviene una demanda judicial">Demanda judicial <span aria-hidden="true">→</span></a></li>
+      <li class="svc">
+        <h3><a href="#consulta" data-tramite="Reajustes" class="svc-title">Reajustes de haberes <span aria-hidden="true">→</span></a></h3>
+        <ul class="svc-links">
+          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="creo que cobro menos de lo que me corresponde">Cobro menos de lo que me corresponde</a></li>
+          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="quiero hacer un reclamo administrativo">Reclamo administrativo</a></li>
+          <li><a href="#consulta" data-tramite="Reajustes" data-situacion="quiero saber si conviene una demanda judicial">Demanda judicial</a></li>
         </ul>
-        <span class="rule" aria-hidden="true"></span>
-        <a href="#consulta" data-tramite="Reajustes" class="btn-primary btn-sm">Consultar</a>
       </li>
-      <li class="area">
-        <h3>Amparos de salud</h3>
-        <ul class="area-links">
-          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento o tratamiento <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="es un caso urgente">Es un caso urgente <span aria-hidden="true">→</span></a></li>
+      <li class="svc">
+        <h3><a href="#consulta" data-tramite="Amparos de Salud" class="svc-title">Amparos de salud <span aria-hidden="true">→</span></a></h3>
+        <ul class="svc-links">
+          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento o tratamiento</a></li>
+          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
+          <li><a href="#consulta" data-tramite="Amparos de Salud" data-situacion="es un caso urgente">Es un caso urgente</a></li>
         </ul>
-        <span class="rule" aria-hidden="true"></span>
-        <a href="#consulta" data-tramite="Amparos de Salud" class="btn-primary btn-sm">Consultar</a>
       </li>
-      <li class="area">
-        <h3>Sucesiones</h3>
-        <ul class="area-links">
-          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdos entre familiares <span aria-hidden="true">→</span></a></li>
+      <li class="svc">
+        <h3><a href="#consulta" data-tramite="Sucesiones" class="svc-title">Sucesiones <span aria-hidden="true">→</span></a></h3>
+        <ul class="svc-links">
+          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
+          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
+          <li><a href="#consulta" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdos entre familiares</a></li>
         </ul>
-        <span class="rule" aria-hidden="true"></span>
-        <a href="#consulta" data-tramite="Sucesiones" class="btn-primary btn-sm">Consultar</a>
       </li>
-      <li class="area">
-        <h3>Derecho inmobiliario</h3>
+      <li class="svc">
+        <h3><a href="#consulta" data-tramite="Inmobiliario" class="svc-title">Derecho inmobiliario <span aria-hidden="true">→</span></a></h3>
         <!-- PENDIENTE: confirmar con el estudio el alcance exacto de los servicios inmobiliarios -->
-        <ul class="area-links">
-          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="voy a comprar o vender una propiedad">Comprar o vender una propiedad <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="necesito un contrato de alquiler">Contrato de alquiler <span aria-hidden="true">→</span></a></li>
-          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="quiero regularizar una propiedad">Regularizar una propiedad <span aria-hidden="true">→</span></a></li>
+        <ul class="svc-links">
+          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="voy a comprar o vender una propiedad">Comprar o vender una propiedad</a></li>
+          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="necesito un contrato de alquiler">Contrato de alquiler</a></li>
+          <li><a href="#consulta" data-tramite="Inmobiliario" data-situacion="quiero regularizar una propiedad">Regularizar una propiedad</a></li>
         </ul>
-        <span class="rule" aria-hidden="true"></span>
-        <a href="#consulta" data-tramite="Inmobiliario" class="btn-primary btn-sm">Consultar</a>
       </li>
-      <li class="area area-dark">
-        <h3>¿No sabe cómo se llama su trámite?</h3>
-        <p class="mt-4 flex-1 text-lg text-white/90">No hace falta. Cuéntenos qué le pasa con sus palabras y le decimos por dónde empezar.</p>
-        <span class="rule" aria-hidden="true"></span>
-        <a href="#consulta" data-tramite="Otro" class="btn-light btn-sm">Contar mi caso</a>
+      <li class="svc">
+        <h3><a href="#consulta" data-tramite="Otro" class="svc-title text-muted">¿No sabe cómo se llama su trámite? <span aria-hidden="true">→</span></a></h3>
+        <p class="mt-3 text-lg text-muted">No hace falta. Cuéntenos qué le pasa con sus palabras y le decimos por dónde empezar.</p>
       </li>
     </ul>
   </div>
 </section>
 
-<!-- ================= EL ESTUDIO (panel destacado foto + azul) ================= -->
-<section id="el-estudio" class="scroll-mt-24 bg-sand py-20 lg:py-24">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-3xl text-center">
-      <h2 class="section-title">No tiene que hacer este trámite solo</h2>
-      <span class="rule mx-auto mt-6" aria-hidden="true"></span>
-    </div>
-    <div class="mt-12 grid overflow-hidden rounded-2xl bg-navy lg:grid-cols-2">
-      <picture>
-        <source srcset="/img/biblioteca-suprema-corte.webp" type="image/webp">
-        <img src="/img/biblioteca-suprema-corte.jpg" width="1200" height="900" loading="lazy" alt="Sala de lectura de la Biblioteca de la Suprema Corte de Justicia de la Provincia de Buenos Aires, en La Plata" class="h-64 w-full object-cover sm:h-80 lg:h-full">
-      </picture>
-      <div class="p-8 text-white sm:p-12">
-        <h3 class="text-3xl font-medium leading-tight text-white sm:text-4xl">Laumann &amp; Asociados</h3>
-        <div class="mt-6 space-y-5 text-lg text-white/90">
-          <p>Somos un estudio jurídico de La Plata con más de tres décadas de trayectoria. Empezamos dedicados al derecho previsional y hoy acompañamos también sucesiones, amparos de salud y operaciones inmobiliarias.</p>
-          <p>Sabemos que detrás de cada trámite hay una vida de trabajo, una familia o un hogar. Por eso trabajamos de forma simple: escuchar, explicar con claridad y ocuparnos de que reciba lo que le corresponde.</p>
-        </div>
-        <span class="rule mt-8" aria-hidden="true"></span>
-        <p class="mt-6 text-white/80">Dirección profesional: Dra. María Angélica Laumann. Matrícula: [PENDIENTE: tomo/folio y Colegio de Abogados]</p>
-        <a href="#consulta" class="btn-light mt-8">Cuéntenos su caso</a>
+<!-- ================= EL ESTUDIO ================= -->
+<section id="el-estudio" class="scroll-mt-24 border-b border-line">
+  <div class="grid lg:grid-cols-2">
+    <picture class="block">
+      <source srcset="/img/biblioteca-suprema-corte.webp" type="image/webp">
+      <img src="/img/biblioteca-suprema-corte.jpg" width="1200" height="900" loading="lazy" alt="Sala de lectura de la Biblioteca de la Suprema Corte de Justicia de la Provincia de Buenos Aires, en La Plata" class="h-72 w-full object-cover sm:h-96 lg:h-full">
+    </picture>
+    <div class="px-4 py-16 sm:px-6 lg:px-12 lg:py-24 xl:pr-[max(3rem,calc((100vw-80rem)/2+2rem))]">
+      <p class="label">El estudio</p>
+      <h2 class="section-title mt-4">Laumann &amp; Asociados</h2>
+      <div class="mt-8 max-w-xl space-y-5 text-lg">
+        <p>Somos un estudio jurídico de La Plata con más de tres décadas de trayectoria. Empezamos dedicados al derecho previsional y hoy acompañamos también sucesiones, amparos de salud y operaciones inmobiliarias.</p>
+        <p>Sabemos que detrás de cada trámite hay una vida de trabajo, una familia o un hogar. Por eso trabajamos de forma simple: escuchar, explicar con claridad y ocuparnos de que reciba lo que le corresponde.</p>
       </div>
+      <ul class="mt-10 max-w-xl border-t border-line text-lg">
+        <li class="border-b border-line py-4">Le explicamos cada paso sin términos complicados.</li>
+        <li class="border-b border-line py-4">Atención personalizada y respuestas a sus dudas.</li>
+        <li class="border-b border-line py-4">Seguimos su caso de principio a fin.</li>
+      </ul>
+      <p class="mt-8 text-muted">Dirección profesional: Dra. María Angélica Laumann. Matrícula: [PENDIENTE: tomo/folio y Colegio de Abogados]</p>
+      <a href="#consulta" class="btn-primary mt-8">Cuéntenos su caso</a>
     </div>
   </div>
 </section>
 
 <!-- ================= CÓMO TRABAJAMOS ================= -->
-<section id="como-trabajamos" class="scroll-mt-24 py-20 lg:py-24">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-3xl text-center">
-      <h2 class="section-title">Cómo trabajamos</h2>
-      <p class="section-lead">Cada caso es distinto, pero la forma de trabajar es siempre la misma, y usted está al tanto de todo.</p>
-      <span class="rule mx-auto mt-6" aria-hidden="true"></span>
+<section id="como-trabajamos" class="scroll-mt-24 border-b border-line py-20 lg:py-28">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8">
+    <div>
+      <p class="label">Cómo trabajamos</p>
+      <h2 class="section-title mt-4">Tres pasos, siempre los mismos</h2>
+      <p class="section-lead">Cada caso es distinto, pero la forma de trabajar no cambia, y usted está al tanto de todo.</p>
     </div>
-    <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
-      <li>
-        <span class="step-num" aria-hidden="true">1</span>
-        <h3 class="mt-5 text-2xl font-medium">Consulta inicial</h3>
-        <p class="mt-3 text-muted">Nos cuenta su situación y miramos su documentación. Para empezar alcanza con su DNI y su número de CUIL.</p>
+    <ol class="border-t border-ink">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">01</span>
+        <div>
+          <h3 class="text-2xl sm:text-3xl">Consulta inicial</h3>
+          <p class="mt-3 text-lg text-muted">Nos cuenta su situación y miramos su documentación. Para empezar alcanza con su DNI y su número de CUIL.</p>
+        </div>
       </li>
-      <li>
-        <span class="step-num" aria-hidden="true">2</span>
-        <h3 class="mt-5 text-2xl font-medium">Plan de trabajo</h3>
-        <p class="mt-3 text-muted">Armamos el camino a seguir y le decimos qué papeles hacen falta. Si falta algo, lo ayudamos a conseguirlo.</p>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">02</span>
+        <div>
+          <h3 class="text-2xl sm:text-3xl">Plan de trabajo</h3>
+          <p class="mt-3 text-lg text-muted">Armamos el camino a seguir y le decimos qué papeles hacen falta. Si falta algo, lo ayudamos a conseguirlo.</p>
+        </div>
       </li>
-      <li>
-        <span class="step-num" aria-hidden="true">3</span>
-        <h3 class="mt-5 text-2xl font-medium">Gestión y seguimiento</h3>
-        <p class="mt-3 text-muted">Presentamos el trámite y lo seguimos de cerca. Le avisamos cada novedad hasta que se resuelva.</p>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">03</span>
+        <div>
+          <h3 class="text-2xl sm:text-3xl">Gestión y seguimiento</h3>
+          <p class="mt-3 text-lg text-muted">Presentamos el trámite y lo seguimos de cerca. Le avisamos cada novedad hasta que se resuelva.</p>
+        </div>
       </li>
     </ol>
   </div>
 </section>
 
 <!-- ================= PREGUNTAS FRECUENTES ================= -->
-<section id="preguntas" class="scroll-mt-24 border-t border-line bg-white py-20 lg:py-24">
-  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-    <div class="text-center">
-      <h2 class="section-title">Preguntas frecuentes</h2>
+<section id="preguntas" class="scroll-mt-24 border-b border-line py-20 lg:py-28">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8">
+    <div>
+      <p class="label">Preguntas frecuentes</p>
+      <h2 class="section-title mt-4">Antes de escribirnos</h2>
       <p class="section-lead">Toque una pregunta para ver la respuesta. Son respuestas generales: cada caso necesita un análisis propio.</p>
-      <span class="rule mx-auto mt-6" aria-hidden="true"></span>
     </div>
     <!-- PENDIENTE: validar con el estudio todas las respuestas -->
-    <div class="mt-10 divide-y divide-line border-y border-line">
+    <div class="divide-y divide-line border-y border-ink">
       <details class="faq group">
         <summary>¿A qué edad me puedo jubilar?<span class="faq-icon" aria-hidden="true">+</span></summary>
         <p>En el régimen general, las mujeres pueden jubilarse a partir de los 60 años y los varones a partir de los 65, con 30 años de aportes. Hay regímenes especiales (docentes, investigadores, tareas insalubres, entre otros) con requisitos distintos. Conviene revisar su historia laboral antes de iniciar el trámite.</p>
@@ -407,34 +390,22 @@
 </section>
 
 <!-- ================= FORMULARIO ================= -->
-<section id="consulta" class="scroll-mt-24 border-t border-line py-20 lg:py-24">
-  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:px-8">
+<section id="consulta" class="scroll-mt-24 py-20 lg:py-28">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8">
     <div>
-      <h2 class="section-title">Estamos para ayudarlo</h2>
+      <p class="label">Contacto</p>
+      <h2 class="section-title mt-4">Escríbanos</h2>
       <p class="section-lead">Complete el formulario y le respondemos el siguiente día hábil. Si prefiere, escríbanos directamente.</p>
-      <span class="rule mt-6" aria-hidden="true"></span>
-      <ul class="mt-8 space-y-4">
-        <li class="contact-card">
-          <svg class="icon text-navy" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.3l1.2-1.1 2 .9c-.2 1-1 1.7-2 1.7C10.6 15.3 8 12.6 8 9.5c0-1 .8-1.8 1.7-2l.9 2-1.1 1"/></svg>
-          <p><span class="block text-base text-muted">WhatsApp (solo mensajes)</span><a class="link js-whatsapp" href="https://wa.me/5492215250538" target="_blank" rel="noopener">+54 9 221 525-0538</a></p>
-        </li>
-        <li class="contact-card">
-          <svg class="icon text-navy" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          <p><span class="block text-base text-muted">Email</span><a class="link break-all" href="mailto:malaumann@gmail.com">malaumann@gmail.com</a></p>
-        </li>
-        <li class="contact-card">
-          <svg class="icon text-navy" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <p><span class="block text-base text-muted">Horario</span>Lunes a viernes de 9 a 16 hs</p>
-        </li>
-        <li class="contact-card">
-          <svg class="icon text-navy" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <!-- La dirección NO se publica. -->
-          <p><span class="block text-base text-muted">Dónde atendemos</span>La Plata, solo con turno previo. La dirección se comparte al confirmar el turno.</p>
-        </li>
-      </ul>
+      <dl class="mt-10 border-t border-line">
+        <div class="contact-row"><dt>WhatsApp</dt><dd><a class="link js-whatsapp" href="https://wa.me/5492215250538" target="_blank" rel="noopener">+54 9 221 525-0538</a><span class="block text-base text-muted">Solo mensajes</span></dd></div>
+        <div class="contact-row"><dt>Email</dt><dd><a class="link break-all" href="mailto:malaumann@gmail.com">malaumann@gmail.com</a></dd></div>
+        <div class="contact-row"><dt>Horario</dt><dd>Lunes a viernes de 9 a 16 hs</dd></div>
+        <!-- La dirección NO se publica. -->
+        <div class="contact-row"><dt>Dónde</dt><dd>La Plata, solo con turno previo<span class="block text-base text-muted">La dirección se comparte al confirmar el turno.</span></dd></div>
+      </dl>
     </div>
 
-    <div class="rounded-2xl border border-line bg-white p-6 sm:p-10">
+    <div class="border border-line bg-white p-6 sm:p-10">
       <p class="mb-6 text-muted">Los campos marcados como <span class="font-semibold">(opcional)</span> se pueden dejar vacíos.</p>
       <form id="contact-form" class="space-y-6" novalidate>
         <div class="hidden" aria-hidden="true">
@@ -496,7 +467,7 @@
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer class="bg-navy text-white">
+<footer class="bg-ink text-white">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
     <div>
       <p class="font-display text-2xl font-medium">Laumann &amp; Asociados</p>
@@ -534,7 +505,7 @@
   </div>
   <div class="border-t border-white/15">
     <p class="mx-auto max-w-7xl px-4 py-6 text-base text-white/80 sm:px-6 lg:px-8">© 2026 Laumann &amp; Asociados. La información de este sitio es general y no reemplaza una consulta profesional.</p>
-    <p class="mx-auto max-w-7xl px-4 pb-6 text-sm text-white/70 sm:px-6 lg:px-8">Fotos: «Palacio de Justicia de La Plata», Mariano Méndez, y «Biblioteca de la Suprema Corte de Buenos Aires», Juanchilp, vía <a class="underline" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, licencia <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Recortadas para este sitio.</p>
+    <p class="mx-auto max-w-7xl px-4 pb-6 text-sm text-white/70 sm:px-6 lg:px-8">Fotos: «Casa Curutchet 01», Roberto Fiadone, y «Biblioteca de la Suprema Corte de Buenos Aires», Juanchilp, vía <a class="underline" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, licencia <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Recortadas para este sitio.</p>
   </div>
 </footer>
 

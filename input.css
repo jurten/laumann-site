@@ -13,7 +13,7 @@
     @apply bg-cream text-ink font-sans text-base antialiased;
   }
   h1, h2, h3 {
-    @apply font-display text-navy;
+    @apply font-display font-normal text-ink;
     font-optical-sizing: auto;
   }
   ::selection {
@@ -26,13 +26,13 @@
   button:focus-visible,
   summary:focus-visible,
   [tabindex]:focus-visible {
-    outline: 3px solid #1B2E4B;
+    outline: 3px solid #1C1B19;
     outline-offset: 3px;
-    border-radius: 0.5rem;
+    border-radius: 0;
   }
-  .bg-navy a:focus-visible,
-  .bg-navy button:focus-visible,
-  .bg-navy:is(a, button):focus-visible {
+  .bg-ink a:focus-visible,
+  .bg-ink button:focus-visible,
+  .bg-ink:is(a, button):focus-visible {
     outline-color: #FFFFFF;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -45,42 +45,84 @@
 }
 
 @layer components {
-  /* Una sola curva y duraciones cortas: solo color, fondo y borde */
+  /* Botones: rectos, sin sombra; solo cambian color y fondo */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 font-semibold text-lg leading-tight no-underline transition-colors duration-150 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-none px-6 text-lg font-semibold leading-tight no-underline transition-colors duration-150;
     min-height: 52px;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-primary {
-    @apply btn bg-navy text-white hover:bg-[#13213a];
+    @apply btn bg-ink text-cream hover:bg-black;
   }
   .btn-whatsapp {
     @apply btn text-white hover:bg-[#17603c];
     background-color: #1F7A4D; /* 5.3:1 con texto blanco */
   }
   .btn-ghost {
-    @apply btn border-2 border-navy bg-transparent text-navy hover:bg-navy hover:text-white;
+    @apply btn border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-cream;
   }
   .btn-light {
-    @apply btn bg-white text-navy hover:bg-sand;
+    @apply btn bg-cream text-ink hover:bg-white;
+  }
+
+  /* Firma del sitio (BAHR): una sola línea vertical bordó junto al título principal */
+  .sig {
+    @apply border-l-2 border-accent pl-6 sm:pl-10;
+  }
+  /* Rótulo de sección: chico, en minúscula, sin espaciado extra */
+  .label {
+    @apply text-lg font-medium text-muted;
   }
 
   .section-title {
-    @apply text-3xl font-medium tracking-tight sm:text-4xl lg:text-5xl;
+    @apply text-4xl font-light leading-[1.08] tracking-tight sm:text-5xl;
   }
   .section-lead {
-    @apply mt-4 text-xl text-muted;
+    @apply mt-5 max-w-md text-xl text-muted;
   }
 
   .link {
-    @apply font-semibold text-navy underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:decoration-navy;
+    @apply font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent;
+  }
+
+  /* Servicios: lista grande con filetes (Snøhetta) */
+  .svc {
+    @apply border-b border-line py-7 sm:py-8;
+  }
+  .svc-title {
+    @apply flex items-baseline justify-between gap-6 font-sans text-3xl font-normal leading-tight tracking-tight text-ink transition-colors hover:text-accent sm:text-4xl;
+  }
+  .svc-title span {
+    @apply text-2xl text-accent transition-transform duration-150;
+  }
+  .svc-title:hover span { transform: translateX(6px); }
+  .svc-links {
+    @apply mt-3 flex flex-wrap gap-x-8;
+  }
+  .svc-links a {
+    @apply inline-flex min-h-[44px] items-center text-lg text-muted underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-ink hover:decoration-accent;
+  }
+
+  /* Pasos numerados en filas */
+  .step {
+    @apply grid grid-cols-[4rem_1fr] gap-4 border-b border-line py-8 sm:grid-cols-[6rem_1fr];
+  }
+  .step-num {
+    @apply font-display text-4xl font-light leading-none text-ink sm:text-5xl;
+  }
+
+  .contact-row {
+    @apply grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-4 text-lg;
+  }
+  .contact-row dt {
+    @apply text-muted;
   }
 
   .field-label {
     @apply mb-2 block font-semibold text-ink;
   }
   .field {
-    @apply block w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/70 focus:border-navy focus:ring-4 focus:ring-navy/15;
+    @apply block w-full rounded-none border-2 border-field bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/70 focus:border-ink focus:ring-4 focus:ring-ink/10;
     min-height: 52px;
   }
   .field-error {
@@ -88,75 +130,35 @@
   }
 
   .nav-link {
-    @apply inline-flex min-h-[48px] items-center whitespace-nowrap text-lg font-semibold text-ink underline-offset-4 hover:text-navy hover:underline;
+    @apply inline-flex min-h-[48px] items-center whitespace-nowrap text-lg font-medium text-ink underline-offset-[6px] hover:underline hover:decoration-accent hover:decoration-2;
   }
   .footer-link {
-    @apply inline-block py-2 text-white/90 hover:text-white hover:underline;
+    @apply inline-block py-2 text-cream/90 hover:text-cream hover:underline;
   }
   .footer-title {
-    @apply font-sans text-lg font-semibold text-white;
+    @apply font-sans text-lg font-semibold text-cream;
   }
   .menu-btn {
-    @apply inline-flex min-h-[52px] items-center gap-2 rounded-xl border-2 border-navy px-5 font-semibold text-navy transition-colors hover:bg-sand;
+    @apply inline-flex min-h-[52px] items-center gap-2 rounded-none border-2 border-ink px-5 font-semibold text-ink transition-colors hover:bg-sand;
   }
   .text-size-btn {
-    @apply inline-flex h-11 min-w-[44px] items-center justify-center rounded-lg border-2 border-white/40 px-2 font-semibold leading-none text-white transition-colors hover:bg-white/10;
+    @apply inline-flex h-11 min-w-[44px] items-center justify-center rounded-none border-2 border-white/40 px-2 font-semibold leading-none text-white transition-colors hover:bg-white/10;
   }
   .text-size-btn[aria-pressed="true"] {
-    @apply border-white bg-white text-navy;
+    @apply border-cream bg-cream text-ink;
   }
+
   .faq summary {
-    @apply flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl font-semibold text-navy transition-colors hover:text-accent;
+    @apply flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-5 text-xl font-medium text-ink transition-colors hover:text-accent;
   }
   .faq summary::-webkit-details-marker { display: none; }
   .faq > p {
-    @apply pb-6 pr-14 text-ink;
+    @apply pb-6 pr-14 text-lg text-muted;
   }
   .faq-icon {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-2 border-line text-2xl font-normal leading-none transition-transform duration-150;
+    @apply flex h-10 w-10 shrink-0 items-center justify-center border border-ink text-2xl font-light leading-none transition-transform duration-150;
   }
   .faq[open] .faq-icon { transform: rotate(45deg); }
-
-  /* Filete corto bordó: separa título y contenido (patrón de Irwin Mitchell) */
-  .rule {
-    @apply block h-[3px] w-16 rounded-full bg-accent;
-  }
-  .btn-sm {
-    min-height: 48px;
-    @apply self-start px-5 text-base;
-  }
-
-  /* Áreas de práctica: columna con sub-temas, filete y botón */
-  .area {
-    @apply flex flex-col rounded-2xl bg-sand p-7 sm:p-8;
-  }
-  .area h3 {
-    @apply text-2xl font-medium leading-tight sm:text-[1.75rem];
-  }
-  .area-links {
-    @apply mb-6 mt-5 flex-1 divide-y divide-navy/10;
-  }
-  .area-links a {
-    @apply flex min-h-[52px] items-center justify-between gap-3 py-3 font-semibold text-ink transition-colors hover:text-accent;
-  }
-  .area-links a span {
-    @apply text-xl text-accent transition-transform duration-150;
-  }
-  .area-links a:hover span { transform: translateX(4px); }
-  .area .rule { @apply mb-6; }
-  .area-dark {
-    @apply bg-navy text-white;
-  }
-  .area-dark h3 { @apply text-white; }
-  .area-dark .rule { @apply bg-white/60; }
-
-  .step-num {
-    @apply flex h-14 w-14 items-center justify-center rounded-full border-2 border-accent font-display text-2xl font-medium text-accent;
-  }
-
-  .contact-card {
-    @apply flex items-center gap-4 rounded-xl border border-line bg-white px-5 py-4;
-  }
 
   .icon {
     @apply inline-block h-6 w-6 shrink-0;

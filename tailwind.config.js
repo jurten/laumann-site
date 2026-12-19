@@ -4,13 +4,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        cream: "#FAF6EF",   // fondo
-        ink: "#1E2433",     // texto principal
-        navy: "#1B2E4B",    // marca
-        sand: "#EFE7DC",    // fondo cálido neutro
-        accent: "#8E3B46",  // bordó: acento de marca (7.6:1 con texto blanco)
-        muted: "#4A5263",   // texto secundario (7.3:1 sobre cream)
-        line: "#E4DCCB",    // bordes
+        cream: "#F3EFE7",   // papel cálido (fondo)
+        ink: "#1C1B19",     // tinta: texto, botones y filetes fuertes (15:1 sobre papel)
+        sand: "#E8E1D5",    // papel más oscuro
+        accent: "#8E3B46",  // bordó: único acento (línea firma, subrayados, hover)
+        muted: "#504C45",   // texto secundario (7.4:1 sobre papel)
+        line: "#D8D0C2",    // filetes finos decorativos
+        field: "#77736C",   // bordes de campos (4.7:1 sobre blanco)
         error: "#B42318",   // mensajes de error (6.6:1 sobre blanco)
       },
       fontFamily: {
@@ -19,9 +19,6 @@ module.exports = {
       },
       fontSize: {
         base: ["1.125rem", { lineHeight: "1.65" }],
-      },
-      boxShadow: {
-        soft: "0 1px 2px rgba(30, 36, 51, 0.05)",
       },
     },
   },

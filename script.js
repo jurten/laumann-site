@@ -72,8 +72,8 @@
     }
 
     text.textContent = message;
-    dot.classList.toggle("bg-[#5BD38D]", isOpen);
-    dot.classList.toggle("bg-white/50", !isOpen);
+    dot.classList.toggle("bg-[#1F7A4D]", isOpen);
+    dot.classList.toggle("bg-ink/30", !isOpen);
   }
 
   updateStatus();
@@ -171,8 +171,8 @@
 
   function showFormMessage(message, isError) {
     formMessage.textContent = message;
-    formMessage.classList.remove("hidden", "text-error", "text-navy");
-    formMessage.classList.add(isError ? "text-error" : "text-navy");
+    formMessage.classList.remove("hidden", "text-error", "text-ink");
+    formMessage.classList.add(isError ? "text-error" : "text-ink");
   }
 
   // ===== FORM SUBMIT =====
