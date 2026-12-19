@@ -19,33 +19,15 @@ export async function onRequestPost(context) {
       return jsonResponse({ error: "Spam detected" }, 400);
     }
 
-    const cleanEmail = String(email).trim();
-    const cleanTelefono = String(telefono).trim();
-
-    // Required fields: nombre, trámite y al menos un medio de contacto (teléfono o email)
-    if (!String(nombre).trim() || !String(tramite).trim()) {
+    // Required fields
+    if (!nombre.trim() || !email.trim() || !tramite.trim()) {
       return jsonResponse({ error: "Missing required fields" }, 400);
     }
-    if (!cleanEmail && !cleanTelefono) {
-      return jsonResponse({ error: "Missing contact (telefono or email)" }, 400);
-    }
 
-    // Trámites aceptados (deben coincidir con las opciones del formulario)
-    const TRAMITES = ["Jubilaciones", "Reajustes", "Amparos de Salud", "Sucesiones", "Inmobiliario", "Otro"];
-    if (!TRAMITES.includes(String(tramite).trim())) {
-      return jsonResponse({ error: "Invalid tramite" }, 400);
-    }
-
-    // Email validation (solo si se informó)
+    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (cleanEmail && !emailRegex.test(cleanEmail)) {
+    if (!emailRegex.test(email.trim())) {
       return jsonResponse({ error: "Invalid email" }, 400);
-    }
-
-    // Phone validation (solo si se informó)
-    const phoneRegex = /^[\d\s()+-]{6,20}$/;
-    if (cleanTelefono && !phoneRegex.test(cleanTelefono)) {
-      return jsonResponse({ error: "Invalid phone" }, 400);
     }
 
     // Turnstile validation
@@ -94,14 +76,14 @@ export async function onRequestPost(context) {
         html: `
           <h2>Nueva consulta desde la web</h2>
           <p><strong>Nombre:</strong> ${escapeHtml(nombre)}</p>
-          <p><strong>WhatsApp:</strong> ${escapeHtml(cleanTelefono) || "No proporcionado"}</p>
-          <p><strong>Email:</strong> ${escapeHtml(cleanEmail) || "No proporcionado"}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Teléfono:</strong> ${escapeHtml(telefono) || "No proporcionado"}</p>
           <p><strong>Trámite:</strong> ${escapeHtml(tramite)}</p>
           <p><strong>Situación:</strong><br>
             ${mensaje ? escapeHtml(mensaje) : "No especificada"}
           </p>
         `,
-        ...(cleanEmail ? { reply_to: cleanEmail } : {})
+        reply_to: email.trim()
       })
     });
 
@@ -113,8 +95,8 @@ export async function onRequestPost(context) {
       );
     }
 
-    // 2) Auto-reply to the user (best effort, solo si dejó email)
-    if (cleanEmail) try {
+    // 2) Auto-reply to the user (best effort)
+    try {
       const autoReplyResponse = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -123,7 +105,7 @@ export async function onRequestPost(context) {
         },
         body: JSON.stringify({
           from: "Estudio Jurídico Laumann & Asociados <consultas@send.laumannasociados.com.ar>",
-          to: [cleanEmail],
+          to: [email.trim()],
           subject: "Hemos recibido su consulta",
           html: `
             <p>Hola ${escapeHtml(nombre)},</p>
