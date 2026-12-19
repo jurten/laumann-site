@@ -73,7 +73,7 @@
 
     text.textContent = message;
     dot.classList.toggle("bg-[#5BD38D]", isOpen);
-    dot.classList.toggle("bg-accent-soft", !isOpen);
+    dot.classList.toggle("bg-white/50", !isOpen);
   }
 
   updateStatus();
@@ -259,7 +259,7 @@
         }
         updateWhatsappLinks("", "");
 
-        showFormMessage("¡Gracias! Recibimos su consulta y le respondemos a la brevedad.", false);
+        showFormMessage("Gracias. Recibimos su consulta y le respondemos a la brevedad.", false);
       } catch (error) {
         showFormMessage(
           "No pudimos recibir su consulta en este momento. Pruebe de nuevo o escríbanos por WhatsApp.",
