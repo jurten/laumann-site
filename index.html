@@ -121,7 +121,7 @@
 <div class="bg-ink text-white">
   <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
     <p class="hidden text-base sm:block">Lunes a viernes de 9 a 16 hs · Atención con turno previo</p>
-    <div class="flex items-center gap-3" role="group" aria-label="Tamaño de letra">
+    <div class="flex items-center gap-1 sm:gap-3" role="group" aria-label="Tamaño de letra">
       <span class="text-base font-semibold">Tamaño de letra:</span>
       <button type="button" class="text-size-btn" data-size="normal" aria-pressed="true" aria-label="Letra normal">A</button>
       <button type="button" class="text-size-btn text-xl" data-size="grande" aria-pressed="false" aria-label="Letra grande">A+</button>
@@ -134,14 +134,10 @@
 <header class="sticky top-0 z-50 border-b border-line bg-cream">
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Principal">
     <a href="/" class="logo-link" aria-label="Laumann &amp; Asociados, ir al inicio">
-      <picture>
-        <source media="(min-width: 1280px)" srcset="/img/logo.svg">
-        <source media="(min-width: 640px) and (max-width: 1023.98px)" srcset="/img/logo.svg">
-        <img src="/img/logo-stacked.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="logo-img">
-      </picture>
+      <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="logo-img">
     </a>
 
-    <div class="hidden items-center gap-5 lg:flex xl:gap-6">
+    <div class="hidden items-center gap-5 min-[1180px]:flex xl:gap-6">
       <a href="#servicios" class="nav-link">Servicios</a>
       <a href="#el-estudio" class="nav-link">El estudio</a>
       <a href="#como-trabajamos" class="nav-link">Cómo trabajamos</a>
@@ -154,16 +150,16 @@
       </a>
     </div>
 
-    <button id="menu-btn" type="button" class="menu-btn lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <button id="menu-btn" type="button" class="menu-btn min-[1180px]:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       Menú
     </button>
   </nav>
 </header>
 
-<div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 lg:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
+<div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 min-[1180px]:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="flex items-center justify-between px-4 py-3 sm:px-6">
-    <img src="/img/logo-stacked.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="h-[44px] w-auto">
+    <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="logo-img">
     <button id="close-menu-btn" type="button" class="menu-btn" aria-label="Cerrar menú">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       Cerrar
@@ -321,46 +317,47 @@
   <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
     <div>
       <h2 class="section-title">Preguntas frecuentes</h2>
-      <p class="section-lead max-w-xl">Toque una pregunta para ver la respuesta. Son respuestas generales: cada caso necesita un análisis propio.</p>
+      <p class="section-lead max-w-xl">Puede abrir cada pregunta por separado. Las respuestas son generales y cada caso requiere un análisis propio.</p>
     </div>
     <!-- PENDIENTE: validar con el estudio todas las respuestas -->
-    <div class="mt-12 divide-y divide-line border-y border-ink">
+    <button type="button" id="faq-toggle" class="mt-6 hidden" aria-controls="respuestas">Mostrar todas las respuestas</button>
+    <div id="respuestas" class="mt-4 divide-y divide-line border-y border-ink">
       <details class="faq group">
-        <summary>¿A qué edad me puedo jubilar?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>¿A qué edad me puedo jubilar?<span class="faq-icon" aria-hidden="true"></span></summary>
         <p>En el régimen general, las mujeres pueden jubilarse a partir de los 60 años y los varones a partir de los 65, con 30 años de aportes. Hay regímenes especiales (docentes, investigadores, tareas insalubres, entre otros) con requisitos distintos. Conviene revisar su historia laboral antes de iniciar el trámite.</p>
       </details>
       <details class="faq group">
-        <summary>No llego a los 30 años de aportes. ¿Puedo jubilarme igual?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>No llego a los 30 años de aportes. ¿Puedo jubilarme igual?<span class="faq-icon" aria-hidden="true"></span></summary>
         <!-- PENDIENTE: validar vigencia actual de moratorias -->
         <p>Depende de cada caso y de la normativa vigente al momento de consultar. A lo largo de los años existieron moratorias para completar aportes faltantes, y también hay otras alternativas, como el reconocimiento de servicios no registrados o la Pensión Universal para el Adulto Mayor (PUAM). En la consulta revisamos qué opción le conviene.</p>
       </details>
       <details class="faq group">
-        <summary>Falleció mi pareja. ¿Me corresponde una pensión?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>Falleció mi pareja. ¿Me corresponde una pensión?<span class="faq-icon" aria-hidden="true"></span></summary>
         <p>En general, el cónyuge o conviviente de una persona jubilada o que estaba aportando puede pedir pensión por fallecimiento; también pueden corresponderles a hijas e hijos menores o con discapacidad. En el caso de convivientes se pide acreditar un tiempo mínimo de convivencia. Lo ayudamos a reunir la documentación y a presentar el pedido.</p>
       </details>
       <details class="faq group">
-        <summary>Creo que cobro menos de lo que me corresponde. ¿Qué puedo hacer?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>Creo que cobro menos de lo que me corresponde. ¿Qué puedo hacer?<span class="faq-icon" aria-hidden="true"></span></summary>
         <p>Si su haber se calculó mal o no se actualizó correctamente, se puede pedir un reajuste. Primero se hace un reclamo administrativo y, si no prospera, se puede iniciar una demanda judicial. Antes de empezar revisamos sus recibos y su historia laboral para decirle si conviene reclamar.</p>
       </details>
       <details class="faq group">
-        <summary>Voy a comprar o vender una propiedad. ¿Por qué conviene consultar a un abogado?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>Voy a comprar o vender una propiedad. ¿Por qué conviene consultar a un abogado?<span class="faq-icon" aria-hidden="true"></span></summary>
         <p>Antes de firmar un boleto o pagar una seña conviene verificar que el título esté en regla, que no haya deudas, embargos ni inhibiciones, y que el contrato proteja sus intereses. Revisamos la documentación, redactamos o revisamos el boleto y lo acompañamos hasta la escritura.</p>
       </details>
       <details class="faq group">
-        <summary>¿Me pueden ayudar con un contrato de alquiler?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>¿Me pueden ayudar con un contrato de alquiler?<span class="faq-icon" aria-hidden="true"></span></summary>
         <p>Sí. Redactamos y revisamos contratos de alquiler, tanto para propietarios como para inquilinos, y asesoramos ante problemas durante el contrato: actualizaciones, reparaciones, garantías, devolución del inmueble o reclamos por falta de pago.</p>
       </details>
       <details class="faq group">
-        <summary>¿Qué documentación tengo que llevar a la primera consulta?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>¿Qué documentación tengo que llevar a la primera consulta?<span class="faq-icon" aria-hidden="true"></span></summary>
         <p>Con su DNI y número de CUIL alcanza para empezar. Si los tiene a mano, sume los papeles relacionados con su consulta: recibos de haberes, historia laboral de Mi ANSES, partidas, escrituras, boletos o contratos.</p>
       </details>
       <details class="faq group">
-        <summary>¿Cuánto cuesta la consulta?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>¿Cuánto cuesta la consulta?<span class="faq-icon" aria-hidden="true"></span></summary>
         <!-- PENDIENTE: costo y modalidad de la primera consulta y de los honorarios -->
         <p>Antes de empezar cualquier trámite le explicamos con claridad cuáles son los honorarios, para que no haya sorpresas. [PENDIENTE: indicar si la primera consulta tiene costo y cómo se cobran los honorarios]</p>
       </details>
       <details class="faq group">
-        <summary>¿Tengo que ir en persona?<span class="faq-icon" aria-hidden="true">+</span></summary>
+        <summary>¿Tengo que ir en persona?<span class="faq-icon" aria-hidden="true"></span></summary>
         <p>No hace falta para empezar: puede escribirnos por WhatsApp, por email o completar el formulario de esta página. La atención presencial es únicamente con turno previo, de lunes a viernes de 9 a 16 hs, en La Plata. La dirección se comparte al confirmar el turno.</p>
       </details>
     </div>
@@ -382,7 +379,7 @@
       </dl>
     </div>
 
-    <div class="border border-line bg-white p-6 sm:p-10">
+    <div class="min-w-0 border border-line bg-white p-3 sm:p-10">
       <p class="mb-6 text-muted">Los campos marcados como <span class="font-semibold">(opcional)</span> se pueden dejar vacíos.</p>
       <form id="contact-form" class="space-y-6" novalidate>
         <div class="hidden" aria-hidden="true">
@@ -447,7 +444,7 @@
 <footer class="bg-ink text-white">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
     <div>
-      <img src="/img/logo-stacked-light.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="h-[52px] w-auto" loading="lazy">
+      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="h-[64px] w-auto" loading="lazy">
       <p class="mt-3 text-white/90">Estudio jurídico · La Plata</p>
       <!-- PENDIENTE: matrícula profesional -->
       <p class="mt-3 text-white/90">Matrícula [PENDIENTE]</p>

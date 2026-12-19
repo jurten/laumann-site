@@ -16,6 +16,7 @@
   body {
     @apply bg-cream text-ink font-sans text-base antialiased;
   }
+  main, footer { overflow-wrap: anywhere; }
   h1, h2, h3 {
     @apply font-display font-normal text-ink;
     font-optical-sizing: auto;
@@ -49,21 +50,25 @@
 }
 
 @layer components {
-  /* Logotipo: una línea en pantallas anchas, dos líneas cuando el espacio es justo.
-     Alto en px para que no crezca con el control de tamaño de letra y empuje el menú. */
   .logo-link {
-    @apply flex shrink-0 items-center;
+    @apply flex min-w-0 items-center;
   }
+  #mobile-menu .logo-img { max-width: 44%; }
   .logo-img {
-    @apply h-[48px] w-auto sm:h-[24px] lg:h-[44px] xl:h-[24px];
+    width: min(49vw, 184px);
+    height: auto;
   }
 
   /* Botones: rectos, sin sombra. Un solo alto, un solo peso, ícono de 20 px.
      Hover cambia el fondo; al presionar baja 1 px. */
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-none px-7 text-lg font-semibold leading-none tracking-[0.005em] no-underline transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px;
+    @apply inline-flex select-none items-center justify-center gap-2.5 rounded-none px-3 text-center sm:px-7 text-lg font-semibold leading-none tracking-[0.005em] no-underline transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px;
     min-height: 56px;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (max-width: 379px) {
+    .fixed.bottom-0 .icon { display: none; }
+    .fixed.bottom-0 a { padding-inline: 0; }
   }
   .btn .icon {
     @apply h-5 w-5;
@@ -141,7 +146,7 @@
   }
 
   .contact-row {
-    @apply grid grid-cols-[7rem_1fr] gap-4 border-b border-line py-4 text-lg;
+    @apply grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4 border-b border-line py-4 text-lg;
   }
   .contact-row dt {
     @apply text-muted;
@@ -168,10 +173,10 @@
     @apply font-sans text-lg font-semibold text-cream;
   }
   .menu-btn {
-    @apply inline-flex min-h-[48px] items-center gap-2 rounded-none border-[1.5px] border-ink px-4 font-semibold text-ink transition-colors hover:bg-ink hover:text-cream;
+    @apply inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-none border-[1.5px] border-ink px-2 sm:px-4 font-semibold text-ink transition-colors hover:bg-ink hover:text-cream;
   }
   .text-size-btn {
-    @apply inline-flex h-11 min-w-[44px] items-center justify-center rounded-none border-[1.5px] border-white/40 px-2 font-semibold leading-none text-white transition-colors hover:border-white/80;
+    @apply inline-flex h-11 min-w-[44px] shrink-0 whitespace-nowrap items-center justify-center rounded-none border-[1.5px] border-white/40 px-1 sm:px-2 font-semibold leading-none text-white transition-colors hover:border-white/80;
   }
   .text-size-btn[aria-pressed="true"] {
     @apply border-cream bg-cream text-ink;
@@ -182,12 +187,24 @@
   }
   .faq summary::-webkit-details-marker { display: none; }
   .faq > p {
-    @apply pb-6 pr-14 text-lg text-muted;
+    @apply pb-6 sm:pr-10 text-lg text-muted;
   }
   .faq-icon {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center border border-ink text-2xl font-light leading-none transition-transform duration-150;
+    @apply relative h-6 w-6 shrink-0 text-accent;
   }
-  .faq[open] .faq-icon { transform: rotate(45deg); }
+  .faq-icon::before, .faq-icon::after {
+    content: "";
+    @apply absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current;
+  }
+  .faq:not([open]) .faq-icon::after {
+    @apply rotate-90;
+  }
+  #faq-toggle, .topic-index a {
+    @apply min-h-[44px] py-2 text-left font-medium underline decoration-accent hover:text-accent;
+  }
+  .topic-index a {
+    @apply block border-b border-line;
+  }
 
   .icon {
     @apply inline-block h-6 w-6 shrink-0;

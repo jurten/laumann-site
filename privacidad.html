@@ -24,7 +24,7 @@
 <div class="bg-ink text-white">
   <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
     <p class="hidden text-base sm:block">Lunes a viernes de 9 a 16 hs · Atención con turno previo</p>
-    <div class="flex items-center gap-3" role="group" aria-label="Tamaño de letra">
+    <div class="flex items-center gap-1 sm:gap-3" role="group" aria-label="Tamaño de letra">
       <span class="text-base font-semibold">Tamaño de letra:</span>
       <button type="button" class="text-size-btn" data-size="normal" aria-pressed="true" aria-label="Letra normal">A</button>
       <button type="button" class="text-size-btn text-xl" data-size="grande" aria-pressed="false" aria-label="Letra grande">A+</button>
@@ -37,14 +37,10 @@
 <header class="sticky top-0 z-50 border-b border-line bg-cream">
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Principal">
     <a href="/" class="logo-link" aria-label="Laumann &amp; Asociados, ir al inicio">
-      <picture>
-        <source media="(min-width: 1280px)" srcset="/img/logo.svg">
-        <source media="(min-width: 640px) and (max-width: 1023.98px)" srcset="/img/logo.svg">
-        <img src="/img/logo-stacked.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="logo-img">
-      </picture>
+      <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="logo-img">
     </a>
 
-    <div class="hidden items-center gap-5 lg:flex xl:gap-6">
+    <div class="hidden items-center gap-5 min-[1180px]:flex xl:gap-6">
       <a href="/#servicios" class="nav-link">Servicios</a>
       <a href="/#como-trabajamos" class="nav-link">Cómo trabajamos</a>
       <a href="/#el-estudio" class="nav-link">El estudio</a>
@@ -57,16 +53,16 @@
       </a>
     </div>
 
-    <button id="menu-btn" type="button" class="menu-btn lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <button id="menu-btn" type="button" class="menu-btn min-[1180px]:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       Menú
     </button>
   </nav>
 </header>
 
-<div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 lg:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
+<div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 min-[1180px]:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="flex items-center justify-between px-4 py-3 sm:px-6">
-    <img src="/img/logo-stacked.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="h-[44px] w-auto">
+    <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="logo-img">
     <button id="close-menu-btn" type="button" class="menu-btn" aria-label="Cerrar menú">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       Cerrar
@@ -96,11 +92,24 @@
   <!-- PENDIENTE: validar con el estudio el texto completo de la política de privacidad -->
   <section class="px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
     <article class="mx-auto max-w-3xl space-y-10 border border-line bg-white p-6 text-lg sm:p-10">
-      <section class="space-y-4">
+      <nav class="topic-index" aria-label="En esta página">
+        <p class="font-semibold">En esta página</p>
+        <ul>
+          <li><a href="#responsable">1. Quién es responsable de los datos</a></li>
+          <li><a href="#datos">2. Qué datos recibimos</a></li>
+          <li><a href="#uso">3. Para qué los usamos</a></li>
+          <li><a href="#servicios-externos">4. Servicios que ayudan a que el sitio funcione</a></li>
+          <li><a href="#proteccion">5. Cómo los protegemos</a></li>
+          <li><a href="#derechos">6. Sus derechos</a></li>
+          <li><a href="#conservacion">7. Cuánto tiempo los conservamos</a></li>
+          <li><a href="#cambios">8. Cambios en esta política</a></li>
+        </ul>
+      </nav>
+      <section id="responsable" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">1. Quién es responsable de los datos</h2>
         <p>El responsable del tratamiento es el estudio jurídico Laumann &amp; Asociados, bajo la dirección profesional de la Dra. María Angélica Laumann. Puede escribirnos a <a class="link break-all" href="mailto:malaumann@gmail.com">malaumann@gmail.com</a> o por WhatsApp al <a class="link" href="https://wa.me/5492215250538" target="_blank" rel="noopener">+54 9 221 525-0538</a>.</p>
       </section>
-      <section class="space-y-4">
+      <section id="datos" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">2. Qué datos recibimos</h2>
         <p>Solo los datos que usted nos envía de forma voluntaria a través del formulario de contacto, por WhatsApp o por email:</p>
         <ul class="list-disc space-y-2 pl-6">
@@ -109,31 +118,31 @@
           <li>El tipo de trámite y la información que incluya en su consulta.</li>
         </ul>
       </section>
-      <section class="space-y-4">
+      <section id="uso" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">3. Para qué los usamos</h2>
         <p>Usamos sus datos únicamente para responder su consulta, darle una orientación inicial sobre el trámite y, si usted lo decide, iniciar una relación profesional.</p>
         <p>No usamos su información con fines publicitarios ni la cedemos a terceros, salvo obligación legal.</p>
       </section>
-      <section class="space-y-4">
+      <section id="servicios-externos" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">4. Servicios que ayudan a que el sitio funcione</h2>
         <p>Para evitar mensajes automáticos (spam), el formulario utiliza Cloudflare Turnstile. Las consultas del formulario se envían por correo electrónico a través de un proveedor de envío de emails. Estos servicios procesan los datos solo para cumplir esa función.</p>
         <p>Si usted elige un tamaño de letra más grande, esa preferencia se guarda solo en su propio dispositivo para recordarla en la próxima visita.</p>
       </section>
-      <section class="space-y-4">
+      <section id="proteccion" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">5. Cómo los protegemos</h2>
         <p>Adoptamos medidas razonables de seguridad para resguardar su información frente a accesos no autorizados, pérdida, alteración o uso indebido. Además, como abogados, estamos obligados a guardar secreto profesional.</p>
       </section>
-      <section class="space-y-4">
+      <section id="derechos" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">6. Sus derechos</h2>
         <p>De acuerdo con la Ley 25.326 de Protección de Datos Personales, usted puede pedir en cualquier momento el acceso, la rectificación, la actualización o la supresión de sus datos. Para hacerlo, escríbanos por cualquiera de los medios indicados arriba.</p>
         <!-- PENDIENTE: validar con el estudio la leyenda de la AAIP -->
         <p><span class="text-muted">La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N.º 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</span></p>
       </section>
-      <section class="space-y-4">
+      <section id="conservacion" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">7. Cuánto tiempo los conservamos</h2>
         <p>Conservamos la información solo durante el tiempo necesario para responder su consulta o para cumplir con obligaciones legales.</p>
       </section>
-      <section class="space-y-4">
+      <section id="cambios" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">8. Cambios en esta política</h2>
         <p>Si actualizamos esta política, la nueva versión se publica en esta misma página.</p>
       </section>
@@ -146,7 +155,7 @@
 <footer class="bg-ink text-white">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
     <div>
-      <img src="/img/logo-stacked-light.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="h-[52px] w-auto" loading="lazy">
+      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="h-[64px] w-auto" loading="lazy">
       <p class="mt-3 text-white/90">Estudio jurídico · La Plata</p>
       <!-- PENDIENTE: matrícula profesional -->
       <p class="mt-3 text-white/90">Matrícula [PENDIENTE]</p>

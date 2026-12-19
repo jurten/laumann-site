@@ -24,7 +24,7 @@
 <div class="bg-ink text-white">
   <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 sm:px-6 lg:px-8">
     <p class="hidden text-base sm:block">Lunes a viernes de 9 a 16 hs · Atención con turno previo</p>
-    <div class="flex items-center gap-3" role="group" aria-label="Tamaño de letra">
+    <div class="flex items-center gap-1 sm:gap-3" role="group" aria-label="Tamaño de letra">
       <span class="text-base font-semibold">Tamaño de letra:</span>
       <button type="button" class="text-size-btn" data-size="normal" aria-pressed="true" aria-label="Letra normal">A</button>
       <button type="button" class="text-size-btn text-xl" data-size="grande" aria-pressed="false" aria-label="Letra grande">A+</button>
@@ -37,14 +37,10 @@
 <header class="sticky top-0 z-50 border-b border-line bg-cream">
   <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Principal">
     <a href="/" class="logo-link" aria-label="Laumann &amp; Asociados, ir al inicio">
-      <picture>
-        <source media="(min-width: 1280px)" srcset="/img/logo.svg">
-        <source media="(min-width: 640px) and (max-width: 1023.98px)" srcset="/img/logo.svg">
-        <img src="/img/logo-stacked.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="logo-img">
-      </picture>
+      <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="logo-img">
     </a>
 
-    <div class="hidden items-center gap-5 lg:flex xl:gap-6">
+    <div class="hidden items-center gap-5 min-[1180px]:flex xl:gap-6">
       <a href="/#servicios" class="nav-link">Servicios</a>
       <a href="/#como-trabajamos" class="nav-link">Cómo trabajamos</a>
       <a href="/#el-estudio" class="nav-link">El estudio</a>
@@ -57,16 +53,16 @@
       </a>
     </div>
 
-    <button id="menu-btn" type="button" class="menu-btn lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+    <button id="menu-btn" type="button" class="menu-btn min-[1180px]:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       Menú
     </button>
   </nav>
 </header>
 
-<div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 lg:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
+<div id="mobile-menu" class="fixed inset-0 z-[60] overflow-y-auto bg-cream opacity-0 pointer-events-none invisible transition-opacity duration-300 min-[1180px]:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="flex items-center justify-between px-4 py-3 sm:px-6">
-    <img src="/img/logo-stacked.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="h-[44px] w-auto">
+    <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="logo-img">
     <button id="close-menu-btn" type="button" class="menu-btn" aria-label="Cerrar menú">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       Cerrar
@@ -96,16 +92,26 @@
 
   <section class="px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
     <article class="mx-auto max-w-3xl space-y-10 border border-line bg-white p-6 text-lg sm:p-10">
-      <section class="space-y-4">
+      <nav class="topic-index" aria-label="En esta página">
+        <p class="font-semibold">En esta página</p>
+        <ul>
+          <li><a href="#compromiso">Nuestro compromiso</a></li>
+          <li><a href="#letra">Cómo agrandar la letra</a></li>
+          <li><a href="#medidas">Qué tuvimos en cuenta</a></li>
+          <li><a href="#mejoras">Mejora continua</a></li>
+          <li><a href="#ayuda">¿Necesita ayuda?</a></li>
+        </ul>
+      </nav>
+      <section id="compromiso" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">Nuestro compromiso</h2>
         <p>Buscamos que la navegación sea simple, con textos grandes, estructura clara y contenido fácil de entender, para que encuentre lo que necesita con comodidad.</p>
       </section>
-      <section class="space-y-4">
+      <section id="letra" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">Cómo agrandar la letra</h2>
         <p>Arriba de todo, en la barra azul, encontrará los botones <strong>A</strong>, <strong>A+</strong> y <strong>A++</strong>. Toque el que le resulte más cómodo: la página entera se agranda y el sitio recuerda su elección para la próxima visita.</p>
         <p>También puede usar el zoom de su navegador: en la computadora, mantenga apretada la tecla <strong>Ctrl</strong> y toque <strong>+</strong>; en el celular, separe dos dedos sobre la pantalla.</p>
       </section>
-      <section class="space-y-4">
+      <section id="medidas" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">Qué tuvimos en cuenta</h2>
         <ul class="list-disc space-y-2 pl-6">
           <li>Texto base de 18 px, tipografías legibles y control para agrandar la letra.</li>
@@ -118,11 +124,11 @@
           <li>Redacción simple y directa, sin tecnicismos innecesarios.</li>
         </ul>
       </section>
-      <section class="space-y-4">
+      <section id="mejoras" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">Mejora continua</h2>
         <p>La accesibilidad es un trabajo permanente. Revisamos el sitio de forma periódica para que sea cada vez más claro y útil.</p>
       </section>
-      <section class="space-y-4">
+      <section id="ayuda" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">¿Necesita ayuda?</h2>
         <p>Si tiene dificultades para leer algún contenido, completar el formulario o usar el sitio, puede escribirnos a <a class="link break-all" href="mailto:malaumann@gmail.com">malaumann@gmail.com</a> o por WhatsApp al <a class="link" href="https://wa.me/5492215250538" target="_blank" rel="noopener">+54 9 221 525-0538</a>. Lo ayudamos por el medio que le resulte más cómodo.</p>
       </section>
@@ -135,7 +141,7 @@
 <footer class="bg-ink text-white">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
     <div>
-      <img src="/img/logo-stacked-light.svg" alt="Laumann &amp; Asociados" width="647" height="238" class="h-[52px] w-auto" loading="lazy">
+      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="779" height="256" class="h-[64px] w-auto" loading="lazy">
       <p class="mt-3 text-white/90">Estudio jurídico · La Plata</p>
       <!-- PENDIENTE: matrícula profesional -->
       <p class="mt-3 text-white/90">Matrícula [PENDIENTE]</p>

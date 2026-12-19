@@ -13,6 +13,25 @@
     "Otro": "una consulta"
   };
 
+  const faqToggle = document.getElementById("faq-toggle");
+  if (faqToggle) {
+    const questions = Array.from(document.querySelectorAll("#respuestas details"));
+    function allOpen() {
+      return questions.every(question => question.open);
+    }
+    function updateToggle() {
+      faqToggle.textContent = allOpen() ? "Ocultar todas las respuestas" : "Mostrar todas las respuestas";
+    }
+    faqToggle.addEventListener("click", function () {
+      const open = !allOpen();
+      questions.forEach(question => { question.open = open; });
+      updateToggle();
+    });
+    questions.forEach(question => question.addEventListener("toggle", updateToggle));
+    updateToggle();
+    faqToggle.classList.remove("hidden");
+  }
+
   // ===== WHATSAPP =====
   function whatsappUrl(text) {
     return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
@@ -293,7 +312,7 @@
     });
 
     // Si se agranda la ventana a escritorio con el menú abierto, cerrarlo
-    window.matchMedia("(min-width: 1024px)").addEventListener("change", function (mq) {
+    window.matchMedia("(min-width: 1180px)").addEventListener("change", function (mq) {
       if (mq.matches && isOpen) closeMenu(false);
     });
   }
