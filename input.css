@@ -5,6 +5,10 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: #77736C #F2F1ED;
+    accent-color: #1C1B19;
+    caret-color: #8E3B46;
+    text-underline-offset: 0.25em;
   }
   /* Control de tamaño de letra: todo está en rem, así que escala la página entera */
   html[data-text-size="grande"] { font-size: 112.5%; }
@@ -65,17 +69,9 @@
     @apply btn bg-cream text-ink hover:bg-white;
   }
 
-  /* Firma del sitio (BAHR): una sola línea vertical bordó junto al título principal */
-  .sig {
-    @apply border-l-2 border-accent pl-6 sm:pl-10;
-  }
-  /* Rótulo de sección: chico, en minúscula, sin espaciado extra */
-  .label {
-    @apply text-lg font-medium text-muted;
-  }
-
   .section-title {
-    @apply text-4xl font-light leading-[1.08] tracking-tight sm:text-5xl;
+    @apply text-4xl font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl;
+    text-wrap: balance;
   }
   .section-lead {
     @apply mt-5 max-w-md text-xl text-muted;
@@ -92,10 +88,14 @@
   .svc-title {
     @apply flex items-baseline justify-between gap-6 font-sans text-3xl font-normal leading-tight tracking-tight text-ink transition-colors hover:text-accent sm:text-4xl;
   }
-  .svc-title span {
-    @apply text-2xl text-accent transition-transform duration-150;
+  .svc-arrow {
+    @apply h-7 w-7 shrink-0 self-center text-accent transition-transform duration-150;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: square;
   }
-  .svc-title:hover span { transform: translateX(6px); }
+  .svc-title:hover .svc-arrow { transform: translateX(6px); }
   .svc-links {
     @apply mt-3 flex flex-wrap gap-x-8;
   }
@@ -103,12 +103,12 @@
     @apply inline-flex min-h-[44px] items-center text-lg text-muted underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-ink hover:decoration-accent;
   }
 
-  /* Pasos numerados en filas */
+  /* Pasos: tres columnas separadas por filetes; el orden va en las palabras */
   .step {
-    @apply grid grid-cols-[4rem_1fr] gap-4 border-b border-line py-8 sm:grid-cols-[6rem_1fr];
+    @apply border-b border-line py-8 md:border-b-0 md:border-l md:px-8 md:py-10 md:first:border-l-0 md:first:pl-0;
   }
-  .step-num {
-    @apply font-display text-4xl font-light leading-none text-ink sm:text-5xl;
+  .step-title {
+    @apply text-2xl leading-snug sm:text-[1.75rem];
   }
 
   .contact-row {
@@ -122,7 +122,7 @@
     @apply mb-2 block font-semibold text-ink;
   }
   .field {
-    @apply block w-full rounded-none border-2 border-field bg-white px-4 py-3 text-lg text-ink placeholder:text-muted/70 focus:border-ink focus:ring-4 focus:ring-ink/10;
+    @apply block w-full rounded-none border-2 border-field bg-white px-4 py-3 text-lg text-ink placeholder:text-[#6B675F] focus:border-ink focus:ring-4 focus:ring-ink/10;
     min-height: 52px;
   }
   .field-error {

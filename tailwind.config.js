@@ -4,12 +4,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        cream: "#F3EFE7",   // papel cálido (fondo)
+        cream: "#F2F1ED",   // papel gris cálido (fondo), sin llegar a crema
         ink: "#1C1B19",     // tinta: texto, botones y filetes fuertes (15:1 sobre papel)
-        sand: "#E8E1D5",    // papel más oscuro
+        sand: "#E6E4DE",    // papel más oscuro
         accent: "#8E3B46",  // bordó: único acento (línea firma, subrayados, hover)
         muted: "#504C45",   // texto secundario (7.4:1 sobre papel)
-        line: "#D8D0C2",    // filetes finos decorativos
+        line: "#D3D0C8",    // filetes finos decorativos
         field: "#77736C",   // bordes de campos (4.7:1 sobre blanco)
         error: "#B42318",   // mensajes de error (6.6:1 sobre blanco)
       },
