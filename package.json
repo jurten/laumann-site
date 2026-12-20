@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "script.js",
   "scripts": {
-    "build": "tailwindcss -i input.css -o style.css --minify",
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "tailwindcss -i input.css -o style.css --minify",
+    "build:js": "esbuild src/motion.js --bundle --minify --format=iife --global-name=Motion --target=es2019 --legal-comments=none --banner:js=\"/*! Motion (motion.dev), MIT. Solo inView, animate (mini) y stagger. */\" --outfile=vendor/motion.min.js",
     "watch": "tailwindcss -i input.css -o style.css --watch"
   },
   "keywords": [],
@@ -11,8 +13,10 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/forms": "^0.5.11",
-    "tailwindcss": "^3.4.19"
+    "esbuild": "^0.28.2",
+    "motion": "^15.0.3",
+    "tailwindcss": "^4.3.5"
   }
 }
