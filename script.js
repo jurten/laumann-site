@@ -80,6 +80,15 @@
     });
   });
 
+  // La barra móvil aparece cuando las acciones de la portada se pierden de vista.
+  const quickContact = document.querySelector(".contact-bar");
+  const heroActions = document.querySelector(".hero-actions");
+  if (quickContact && heroActions && "IntersectionObserver" in window) {
+    new IntersectionObserver(function ([entry]) {
+      quickContact.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0;
+    }).observe(heroActions);
+  }
+
   // ===== WHATSAPP =====
   function whatsappUrl(text) {
     return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
@@ -132,10 +141,10 @@
     currentSituacion = situacion || "";
     updateWhatsappLinks(value, currentSituacion);
 
-    const target = document.getElementById("consulta");
+    const target = document.getElementById("formulario");
     if (target) {
       target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
-      history.replaceState(null, "", "#consulta");
+      history.replaceState(null, "", "#formulario");
     }
     // Foco en el primer campo sin volver a desplazar la página
     setTimeout(function () { nombre && nombre.focus({ preventScroll: true }); }, 400);
@@ -370,7 +379,7 @@
   const chat = document.querySelector(".wa-chat");
 
   function showAll() {
-    document.querySelectorAll(".reveal, .reveal-img, .step, .facts").forEach(el => el.classList.add("is-in"));
+    document.querySelectorAll(".reveal, .step, .facts").forEach(el => el.classList.add("is-in"));
     if (chat) chat.classList.add("is-played");
   }
 
@@ -405,13 +414,7 @@
       M.animate(cards, { opacity: [0, 1], transform: ["translateY(24px)", "none"] }, { duration: 0.6, delay: M.stagger(0.07), ease: OUT_EXPO });
     }, { amount: 0.1 });
 
-    // Foto de El estudio: se acerca levemente
-    once(".reveal-img", function (el) {
-      el.classList.add("is-in");
-      M.animate(el.querySelector("img"), { transform: ["scale(1.06)", "none"] }, { duration: 1.6, ease: OUT_EXPO });
-    }, view);
-
-    // Pasos: la línea superior se completa (transición CSS) y los números entran en cascada
+    // Pasos: los números entran en cascada
     once(".steps", function (list) {
       list.querySelectorAll(".step").forEach(step => step.classList.add("is-in"));
       M.animate(list.querySelectorAll(".step-num"), { opacity: [0, 1], transform: ["translateY(12px)", "none"] }, { duration: 0.6, delay: M.stagger(0.15, { startDelay: 0.2 }), ease: OUT_EXPO });
@@ -467,12 +470,12 @@
     });
   }
 
-  // ===== VIDEO DE PORTADA =====
+  // ===== VIDEO DEL ESTUDIO =====
   // Solo se reproduce si no se pidió reducir el movimiento ni ahorrar datos. Se pausa fuera de pantalla
   // y tiene un botón para pausarlo (contenido en movimiento de más de 5 segundos).
-  const heroVideo = document.getElementById("hero-video");
+  const studioVideo = document.getElementById("studio-video");
   const videoToggle = document.getElementById("video-toggle");
-  if (heroVideo && videoToggle) {
+  if (studioVideo && videoToggle) {
     const saveData = navigator.connection && navigator.connection.saveData;
     let userPaused = false;
     let onScreen = true;
@@ -483,19 +486,20 @@
     }
     function tryPlay() {
       if (userPaused || !onScreen) return;
-      const p = heroVideo.play();
+      const p = studioVideo.play();
       if (p && p.catch) p.catch(function () { setToggle(true); });
     }
 
     if (!reduceMotion() && !saveData) {
-      heroVideo.preload = "auto";
+      studioVideo.preload = "auto";
       videoToggle.hidden = false;
-      tryPlay();
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (entries) {
           onScreen = entries[0].isIntersecting;
-          if (onScreen) tryPlay(); else heroVideo.pause();
-        }).observe(heroVideo);
+          if (onScreen) tryPlay(); else studioVideo.pause();
+        }).observe(studioVideo);
+      } else {
+        tryPlay();
       }
     } else {
       videoToggle.hidden = false;
@@ -503,16 +507,16 @@
       userPaused = true;
     }
 
-    heroVideo.addEventListener("play", function () { setToggle(false); });
-    heroVideo.addEventListener("pause", function () { setToggle(true); });
+    studioVideo.addEventListener("play", function () { setToggle(false); });
+    studioVideo.addEventListener("pause", function () { setToggle(true); });
     videoToggle.addEventListener("click", function () {
-      if (heroVideo.paused) {
+      if (studioVideo.paused) {
         userPaused = false;
-        heroVideo.preload = "auto";
+        studioVideo.preload = "auto";
         tryPlay();
       } else {
         userPaused = true;
-        heroVideo.pause();
+        studioVideo.pause();
         setToggle(true);
       }
     });

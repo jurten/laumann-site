@@ -20,16 +20,14 @@
 <meta name="twitter:title" content="Laumann &amp; Asociados | Estudio jurídico en La Plata">
 <meta name="twitter:description" content="Jubilaciones, pensiones, reajustes, amparos de salud, sucesiones y derecho inmobiliario. Más de 30 años de trayectoria.">
 <meta name="twitter:image" content="https://laumannasociados.com.ar/og-image.png">
-<meta name="theme-color" content="#F2F1ED">
+<meta name="theme-color" content="#F3EADE">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<!-- Antes de pintar: si el logotipo se arma (una vez por visita) -->
-<script>try{var d=document.documentElement;d.classList.add("js");if(!sessionStorage.getItem("logoPlayed")){d.classList.add("logo-anim");sessionStorage.setItem("logoPlayed","1");}}catch(e){document.documentElement.classList.add("js");}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <!-- Sin "address" a propósito: la atención es con turno y la dirección no se divulga. -->
 <script type="application/ld+json">
@@ -139,15 +137,13 @@
 <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:rounded-none focus:bg-ink focus:px-5 focus:py-3 focus:text-white">Saltar al contenido</a>
 
 <!-- ================= NAV ================= -->
-<header id="site-header" class="sticky top-0 z-50 border-b border-line bg-cream/95 backdrop-blur-xs">
-  <nav class="wrap flex items-center justify-between gap-4 py-3" aria-label="Principal">
+<header id="site-header" class="sticky top-0 z-50 border-b border-line bg-cream">
+  <nav class="wrap flex items-center justify-between gap-4" aria-label="Principal">
     <a href="/" class="logo-link" aria-label="Laumann &amp; Asociados, ir al inicio">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 256" width="816" height="256" class="logo-svg" focusable="false" aria-hidden="true"><g transform="translate(0.5 29) scale(0.8)"><g transform="translate(-2 0)"><path class="lg-bar" fill="#8E3B46" d="M122.6 142 L181.3 142 L183.5 150 L119.8 150Z"/><path class="lg-l" fill="#1C1B19" d="M31 40H78V43.9Q65 45.5 65 57V199Q65 207 73 207H232V216H31V212.1Q44 210.5 44 199V57Q44 45.5 31 43.9Z"/><path class="lg-a1" fill="#1C1B19" d="M152 40 L160 40 L101 210 L93 210Z"/><path class="lg-a2" fill="#1C1B19" d="M152 40 L161 40 L217.8 210 L197.6 210Z"/></g></g><g transform="translate(203.9 28.2) scale(0.8)"><g class="lg-name"><g transform="translate(8 126.4)" fill="#1C1B19"><path d="M66.4 3.2H65.9L58.2 0H18.5V-3.6H66.1L56.9 -2.1L71.2 -24.1L72.7 -23.7ZM27.2 -81.6V0H4.1V-1.7L14.8 -4.3V-81.6L4.1 -84.1V-85.8H37.9V-84.1Z M113.9 -33.3V-36.9H156.4V-33.3ZM173.5 -4.3 182.9 -1.7V0H149.6V-1.7L160.5 -4.2L130.5 -72.1H132L105.3 -4.6L116.7 -1.7V0H92.2V-1.7L101.3 -4.8L134.2 -87H136.5Z M272 -33.6V-81.5L260.1 -84.1V-85.8H286.7V-84.1L276 -81.5V-32.6Q276 -21.8 272 -14.2Q268.1 -6.7 260.5 -2.8Q252.9 1.2 242.1 1.2Q230.8 1.2 223 -2.8Q215.2 -6.9 211.1 -14.9Q207 -22.9 207 -34.8V-81.6L196.3 -84.1V-85.8H230.1V-84.1L219.4 -81.6V-33.6Q219.4 -24.3 222.3 -18.1Q225.2 -11.9 231.1 -8.9Q236.9 -5.9 245.8 -5.9Q254.3 -5.9 260.1 -8.9Q266 -11.9 269 -18.1Q272 -24.2 272 -33.6Z M418.6 -4.3 429.4 -1.7V0H395.3V-1.7L406 -4.3L400.3 -79.6L401.2 -79.5L367.3 1.2H365.2L328.9 -77.5L329.7 -77.6L324.9 -4.3L336.8 -1.7V0H310.4V-1.7L321.1 -4.3L326.1 -80.2L315.1 -84.1V-85.8H338.3L371.9 -13.1H369.6L399.8 -85.8H424.3V-84.1L412.4 -81.6Z M470.9 -33.3V-36.9H513.3V-33.3ZM530.5 -4.3 539.8 -1.7V0H506.5V-1.7L517.4 -4.2L487.4 -72.1H488.9L462.2 -4.6L473.6 -1.7V0H449.1V-1.7L458.3 -4.8L491.2 -87H493.4Z M571.9 -4.3V-80.6L559.9 -84.1V-85.8H584.3L635.2 -16.6L632 -4.2V-81.5L620.1 -84.1V-85.8H646.7V-84.1L636 -81.5V1.2H633.7L574.1 -79.3L575.8 -81.6V-4.3L587.8 -1.7V0H561.1V-1.7Z M684.5 -4.3V-80.6L672.6 -84.1V-85.8H697L747.9 -16.6L744.7 -4.2V-81.5L732.8 -84.1V-85.8H759.4V-84.1L748.7 -81.5V1.2H746.4L686.8 -79.3L688.5 -81.6V-4.3L700.4 -1.7V0H673.8V-1.7Z"/></g></g><rect class="lg-rule" x="8" y="152.4" width="762.8" height="3" fill="#8E3B46"/><g class="lg-sub"><g transform="translate(154.6 209.2)" fill="#1C1B19"><path d="M14.3 -17.1 12 -16.1Q10.2 -15.1 9.1 -14Q8 -12.9 7.5 -11.7Q7.1 -10.4 7.1 -8.9Q7.1 -6.8 7.8 -5.4Q8.6 -4.1 10.1 -3.3Q11.6 -2.6 13.8 -2.6Q16 -2.6 18 -3.5Q19.9 -4.4 21.6 -6.5L22.4 -7.4Q23.5 -9.1 24.4 -11.3Q25.3 -13.6 26.1 -16.7L22.6 -17.7V-19.1H33.1V-17.7L29.5 -16.7Q28.2 -13 26.8 -10.3Q25.4 -7.5 23.9 -5.5L23.2 -4.7Q21.6 -2.8 19.9 -1.7Q18.2 -0.5 16.4 -0Q14.5 0.5 12.4 0.5Q9 0.5 6.9 -0.6Q4.7 -1.6 3.7 -3.5Q2.7 -5.3 2.7 -7.8Q2.7 -9.8 3.5 -11.6Q4.4 -13.4 6.3 -15Q8.1 -16.5 11.2 -17.8L13.4 -18.8Q16.2 -20.3 17.4 -21.9Q18.6 -23.5 18.6 -25.5Q18.6 -27.4 17.6 -28.5Q16.6 -29.6 14.5 -29.6Q12.5 -29.6 11.4 -28.6Q10.2 -27.6 10.2 -25.8Q10.2 -24.8 10.5 -24Q10.7 -23.1 11.4 -22.1Q12.1 -21.2 13.3 -19.8L28.8 -2.6L33.3 -1.4V0H25.4L10.1 -17.1Q8.5 -18.8 7.7 -20.1Q6.8 -21.5 6.5 -22.6Q6.2 -23.7 6.2 -24.9Q6.2 -27 7.1 -28.6Q8.1 -30.1 10 -31Q11.9 -31.9 14.6 -31.9Q17.3 -31.9 19 -31.1Q20.7 -30.3 21.5 -28.9Q22.3 -27.5 22.3 -25.8Q22.3 -24.6 21.9 -23.5Q21.5 -22.4 20.6 -21.3Q19.7 -20.2 18.1 -19.2Q16.6 -18.2 14.3 -17.1Z M80 -11.1V-13.8H95.7V-11.1ZM102 -2.6 105.7 -1.4V0H92.9V-1.4L96.9 -2.6L86.4 -28.3H87.7L78 -2.6L81.9 -1.4V0H71.2V-1.4L74.8 -2.6L86.5 -31.8H89.8Z M141.7 -30 138.3 -30.7 140.8 -32.9H142.1L143.1 -22.2L141.1 -22.1L137.7 -29L138.9 -27.7Q137.6 -28.6 136.2 -28.9Q134.9 -29.3 133.3 -29.3Q130.2 -29.3 128.5 -28.1Q126.8 -26.8 126.8 -24.5Q126.8 -23 127.4 -22Q128.1 -21 129.2 -20.3Q130.4 -19.7 131.8 -19.2Q133.3 -18.7 134.9 -18.3Q136.5 -17.8 138.1 -17.2Q139.7 -16.6 141.1 -15.6Q142.5 -14.6 143.3 -13Q144.1 -11.5 144.1 -9.1Q144.1 -5.9 142.6 -3.7Q141.1 -1.6 138.4 -0.6Q135.6 0.5 132 0.5Q129.5 0.5 127.6 0.2Q125.7 -0.1 123.6 -0.8L121.9 -9.4H124L129.1 -0.9L124.7 -4Q126.6 -3 128.1 -2.6Q129.7 -2.2 131.6 -2.2Q134.3 -2.2 136.1 -2.8Q138 -3.4 138.9 -4.6Q139.8 -5.9 139.8 -7.9Q139.8 -9.6 139 -10.7Q138.2 -11.8 136.9 -12.5Q135.6 -13.2 134 -13.7Q132.4 -14.1 130.8 -14.6Q129.2 -15.2 127.8 -15.8Q126.3 -16.4 125.2 -17.4Q124 -18.3 123.4 -19.8Q122.7 -21.2 122.7 -23.3Q122.7 -26 124.1 -27.9Q125.4 -29.8 127.8 -30.9Q130.3 -31.9 133.7 -31.9Q135.9 -31.9 137.8 -31.4Q139.7 -31 141.7 -30Z M179.5 -31.9Q183.1 -31.9 186 -30.7Q189 -29.5 191.1 -27.4Q193.2 -25.2 194.3 -22.3Q195.5 -19.3 195.5 -15.7Q195.5 -12.2 194.3 -9.2Q193.2 -6.2 191.1 -4Q188.9 -1.9 186 -0.7Q183.1 0.5 179.5 0.5Q175.9 0.5 173 -0.7Q170.1 -1.9 167.9 -4Q165.8 -6.2 164.7 -9.1Q163.5 -12.1 163.5 -15.6Q163.5 -19.2 164.7 -22.2Q165.8 -25.2 168 -27.3Q170.1 -29.5 173 -30.7Q176 -31.9 179.5 -31.9ZM179.7 -2.4Q183.1 -2.4 185.5 -3.9Q187.9 -5.4 189.2 -8.2Q190.5 -11 190.5 -14.9Q190.5 -19.4 189.1 -22.5Q187.8 -25.7 185.3 -27.3Q182.7 -29 179.3 -29Q175.9 -29 173.5 -27.5Q171.1 -26 169.8 -23.2Q168.5 -20.4 168.5 -16.5Q168.5 -12 169.9 -8.9Q171.3 -5.7 173.8 -4.1Q176.3 -2.4 179.7 -2.4Z M233 -2.3Q234.8 -2.3 236.6 -2.6Q238.4 -3 240.2 -3.6L238.3 -2.1L241.6 -9H243.5L242.7 -1.4Q241 -0.6 238.3 -0Q235.6 0.5 232.5 0.5Q228.4 0.5 225.1 -0.6Q221.9 -1.6 219.5 -3.7Q217.2 -5.7 216 -8.7Q214.8 -11.6 214.8 -15.4Q214.8 -20.5 217 -24.2Q219.2 -27.9 223.2 -29.9Q227.3 -31.9 233.1 -31.9Q234.9 -31.9 236.5 -31.6Q238.1 -31.4 240 -30.9L238.6 -30.7L241.2 -32.9H242.5L243.4 -21.6L241.4 -21.5L238.2 -28.7L239.4 -27.2Q237.5 -28.2 235.9 -28.6Q234.2 -29 232.3 -29Q229.2 -29 226.8 -28.2Q224.5 -27.4 222.9 -25.9Q221.4 -24.3 220.6 -22Q219.8 -19.8 219.8 -16.9Q219.7 -13.3 220.7 -10.6Q221.6 -7.9 223.4 -6Q225.2 -4.2 227.6 -3.2Q230 -2.3 233 -2.3Z M275 -1.4V0H262.5V-1.4L266.4 -2.6V-28.8L262.5 -29.9V-31.4H275V-29.9L271.1 -28.8V-2.6Z M300.6 -11.1V-13.8H316.3V-11.1ZM322.6 -2.6 326.3 -1.4V0H313.4V-1.4L317.5 -2.6L307 -28.3H308.3L298.6 -2.6L302.5 -1.4V0H291.7V-1.4L295.4 -2.6L307 -31.8H310.4Z M369.5 -16.1Q369.5 -22.5 365.9 -25.5Q362.3 -28.6 355.6 -28.6H348.8L348.7 -31.4H356.8Q362.7 -31.4 366.7 -29.7Q370.6 -28.1 372.6 -24.8Q374.5 -21.5 374.5 -16.5Q374.5 -11.2 372.3 -7.6Q370 -3.9 366 -1.9Q362 0 356.8 0H348.7L348.8 -2.8H356.3Q360.4 -2.8 363.3 -4.2Q366.3 -5.5 367.9 -8.5Q369.5 -11.4 369.5 -16.1ZM342.9 0V-1.4L346.8 -2.6V-28.8L342.9 -29.9V-31.4H351.5V0Z M409.9 -31.9Q413.5 -31.9 416.4 -30.7Q419.3 -29.5 421.4 -27.4Q423.5 -25.2 424.7 -22.3Q425.8 -19.3 425.8 -15.7Q425.8 -12.2 424.7 -9.2Q423.5 -6.2 421.4 -4Q419.3 -1.9 416.3 -0.7Q413.4 0.5 409.8 0.5Q406.3 0.5 403.3 -0.7Q400.4 -1.9 398.3 -4Q396.2 -6.2 395 -9.1Q393.9 -12.1 393.9 -15.6Q393.9 -19.2 395 -22.2Q396.2 -25.2 398.3 -27.3Q400.5 -29.5 403.4 -30.7Q406.3 -31.9 409.9 -31.9ZM410.1 -2.4Q413.5 -2.4 415.9 -3.9Q418.3 -5.4 419.6 -8.2Q420.8 -11 420.8 -14.9Q420.8 -19.4 419.5 -22.5Q418.1 -25.7 415.6 -27.3Q413.1 -29 409.7 -29Q406.3 -29 403.9 -27.5Q401.4 -26 400.2 -23.2Q398.9 -20.4 398.9 -16.5Q398.9 -12 400.3 -8.9Q401.6 -5.7 404.1 -4.1Q406.7 -2.4 410.1 -2.4Z M464.8 -30 461.4 -30.7 464 -32.9H465.2L466.2 -22.2L464.3 -22.1L460.9 -29L462 -27.7Q460.7 -28.6 459.4 -28.9Q458 -29.3 456.4 -29.3Q453.3 -29.3 451.6 -28.1Q449.9 -26.8 449.9 -24.5Q449.9 -23 450.6 -22Q451.2 -21 452.4 -20.3Q453.5 -19.7 455 -19.2Q456.4 -18.7 458 -18.3Q459.6 -17.8 461.3 -17.2Q462.9 -16.6 464.3 -15.6Q465.6 -14.6 466.4 -13Q467.3 -11.5 467.3 -9.1Q467.3 -5.9 465.7 -3.7Q464.2 -1.6 461.5 -0.6Q458.8 0.5 455.1 0.5Q452.7 0.5 450.7 0.2Q448.8 -0.1 446.8 -0.8L445 -9.4H447.1L452.3 -0.9L447.8 -4Q449.7 -3 451.3 -2.6Q452.8 -2.2 454.7 -2.2Q457.4 -2.2 459.3 -2.8Q461.1 -3.4 462 -4.6Q463 -5.9 463 -7.9Q463 -9.6 462.2 -10.7Q461.4 -11.8 460.1 -12.5Q458.7 -13.2 457.1 -13.7Q455.5 -14.1 453.9 -14.6Q452.4 -15.2 450.9 -15.8Q449.5 -16.4 448.3 -17.4Q447.2 -18.3 446.5 -19.8Q445.9 -21.2 445.9 -23.3Q445.9 -26 447.2 -27.9Q448.5 -29.8 451 -30.9Q453.4 -31.9 456.9 -31.9Q459.1 -31.9 461 -31.4Q462.9 -31 464.8 -30Z"/></g></g></g></svg>
-
-
+      <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="816" height="256" class="logo-img">
     </a>
 
-    <div class="hidden items-center gap-5 min-[1180px]:flex xl:gap-6">
+    <div class="nav-links hidden items-center min-[1180px]:flex">
       <div class="nav-services">
         <button type="button" id="services-btn" class="nav-link gap-1.5" aria-expanded="false" aria-controls="services-menu">
           Servicios
@@ -168,16 +164,14 @@
       <a href="#como-trabajamos" class="nav-link">Cómo trabajamos</a>
       <a href="#preguntas" class="nav-link">Preguntas</a>
       <a href="#consulta" class="nav-link">Contacto</a>
-      <!-- PENDIENTE: confirmar número de WhatsApp (se usa provisoriamente el mismo teléfono) -->
-      <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp btn-sm js-whatsapp" target="_blank" rel="noopener">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.3l1.2-1.1 2 .9c-.2 1-1 1.7-2 1.7C10.6 15.3 8 12.6 8 9.5c0-1 .8-1.8 1.7-2l.9 2-1.1 1"/></svg>
-        WhatsApp
-      </a>
     </div>
 
+    <div class="nav-contact">
+      <a href="https://wa.me/5492215250538" class="nav-link js-whatsapp hidden min-[1180px]:inline-flex" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tel:+5492215250538" class="phone-link" aria-label="Llamar al 221 525-0538"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A20 20 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.5 2l-1.4 1.4a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2-.5l3 .7a2 2 0 0 1 1.7 2Z"/></svg><span class="hidden min-[1180px]:inline">221 525-0538</span></a>
+    </div>
     <button id="menu-btn" type="button" class="menu-btn min-[1180px]:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      Menú
     </button>
   </nav>
 </header>
@@ -202,7 +196,7 @@
     <a href="#el-estudio" class="border-b border-line py-4 font-display text-ink">El estudio</a>
     <a href="#como-trabajamos" class="border-b border-line py-4 font-display text-ink">Cómo trabajamos</a>
     <a href="#preguntas" class="border-b border-line py-4 font-display text-ink">Preguntas frecuentes</a>
-    <a href="#consulta" class="py-4 font-display text-ink">Dejar una consulta</a>
+    <a href="#formulario" class="py-4 font-display text-ink">Dejar una consulta</a>
     <div class="mt-6 flex flex-col gap-3 pb-10">
       <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       <a href="mailto:malaumann@gmail.com" class="btn-ghost">Enviar un email</a>
@@ -214,55 +208,75 @@
 
 <!-- ================= PORTADA ================= -->
 <section class="border-b border-line">
-  <div class="grid lg:grid-cols-[1.2fr_1fr]">
-    <div class="flex flex-col justify-center px-5 py-14 sm:px-8 md:py-20 lg:px-12 lg:py-24 2xl:pl-20">
-      <h1 class="hero-in font-display text-[2.75rem] font-light leading-[1.05] tracking-[-0.02em] text-balance sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem] 2xl:text-[4.25rem]" style="--d:80ms">Jubilaciones, sucesiones y propiedades en La&nbsp;Plata</h1>
-      <p class="hero-in mt-8 max-w-lg text-xl text-muted" style="--d:160ms">Acompañamos a personas y familias con sus trámites previsionales, de salud, de herencia y de vivienda. Le explicamos todo con palabras simples y nos ocupamos del papeleo.</p>
-      <div class="hero-in mt-10 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
-        <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-whatsapp js-whatsapp" target="_blank" rel="noopener">
+  <div class="hero wrap">
+    <div>
+      <p class="section-label">Estudio jurídico en La Plata</p>
+      <h1>Asesoramiento legal,<br> <em>en palabras simples.</em></h1>
+      <p class="hero-copy">Lo acompañamos en su jubilación, pensión, amparo de salud, sucesión o trámite inmobiliario.</p>
+      <div class="hero-actions">
+        <a href="#formulario" class="btn-primary">Hacer una consulta <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://wa.me/5492215250538?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20al%20estudio." class="btn-ghost js-whatsapp" target="_blank" rel="noopener">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.3l1.2-1.1 2 .9c-.2 1-1 1.7-2 1.7C10.6 15.3 8 12.6 8 9.5c0-1 .8-1.8 1.7-2l.9 2-1.1 1"/></svg>
-          Escribir por WhatsApp
+          WhatsApp
         </a>
-        <a href="#consulta" class="btn-ghost">Dejar una consulta <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <p class="hero-in mt-6 max-w-md text-base text-muted" style="--d:320ms">Puede escribirnos a cualquier hora. Un asistente toma su consulta y una persona del estudio la sigue.</p>
+      <p class="experience"><strong>30+</strong> años de trayectoria en La Plata</p>
     </div>
-    <figure class="hero-photo relative min-h-88 overflow-hidden sm:min-h-120 lg:min-h-160">
-      <!-- Video sin sonido. Arranca solo si la persona no pidió reducir el movimiento; si no, queda el póster. -->
-      <video id="hero-video" class="absolute inset-0 h-full w-full object-cover" muted loop playsinline preload="none" poster="/img/la-plata-poster.jpg" width="720" height="810" aria-hidden="true">
-        <source src="/img/la-plata.webm" type="video/webm">
-        <source src="/img/la-plata.mp4" type="video/mp4">
-      </video>
-      <figcaption class="absolute bottom-0 left-0 bg-cream px-4 py-2 text-base text-muted">Postales de La Plata</figcaption>
-      <button type="button" id="video-toggle" class="video-toggle js-only" aria-pressed="false" hidden>
-        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
-        <span>Pausar video</span>
-      </button>
-    </figure>
+    <div class="hero-art">
+      <img src="/img/familia.webp" width="1168" height="880" alt="" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO TRABAJAMOS ================= -->
+<section id="como-trabajamos" class="border-b border-line bg-paper py-16 lg:py-20">
+  <div class="wrap">
+    <div class="reveal max-w-2xl">
+      <p class="section-label">Cómo trabajamos</p>
+      <h2 class="section-title">De la consulta a la resolución.</h2>
+    </div>
+    <ol class="steps mt-10 grid md:grid-cols-3">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3 class="step-title">Primero, la consulta</h3>
+        <p class="mt-3 text-lg text-muted">Nos cuenta su situación por WhatsApp, por email o en persona. Para empezar alcanza con su DNI y su número de CUIL.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3 class="step-title">Después, el plan</h3>
+        <p class="mt-3 text-lg text-muted">Armamos el camino a seguir y le decimos qué papeles hacen falta. Si falta algo, lo ayudamos a conseguirlo.</p>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3 class="step-title">Hasta el final, el seguimiento</h3>
+        <p class="mt-3 text-lg text-muted">Presentamos el trámite y lo seguimos de cerca. Le avisamos cada novedad hasta que se resuelva.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ================= SERVICIOS ================= -->
 <!-- Cada situación precarga el formulario y el mensaje de WhatsApp. "Qué hacemos" abre el panel lateral. -->
-<section id="servicios" class="scroll-mt-24 border-b border-line py-20 lg:py-28">
+<section id="servicios" class="border-b border-line py-20 lg:py-28">
   <div class="wrap">
-    <div class="reveal grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
-      <h2 class="section-title">¿En qué lo podemos ayudar?</h2>
-      <p class="section-lead lg:mt-0 lg:max-w-lg">Toque la situación que se parece a la suya y le preparamos la consulta. Si quiere saber más antes de escribir, abra el detalle de cada servicio.</p>
+    <div class="reveal max-w-3xl">
+      <p class="section-label">Servicios</p>
+      <h2 class="section-title">¿En qué lo podemos <em>ayudar?</em></h2>
+      <p class="section-lead max-w-2xl">Toque la situación que se parece a la suya y le preparamos la consulta. Si quiere saber más antes de escribir, abra el detalle de cada servicio.</p>
     </div>
 
     <ul class="svc-grid mt-14">
       <!-- Jubilaciones -->
-      <li id="servicio-jubilaciones" class="svc-card reveal scroll-mt-28">
+      <li id="servicio-jubilaciones" class="svc-card reveal scroll-mt-4">
+        <div class="svc-art"><img src="/img/jubilaciones.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Jubilaciones y pensiones</h3>
         <p class="svc-card-text">Iniciar la jubilación, pedir una pensión o completar los aportes que faltan.</p>
         <ul class="svc-chips" aria-label="Situaciones frecuentes de jubilaciones y pensiones">
-          <li><a href="#consulta" class="chip" data-tramite="Jubilaciones" data-situacion="me quiero jubilar">Me quiero jubilar</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Jubilaciones" data-situacion="falleció mi pareja o un familiar y quiero saber si me corresponde una pensión">Pensión por fallecimiento</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Jubilaciones" data-situacion="me faltan años de aportes">Me faltan aportes</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Jubilaciones" data-situacion="me quiero jubilar">Me quiero jubilar</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Jubilaciones" data-situacion="falleció mi pareja o un familiar y quiero saber si me corresponde una pensión">Pensión por fallecimiento</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Jubilaciones" data-situacion="me faltan años de aportes">Me faltan aportes</a></li>
         </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-jubilaciones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-jubilaciones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
         <div id="panel-jubilaciones" class="svc-detail" data-tramite="Jubilaciones" hidden>
           <p class="svc-detail-lead">Lo acompañamos desde el primer papel hasta que empieza a cobrar.</p>
           <h4>Qué hacemos</h4>
@@ -281,14 +295,15 @@
         </div>
       </li>
       <!-- Reajustes -->
-      <li id="servicio-reajustes" class="svc-card reveal scroll-mt-28" style="--d:60ms">
+      <li id="servicio-reajustes" class="svc-card reveal scroll-mt-4" style="--d:60ms">
+        <div class="svc-art"><img src="/img/reajustes.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Reajustes de haberes</h3>
         <p class="svc-card-text">Si su jubilación o pensión se calculó mal o quedó atrasada, se puede reclamar.</p>
         <ul class="svc-chips" aria-label="Situaciones frecuentes de reajustes">
-          <li><a href="#consulta" class="chip" data-tramite="Reajustes" data-situacion="creo que cobro menos de lo que me corresponde">Cobro menos de lo que me corresponde</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Reajustes" data-situacion="quiero saber si conviene una demanda judicial">¿Conviene un juicio?</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Reajustes" data-situacion="creo que cobro menos de lo que me corresponde">Cobro menos de lo que me corresponde</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Reajustes" data-situacion="quiero saber si conviene una demanda judicial">¿Conviene un juicio?</a></li>
         </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-reajustes" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-reajustes" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
         <div id="panel-reajustes" class="svc-detail" data-tramite="Reajustes" hidden>
           <p class="svc-detail-lead">Antes de reclamar, revisamos sus números y le decimos con franqueza si conviene.</p>
           <h4>Qué hacemos</h4>
@@ -306,15 +321,16 @@
         </div>
       </li>
       <!-- Amparos de salud -->
-      <li id="servicio-salud" class="svc-card reveal scroll-mt-28" style="--d:120ms">
+      <li id="servicio-salud" class="svc-card reveal scroll-mt-4" style="--d:120ms">
+        <div class="svc-art"><img src="/img/salud.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Amparos de salud</h3>
         <p class="svc-card-text">Cuando la obra social o la prepaga niega o demora un medicamento, un tratamiento o una prestación.</p>
         <ul class="svc-chips" aria-label="Situaciones frecuentes de amparos de salud">
-          <li><a href="#consulta" class="chip" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Amparos de Salud" data-situacion="es un caso urgente de salud">Es urgente</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="es un caso urgente de salud">Es urgente</a></li>
         </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-salud" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-salud" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
         <div id="panel-salud" class="svc-detail" data-tramite="Amparos de Salud" hidden>
           <p class="svc-detail-lead">Si es urgente, escríbanos por WhatsApp y dígalo en el primer mensaje.</p>
           <h4>Qué hacemos</h4>
@@ -332,15 +348,16 @@
         </div>
       </li>
       <!-- Sucesiones -->
-      <li id="servicio-sucesiones" class="svc-card reveal scroll-mt-28">
+      <li id="servicio-sucesiones" class="svc-card reveal scroll-mt-4">
+        <div class="svc-art"><img src="/img/sucesiones.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Sucesiones</h3>
         <p class="svc-card-text">Para que los bienes de un familiar fallecido pasen a nombre de sus herederos.</p>
         <ul class="svc-chips" aria-label="Situaciones frecuentes de sucesiones">
-          <li><a href="#consulta" class="chip" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdo entre familiares</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdo entre familiares</a></li>
         </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-sucesiones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-sucesiones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
         <div id="panel-sucesiones" class="svc-detail" data-tramite="Sucesiones" hidden>
           <p class="svc-detail-lead">Ordenamos los papeles de la familia y llevamos el trámite en el juzgado.</p>
           <h4>Qué hacemos</h4>
@@ -360,15 +377,16 @@
       </li>
       <!-- Inmobiliario -->
       <!-- PENDIENTE: confirmar con el estudio el alcance exacto de los servicios inmobiliarios -->
-      <li id="servicio-inmobiliario" class="svc-card reveal scroll-mt-28" style="--d:60ms">
+      <li id="servicio-inmobiliario" class="svc-card reveal scroll-mt-4" style="--d:60ms">
+        <div class="svc-art"><img src="/img/inmobiliario.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Derecho inmobiliario</h3>
         <p class="svc-card-text">Comprar, vender o alquilar con los papeles en regla y un contrato que lo proteja.</p>
         <ul class="svc-chips" aria-label="Situaciones frecuentes de derecho inmobiliario">
-          <li><a href="#consulta" class="chip" data-tramite="Inmobiliario" data-situacion="voy a comprar o vender una propiedad">Comprar o vender</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Inmobiliario" data-situacion="necesito un contrato de alquiler">Contrato de alquiler</a></li>
-          <li><a href="#consulta" class="chip" data-tramite="Inmobiliario" data-situacion="quiero regularizar una propiedad">Regularizar una propiedad</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Inmobiliario" data-situacion="voy a comprar o vender una propiedad">Comprar o vender</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Inmobiliario" data-situacion="necesito un contrato de alquiler">Contrato de alquiler</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Inmobiliario" data-situacion="quiero regularizar una propiedad">Regularizar una propiedad</a></li>
         </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-inmobiliario" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-inmobiliario" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
         <div id="panel-inmobiliario" class="svc-detail" data-tramite="Inmobiliario" hidden>
           <p class="svc-detail-lead">Revisamos todo antes de que firme o pague una seña.</p>
           <h4>Qué hacemos</h4>
@@ -387,10 +405,11 @@
         </div>
       </li>
       <!-- Otro -->
-      <li class="svc-card svc-card-dark reveal" style="--d:120ms">
+      <li class="svc-card reveal" style="--d:120ms">
+        <div class="svc-art"><img src="/img/consulta.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">¿No sabe cómo se llama su trámite?</h3>
         <p class="svc-card-text">No hace falta. Cuéntenos qué le pasa con sus palabras y le decimos por dónde empezar.</p>
-        <a href="#consulta" data-tramite="Otro" class="btn-light mt-auto self-start">Contarnos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#formulario" data-tramite="Otro" class="btn-primary mt-auto self-start">Contarnos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </li>
     </ul>
   </div>
@@ -412,68 +431,51 @@
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>
         Consultar por WhatsApp
       </a>
-      <a href="#consulta" class="btn-ghost js-panel-form">Dejar una consulta</a>
+      <a href="#formulario" class="btn-ghost js-panel-form">Dejar una consulta</a>
     </div>
   </div>
 </dialog>
 
 <!-- ================= EL ESTUDIO ================= -->
-<section id="el-estudio" class="scroll-mt-24 border-b border-line">
-  <div class="grid lg:grid-cols-2">
-    <picture class="reveal-img block overflow-hidden">
-      <source srcset="/img/biblioteca-suprema-corte.webp" type="image/webp">
-      <img src="/img/biblioteca-suprema-corte.jpg" width="1200" height="900" loading="lazy" alt="Sala de lectura de la Biblioteca de la Suprema Corte de Justicia de la Provincia de Buenos Aires, en La Plata" class="h-72 w-full object-cover sm:h-96 lg:h-full">
-    </picture>
-    <div class="flex flex-col justify-center px-5 py-16 sm:px-8 lg:px-12 lg:py-24 2xl:pr-20">
+<section id="el-estudio" class="bg-paper border-b border-line">
+  <div class="wrap grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-20 lg:py-24">
+    <figure class="studio-video">
+      <!-- Video sin sonido. Arranca solo si la persona no pidió reducir el movimiento; si no, queda el póster. -->
+      <video id="studio-video" class="absolute inset-0 h-full w-full object-cover" muted loop playsinline preload="none" poster="/img/la-plata-poster.jpg" width="720" height="810" aria-hidden="true">
+        <source src="/img/la-plata.webm" type="video/webm">
+        <source src="/img/la-plata.mp4" type="video/mp4">
+      </video>
+      <figcaption class="sr-only">Postales de La Plata</figcaption>
+      <button type="button" id="video-toggle" class="video-toggle js-only" aria-pressed="false" hidden>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+        <span>Pausar video</span>
+      </button>
+    </figure>
+    <div class="flex flex-col items-start">
+      <p class="section-label">El estudio</p>
       <h2 class="section-title reveal">Laumann &amp; Asociados</h2>
-      <div class="reveal mt-8 max-w-2xl space-y-5 text-lg min-[1700px]:grid min-[1700px]:max-w-none min-[1700px]:grid-cols-2 min-[1700px]:gap-10 min-[1700px]:space-y-0">
+      <div class="reveal mt-8 max-w-2xl space-y-5 text-lg">
         <p>Somos un estudio jurídico de La Plata con más de tres décadas de trayectoria. Empezamos dedicados al derecho previsional y hoy acompañamos también amparos de salud, sucesiones y operaciones inmobiliarias.</p>
         <p>Sabemos que detrás de cada trámite hay una vida de trabajo, una familia o un hogar. Por eso trabajamos de forma simple: escuchar, explicar con claridad y ocuparnos de que reciba lo que le corresponde.</p>
       </div>
-      <dl class="facts reveal mt-12">
+      <dl class="facts reveal mt-10 w-full">
         <div><dt>años de trayectoria</dt><dd><span data-count="30">30</span>+</dd></div>
         <div><dt>áreas de trabajo</dt><dd><span data-count="5">5</span></dd></div>
         <div><dt>de atención por WhatsApp</dt><dd>24&nbsp;h</dd></div>
       </dl>
       <p class="reveal mt-10 text-muted">Dirección profesional: Dra. María Angélica Laumann.</p>
-      <a href="#consulta" class="btn-primary reveal mt-8 self-start">Cuéntenos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#formulario" class="btn-primary reveal mt-8 self-start">Cuéntenos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
-  </div>
-</section>
-
-<!-- ================= CÓMO TRABAJAMOS ================= -->
-<section id="como-trabajamos" class="scroll-mt-24 border-b border-line py-20 lg:py-28">
-  <div class="wrap">
-    <div class="reveal max-w-2xl">
-      <h2 class="section-title">Cómo trabajamos</h2>
-      <p class="section-lead max-w-xl">Cada caso es distinto, pero la forma de trabajar no cambia, y usted está al tanto de todo.</p>
-    </div>
-    <ol class="steps mt-14 grid md:grid-cols-3">
-      <li class="step">
-        <span class="step-num" aria-hidden="true">1</span>
-        <h3 class="step-title">Primero, la consulta</h3>
-        <p class="mt-3 text-lg text-muted">Nos cuenta su situación por WhatsApp, por email o en persona. Para empezar alcanza con su DNI y su número de CUIL.</p>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">2</span>
-        <h3 class="step-title">Después, el plan</h3>
-        <p class="mt-3 text-lg text-muted">Armamos el camino a seguir y le decimos qué papeles hacen falta. Si falta algo, lo ayudamos a conseguirlo.</p>
-      </li>
-      <li class="step">
-        <span class="step-num" aria-hidden="true">3</span>
-        <h3 class="step-title">Hasta el final, el seguimiento</h3>
-        <p class="mt-3 text-lg text-muted">Presentamos el trámite y lo seguimos de cerca. Le avisamos cada novedad hasta que se resuelva.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
 <!-- ================= PREGUNTAS FRECUENTES ================= -->
-<section id="preguntas" class="scroll-mt-24 border-b border-line bg-sand/40 py-20 lg:py-28">
+<section id="preguntas" class="border-b border-line bg-cream py-20 lg:py-28">
   <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
     <div class="lg:sticky lg:top-32 lg:self-start">
     <div class="reveal">
-      <h2 class="section-title">Preguntas frecuentes</h2>
+      <h2 class="section-title">Preguntas <em>frecuentes</em></h2>
       <p class="section-lead max-w-xl">Elija un tema o abra cada pregunta por separado. Las respuestas son generales y cada caso requiere un análisis propio.</p>
     </div>
     <div class="faq-filters js-only mt-8" role="group" aria-label="Filtrar preguntas por tema">
@@ -532,7 +534,7 @@
       <details class="faq" data-topic="consulta">
         <summary>¿Cuánto cuesta la consulta?<span class="faq-icon" aria-hidden="true"></span></summary>
         <!-- PENDIENTE: costo y modalidad de la primera consulta y de los honorarios -->
-        <div class="faq-body"><p>Puede <a class="link" href="#consulta">consultar el costo antes de pedir un turno</a>. Indique qué trámite necesita y pregunte por los honorarios y las formas de pago.</p></div>
+        <div class="faq-body"><p>Puede <a class="link" href="#formulario">consultar el costo antes de pedir un turno</a>. Indique qué trámite necesita y pregunte por los honorarios y las formas de pago.</p></div>
       </details>
       <details class="faq" data-topic="consulta">
         <summary>¿Quién me responde por WhatsApp?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -547,14 +549,16 @@
 </section>
 
 <!-- ================= CONTACTO ================= -->
-<section id="consulta" class="scroll-mt-24 py-20 lg:py-28">
+<section id="consulta" class="bg-paper py-20 lg:py-28">
   <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
     <div class="min-w-0">
+      <p class="section-label">Contacto</p>
       <h2 class="section-title reveal">Escríbanos</h2>
       <p class="section-lead reveal">La forma más rápida es WhatsApp. Si prefiere, complete el formulario y le respondemos el siguiente día hábil.</p>
 
       <div class="wa-card reveal mt-10">
         <!-- Conversación de ejemplo. Burbujas adaptadas de Penguin UI (MIT). -->
+        <p class="mb-4 font-medium text-accent">Ejemplo de conversación</p>
         <div class="wa-chat" aria-hidden="true">
           <div class="chat-row">
             <img class="chat-avatar" src="/favicon.svg" alt="" width="32" height="32">
@@ -587,7 +591,7 @@
       </dl>
     </div>
 
-    <div class="reveal min-w-0 border border-line bg-white p-4 sm:p-10">
+    <div id="formulario" class="reveal scroll-mt-4 min-w-0 self-start rounded-3xl border border-line bg-white p-5 sm:p-10">
       <p class="mb-6 text-muted">Los campos marcados como <span class="font-semibold">(opcional)</span> se pueden dejar vacíos.</p>
       <form id="contact-form" class="space-y-6" novalidate>
         <div class="hidden" aria-hidden="true">
@@ -649,13 +653,13 @@
 </main>
 
 <!-- ================= PIE ================= -->
-<footer class="bg-ink text-white">
+<footer class="bg-plum text-white">
   <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
     <div>
       <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="816" height="256" class="h-[64px] w-auto" loading="lazy">
       <p class="mt-3 text-white/90">Estudio jurídico · La Plata</p>
       <!-- PENDIENTE: matrícula profesional -->
-      <a href="#contenido" class="mt-4 inline-block py-2 font-semibold text-white underline underline-offset-4">↑ Volver arriba</a>
+      <a href="#contenido" class="mt-4 inline-flex items-center gap-2 py-2 font-semibold text-white underline underline-offset-4"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Volver arriba</a>
     </div>
     <div>
       <h2 class="footer-title">Servicios</h2>
@@ -686,7 +690,7 @@
   </div>
   <div class="border-t border-white/15">
     <p class="wrap py-6 text-base text-white/80">© 2026 Laumann &amp; Asociados. La información de este sitio es general y no reemplaza una consulta profesional.</p>
-    <p class="wrap pb-6 text-sm text-white/70">Fotos: «Casa Curutchet 01», Roberto Fiadone, y «Biblioteca de la Suprema Corte de Buenos Aires», Juanchilp, licencia <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. El video de portada suma fotos de la Catedral («CATEDRAL - LA PLATA-221», Embajada de EE. UU. en Argentina, <a class="underline" href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>; «20090808-32-Catedral», Gurugwg, <a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>) y del Palacio Municipal («Frente Municipalidad», Federico Pinto, CC BY-SA 3.0; «Interior Municipalidad de La Plata III», Sergio Panei Pitrau, y «Municipalidad de La Plata», Angelmdq23, <a class="underline" href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a>). Todas vía <a class="underline" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, recortadas y animadas para este sitio; el video se comparte con licencia CC BY-SA 4.0.</p>
+    <p class="wrap pb-6 text-sm text-white/70">Fotos: «Casa Curutchet 01», Roberto Fiadone, y «Biblioteca de la Suprema Corte de Buenos Aires», Juanchilp, licencia <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. El video de La Plata suma fotos de la Catedral («CATEDRAL - LA PLATA-221», Embajada de EE. UU. en Argentina, <a class="underline" href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>; «20090808-32-Catedral», Gurugwg, <a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>) y del Palacio Municipal («Frente Municipalidad», Federico Pinto, CC BY-SA 3.0; «Interior Municipalidad de La Plata III», Sergio Panei Pitrau, y «Municipalidad de La Plata», Angelmdq23, <a class="underline" href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener">CC BY 3.0</a>). Todas vía <a class="underline" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, recortadas y animadas para este sitio; el video se comparte con licencia CC BY-SA 4.0.</p>
   </div>
 </footer>
 
@@ -696,7 +700,7 @@
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>
     WhatsApp
   </a>
-  <a href="mailto:malaumann@gmail.com" class="btn-primary px-3">
+  <a href="mailto:malaumann@gmail.com" class="btn-ghost px-3">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
     Email
   </a>
