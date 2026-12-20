@@ -270,7 +270,7 @@
 
   /* El estudio: datos en tres columnas */
   .facts {
-    @apply grid max-w-xl grid-cols-3 border-t border-ink;
+    @apply grid grid-cols-3 border-t border-ink;
   }
   .facts > div {
     @apply flex flex-col-reverse justify-end border-l border-line py-5 pl-4 first:border-l-0 first:pl-0 sm:pl-6;
