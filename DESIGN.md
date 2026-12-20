@@ -2,27 +2,23 @@
 name: Laumann & Asociados
 description: Illustrated legal guidance for families in La Plata.
 colors:
-  plum: "#301c4a"
-  accent: "#6131a5"
-  cream: "#f3eade"
-  paper: "#faf7f1"
-  white: "#ffffff"
-  ink: "#141114"
-  muted: "#484040"
-  line: "#dfd2c2"
-  field: "#887969"
+  navy: "#112250"
+  sapphire: "#3b507d"
+  taupe: "#beb7a7"
+  champagne: "#e7e2ce"
+  ivory: "#f5f4f0"
   error: "#b42318"
 typography:
   display:
     fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "min(5.25vw, 4.75rem)"
-    fontWeight: 370
+    fontSize: "min(5vw, 4.65rem)"
+    fontWeight: 365
     lineHeight: 1.04
     letterSpacing: "-0.035em"
   headline:
     fontFamily: "Fraunces, Georgia, serif"
     fontSize: "clamp(2.25rem, 4vw, 3.375rem)"
-    fontWeight: 370
+    fontWeight: 365
     lineHeight: 1.04
     letterSpacing: "-0.035em"
   title:
@@ -54,46 +50,50 @@ rounded:
 spacing:
   chips: "0.5rem"
   actions: "0.75rem"
-  gutter: "1rem"
+  gutter: "clamp(1.25rem, 5.8vw, 7rem)"
   grid: "1.5rem"
   section: "5rem"
   wide-section: "7rem"
 components:
   button-primary:
-    backgroundColor: "{colors.plum}"
-    textColor: "{colors.white}"
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.ivory}"
     typography: "{typography.action}"
     rounded: "{rounded.full}"
     padding: "0 1.5rem"
   button-primary-hover:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.sapphire}"
+  cover-action:
+    backgroundColor: "{colors.champagne}"
+    textColor: "{colors.navy}"
+    rounded: "{rounded.full}"
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.ink}"
+    textColor: "{colors.navy}"
     typography: "{typography.action}"
     rounded: "{rounded.full}"
     padding: "0 1.5rem"
   button-ghost-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.cream}"
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.ivory}"
   chip:
-    textColor: "{colors.ink}"
+    textColor: "{colors.navy}"
     rounded: "{rounded.full}"
     padding: "0.5rem 1rem"
   chip-selected:
-    backgroundColor: "{colors.plum}"
-    textColor: "{colors.white}"
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.ivory}"
   field:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.ivory}"
+    textColor: "{colors.navy}"
     rounded: "{rounded.xl}"
     padding: "0.75rem 1rem"
   navigation:
-    backgroundColor: "{colors.cream}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.ivory}"
   legal-article:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.ivory}"
+    textColor: "{colors.navy}"
     rounded: "{rounded.3xl}"
     padding: "1.5rem"
 ---
@@ -104,49 +104,49 @@ components:
 
 **Creative North Star** “An illustrated legal guide”
 
-On the homepage, a family reads a document together. Fine outlines, a lavender glow and generous space around the drawing give the opening a personal tone.
+On the homepage, a family reads a document together. A sapphire circle frames the family against the navy background. The illustration uses ivory, champagne and warm taupe for contrast.
 
-The privacy and accessibility pages carry that warmth into long passages with cream margins, a light paper surface and the same serif headings.
+The privacy and accessibility pages carry that warmth into long passages with champagne margins, an ivory reading surface and the same serif headings.
 
 **Key characteristics**
 
 - Light serif headings with short italic phrases
-- Cream and paper sections separated by fine rules
-- Plum actions and violet interaction cues
+- Ivory and champagne sections separated by warm taupe rules
+- Navy actions on light backgrounds and a champagne action on the cover
 
 ## Colors
 
-Deep plum fills primary buttons, selected filters and the footer. Violet marks section labels, link underlines, hover states and focus. Ink leads on light surfaces, with muted brown for supporting text. The darker field border distinguishes inputs from the lighter section dividers. Red marks validation errors.
+Navy anchors the header, homepage introduction and footer. On navy, use ivory for body text and champagne for emphasis, focus rings and the main consultation button. On light backgrounds, use navy for headings and primary buttons, sapphire for supporting text and field borders, and warm taupe for dividers. Reserve red for form errors.
 
 ## Typography
 
-Fraunces sets headings and introductory text. Balance large headings and keep the italic emphasis in the same family. Outfit carries body text, navigation and controls. A short violet line precedes each uppercase section label.
+Fraunces sets headings and introductory text. Balance large headings and keep the italic emphasis in the same family. Outfit carries body text, navigation and controls. A short line in the label color precedes each uppercase section label.
 
 ## Layout
 
-Center the homepage within 88rem with 1rem side gutters. The opening pairs text and art in a 1.28 to 1 ratio. Below 56rem the art follows the text and the heading scales to `min(9.75vw, 3.75rem)`. Below 32rem the actions stack.
+Center the homepage within 83rem with fluid side gutters. The opening pairs text and art in a 1.2 to 1 ratio. Below 56rem the art follows the text and the heading scales to `min(9.35vw, 3.75rem)`. Below 32rem the actions stack.
 
 Service cards form two columns from 48rem. The studio, FAQ and contact sections split at 64rem. Legal articles stay in one column up to 48rem wide.
 
 ## Elevation & Depth
 
-Thin borders separate most surfaces. A subtle plum shadow lifts the services menu. The service drawer slides over a dim backdrop. Reduced motion shows the content in place.
+Thin borders separate most surfaces. A subtle navy shadow lifts the services menu. The service drawer slides over a dim backdrop. Reduced motion shows the content in place.
 
 ## Shapes
 
-Use pill shapes for actions and filters, smaller rounded corners for fields, and broad curves for articles, service cards and video. Service illustrations sit over a lavender wash above a fine divider.
+Use pill shapes for actions and filters, smaller rounded corners for fields, and broad curves for articles, service cards and video. Service illustrations sit over a tint of champagne above a fine divider.
 
 ## Components
 
-- **Navigation** stays on a sticky cream header. Below 1180px the menu button replaces the full link row.
-- **Actions** have a minimum height of 56px. The outlined alternative fills with ink on hover. The primary arrow moves diagonally on hover.
-- **Chips** wrap and keep a minimum height of 44px. Service suggestions link to the form. FAQ filters show the pressed state in plum.
-- **Fields** pair a visible label with a white input at least 52px tall. Focus adds a violet border and a translucent ring.
+- **Navigation** stays on a sticky navy header. Below 1180px the menu button replaces the full link row.
+- **Actions** have a minimum height of 56px. The outlined alternative fills with navy on hover on light backgrounds and ivory on the cover. The primary arrow moves diagonally on hover.
+- **Chips** wrap and keep a minimum height of 44px. Service suggestions link to the form. FAQ filters show the pressed state in navy.
+- **Fields** pair a visible label with an ivory input at least 52px tall. Focus adds a sapphire border and a translucent ring.
 - **Legal articles** start with underlined topic links and use 2.5rem between sections.
 
 ## Do's and Don'ts
 
-- **Do** keep the 3px keyboard focus outline visible, switching to white on plum.
+- **Do** keep the 3px keyboard focus outline visible, switching to champagne on navy.
 - **Do** keep the section label and the heading visually distinct.
 - **Don't** hide field labels when showing an error.
 - **Don't** delay content reveals for visitors who prefer reduced motion.

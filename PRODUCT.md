@@ -20,7 +20,7 @@ People may start on a phone and may need larger type. In-person visits require a
 Keep service details, suggested enquiries, FAQ filters, form validation and WhatsApp prefills. The street address remains private.
 
 ## Brand Commitments
-Use formal, plain Argentine Spanish. The requested reference for the redesign is Willed.
+Use formal, plain Argentine Spanish. Keep the Willed-inspired layout and the supplied navy, sapphire, warm taupe, champagne and ivory palette.
 
 ## Evidence on Hand
 The homepage identifies Dra. María Angélica Laumann, over thirty years of practice and five service areas. The site has no verified customer ratings. Preserve existing legal review notes and image credits.

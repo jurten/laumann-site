@@ -181,8 +181,8 @@
 
   function showFormMessage(message, isError) {
     formMessage.textContent = message;
-    formMessage.classList.remove("hidden", "text-error", "text-ink");
-    formMessage.classList.add(isError ? "text-error" : "text-ink");
+    formMessage.classList.remove("hidden", "text-error", "text-navy");
+    formMessage.classList.add(isError ? "text-error" : "text-navy");
   }
 
   // ===== FORM SUBMIT =====

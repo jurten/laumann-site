@@ -3,50 +3,30 @@
   "title": "Design System for Laumann & Asociados",
   "extensions": {
     "colorMeta": {
-      "plum": {
+      "navy": {
         "role": "primary",
-        "displayName": "Deep plum",
-        "tonalRamp": [ "oklch(15% 0.021 301)", "oklch(26% 0.042 301)", "oklch(38% 0.066 301)", "oklch(49% 0.083 301)", "oklch(61% 0.083 301)", "oklch(72% 0.062 301)", "oklch(84% 0.037 301)", "oklch(95% 0.012 301)" ]
+        "displayName": "Navy Blue",
+        "tonalRamp": [ "oklch(15% 0.025 265)", "oklch(26% 0.050 265)", "oklch(38% 0.080 265)", "oklch(49% 0.100 265)", "oklch(61% 0.100 265)", "oklch(72% 0.075 265)", "oklch(84% 0.045 265)", "oklch(95% 0.015 265)" ]
       },
-      "accent": {
+      "sapphire": {
         "role": "secondary",
-        "displayName": "Violet",
-        "tonalRamp": [ "oklch(15% 0.044 298)", "oklch(26% 0.088 298)", "oklch(38% 0.141 298)", "oklch(49% 0.176 298)", "oklch(61% 0.176 298)", "oklch(72% 0.132 298)", "oklch(84% 0.079 298)", "oklch(95% 0.026 298)" ]
+        "displayName": "Sapphire",
+        "tonalRamp": [ "oklch(15% 0.020 265)", "oklch(26% 0.040 265)", "oklch(38% 0.064 265)", "oklch(49% 0.080 265)", "oklch(61% 0.080 265)", "oklch(72% 0.060 265)", "oklch(84% 0.036 265)", "oklch(95% 0.012 265)" ]
       },
-      "cream": {
+      "taupe": {
         "role": "neutral",
-        "displayName": "Cream",
-        "tonalRamp": [ "oklch(15% 0.005 75)", "oklch(26% 0.009 75)", "oklch(38% 0.015 75)", "oklch(49% 0.019 75)", "oklch(61% 0.019 75)", "oklch(72% 0.014 75)", "oklch(84% 0.008 75)", "oklch(95% 0.003 75)" ]
+        "displayName": "Warm Taupe",
+        "tonalRamp": [ "oklch(15% 0.006 85)", "oklch(26% 0.012 85)", "oklch(38% 0.019 85)", "oklch(49% 0.024 85)", "oklch(61% 0.024 85)", "oklch(72% 0.018 85)", "oklch(84% 0.011 85)", "oklch(95% 0.004 85)" ]
       },
-      "paper": {
+      "champagne": {
         "role": "neutral",
-        "displayName": "Warm paper",
-        "tonalRamp": [ "oklch(15% 0.002 85)", "oklch(26% 0.004 85)", "oklch(38% 0.007 85)", "oklch(49% 0.009 85)", "oklch(61% 0.009 85)", "oklch(72% 0.006 85)", "oklch(84% 0.004 85)", "oklch(95% 0.001 85)" ]
+        "displayName": "Champagne",
+        "tonalRamp": [ "oklch(15% 0.007 95)", "oklch(26% 0.015 95)", "oklch(38% 0.023 95)", "oklch(49% 0.029 95)", "oklch(61% 0.029 95)", "oklch(72% 0.022 95)", "oklch(84% 0.013 95)", "oklch(95% 0.004 95)" ]
       },
-      "white": {
+      "ivory": {
         "role": "neutral",
-        "displayName": "White",
-        "tonalRamp": [ "oklch(15% 0.000 0)", "oklch(26% 0.000 0)", "oklch(38% 0.000 0)", "oklch(49% 0.000 0)", "oklch(61% 0.000 0)", "oklch(72% 0.000 0)", "oklch(84% 0.000 0)", "oklch(95% 0.000 0)" ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "tonalRamp": [ "oklch(15% 0.002 326)", "oklch(26% 0.004 326)", "oklch(38% 0.006 326)", "oklch(49% 0.008 326)", "oklch(61% 0.008 326)", "oklch(72% 0.006 326)", "oklch(84% 0.003 326)", "oklch(95% 0.001 326)" ]
-      },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Muted brown",
-        "tonalRamp": [ "oklch(15% 0.003 18)", "oklch(26% 0.006 18)", "oklch(38% 0.009 18)", "oklch(49% 0.011 18)", "oklch(61% 0.011 18)", "oklch(72% 0.008 18)", "oklch(84% 0.005 18)", "oklch(95% 0.002 18)" ]
-      },
-      "line": {
-        "role": "neutral",
-        "displayName": "Sand",
-        "tonalRamp": [ "oklch(15% 0.007 73)", "oklch(26% 0.013 73)", "oklch(38% 0.021 73)", "oklch(49% 0.026 73)", "oklch(61% 0.026 73)", "oklch(72% 0.020 73)", "oklch(84% 0.012 73)", "oklch(95% 0.004 73)" ]
-      },
-      "field": {
-        "role": "neutral",
-        "displayName": "Taupe",
-        "tonalRamp": [ "oklch(15% 0.008 69)", "oklch(26% 0.015 69)", "oklch(38% 0.024 69)", "oklch(49% 0.030 69)", "oklch(61% 0.030 69)", "oklch(72% 0.023 69)", "oklch(84% 0.014 69)", "oklch(95% 0.005 69)" ]
+        "displayName": "Ivory",
+        "tonalRamp": [ "oklch(15% 0.001 95)", "oklch(26% 0.003 95)", "oklch(38% 0.004 95)", "oklch(49% 0.005 95)", "oklch(61% 0.005 95)", "oklch(72% 0.004 95)", "oklch(84% 0.002 95)", "oklch(95% 0.001 95)" ]
       },
       "error": {
         "role": "error",
@@ -83,7 +63,7 @@
     "shadows": [
       {
         "name": "Services menu",
-        "value": "0 20px 25px -5px rgb(48 28 74 / 0.1), 0 8px 10px -6px rgb(48 28 74 / 0.1)",
+        "value": "0 20px 25px -5px rgb(17 34 80 / 0.1), 0 8px 10px -6px rgb(17 34 80 / 0.1)",
         "purpose": "Separate expanded navigation from the page."
       }
     ],
@@ -138,7 +118,7 @@
       "refersTo": "button-primary",
       "description": "Primary enquiry action.",
       "html": "<button type=\"button\" class=\"ds-action\">Hacer una consulta <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></button>",
-      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;min-height:56px;gap:.75rem;padding:0 1.5rem;border-radius:9999px;font:500 1.125rem/1.25 var(--font-sans,Outfit,system-ui,sans-serif);cursor:pointer;transition:color 150ms cubic-bezier(.22,1,.36,1),background-color 150ms cubic-bezier(.22,1,.36,1)}.ds-action:active{transform:translateY(1px)}@media(min-width:40rem){.ds-action{padding-inline:1.75rem}}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition-duration:.01ms!important}}.ds-action:focus-visible{outline:3px solid var(--color-accent,#6131a5);outline-offset:3px}.ds-action{background:var(--color-plum,#301c4a);color:white;border:0}.ds-action:hover{background:var(--color-accent,#6131a5)}.ds-action svg{width:1.25rem;height:1.25rem;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;fill:none;transition:transform 150ms}.ds-action:hover svg{transform:translate(2px,-2px)}"
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;min-height:56px;gap:.75rem;padding:0 1.5rem;border-radius:9999px;font:500 1.125rem/1.25 var(--font-sans,Outfit,system-ui,sans-serif);cursor:pointer;transition:color 150ms cubic-bezier(.22,1,.36,1),background-color 150ms cubic-bezier(.22,1,.36,1)}.ds-action:active{transform:translateY(1px)}@media(min-width:40rem){.ds-action{padding-inline:1.75rem}}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition-duration:.01ms!important}}.ds-action:focus-visible{outline:3px solid var(--color-sapphire,#3b507d);outline-offset:3px}.ds-action{background:var(--color-navy,#112250);color:var(--color-ivory,#f5f4f0);border:0}.ds-action:hover{background:var(--color-sapphire,#3b507d)}.ds-action svg{width:1.25rem;height:1.25rem;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;fill:none;transition:transform 150ms}.ds-action:hover svg{transform:translate(2px,-2px)}"
     },
     {
       "name": "Email",
@@ -146,7 +126,7 @@
       "refersTo": "button-ghost",
       "description": "Secondary contact action.",
       "html": "<button type=\"button\" class=\"ds-action\">Enviar un email</button>",
-      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;min-height:56px;gap:.75rem;padding:0 1.5rem;border-radius:9999px;font:500 1.125rem/1.25 var(--font-sans,Outfit,system-ui,sans-serif);cursor:pointer;transition:color 150ms cubic-bezier(.22,1,.36,1),background-color 150ms cubic-bezier(.22,1,.36,1)}.ds-action:active{transform:translateY(1px)}@media(min-width:40rem){.ds-action{padding-inline:1.75rem}}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition-duration:.01ms!important}}.ds-action:focus-visible{outline:3px solid var(--color-accent,#6131a5);outline-offset:3px}.ds-action{background:transparent;color:var(--color-ink,#141114);border:2px solid currentColor}.ds-action:hover{background:var(--color-ink,#141114);color:var(--color-cream,#f3eade);border-color:var(--color-ink,#141114)}"
+      "css": ".ds-action{display:inline-flex;align-items:center;justify-content:center;min-height:56px;gap:.75rem;padding:0 1.5rem;border-radius:9999px;font:500 1.125rem/1.25 var(--font-sans,Outfit,system-ui,sans-serif);cursor:pointer;transition:color 150ms cubic-bezier(.22,1,.36,1),background-color 150ms cubic-bezier(.22,1,.36,1)}.ds-action:active{transform:translateY(1px)}@media(min-width:40rem){.ds-action{padding-inline:1.75rem}}@media(prefers-reduced-motion:reduce){.ds-action,.ds-action svg{transition-duration:.01ms!important}}.ds-action:focus-visible{outline:3px solid var(--color-sapphire,#3b507d);outline-offset:3px}.ds-action{background:transparent;color:var(--color-navy,#112250);border:2px solid currentColor}.ds-action:hover{background:var(--color-navy,#112250);color:var(--color-ivory,#f5f4f0);border-color:var(--color-navy,#112250)}"
     },
     {
       "name": "Menu links",
@@ -154,7 +134,7 @@
       "refersTo": "navigation",
       "description": "Desktop section links.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-link\" href=\"#el-estudio\">El estudio</a><a class=\"ds-link\" href=\"#preguntas\">Preguntas</a><a class=\"ds-link\" href=\"#consulta\">Contacto</a></nav>",
-      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:clamp(1rem,2.1vw,2.25rem);background:var(--color-cream,#f3eade)}.ds-link{display:inline-flex;align-items:center;min-height:48px;font:500 1.125rem/1.55 var(--font-sans,Outfit,system-ui,sans-serif);color:var(--color-ink,#141114);text-decoration:none}.ds-link:hover{text-decoration:underline 2px var(--color-accent,#6131a5);text-underline-offset:6px}.ds-link:focus-visible{outline:3px solid var(--color-accent,#6131a5);outline-offset:3px}"
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:clamp(1rem,2.1vw,2.25rem);background:var(--color-navy,#112250)}.ds-link{display:inline-flex;align-items:center;min-height:48px;font:500 1.125rem/1.55 var(--font-sans,Outfit,system-ui,sans-serif);color:var(--color-ivory,#f5f4f0);text-decoration:none}.ds-link:hover{text-decoration:underline 2px var(--color-champagne,#e7e2ce);text-underline-offset:6px}.ds-link:focus-visible{outline:3px solid var(--color-champagne,#e7e2ce);outline-offset:3px}"
     },
     {
       "name": "FAQ filters",
@@ -162,7 +142,7 @@
       "refersTo": "chip",
       "description": "Selected and available topics.",
       "html": "<div class=\"ds-filters\"><button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">Todas</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Jubilaciones</button></div>",
-      "css": ".ds-filters{display:flex;flex-wrap:wrap;gap:.5rem}.ds-chip{font:400 1rem/1.375 var(--font-sans,Outfit,system-ui,sans-serif);color:var(--color-ink,#141114);border:1px solid var(--color-line,#dfd2c2);border-radius:9999px;background:rgb(255 255 255 / 60%);min-height:44px;padding:.5rem 1rem;cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}.ds-chip:hover{color:var(--color-accent,#6131a5);border-color:var(--color-accent,#6131a5)}.ds-chip[aria-pressed=true]{background:var(--color-plum,#301c4a);border-color:var(--color-plum,#301c4a);color:white}.ds-chip:focus-visible{outline:3px solid var(--color-accent,#6131a5);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-chip{transition:none}}"
+      "css": ".ds-filters{display:flex;flex-wrap:wrap;gap:.5rem}.ds-chip{font:400 1rem/1.375 var(--font-sans,Outfit,system-ui,sans-serif);color:var(--color-navy,#112250);border:1px solid var(--color-taupe,#beb7a7);border-radius:9999px;background:rgb(245 244 240 / 60%);min-height:44px;padding:.5rem 1rem;cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}.ds-chip:hover{color:var(--color-sapphire,#3b507d);border-color:var(--color-sapphire,#3b507d)}.ds-chip[aria-pressed=true]{background:var(--color-navy,#112250);border-color:var(--color-navy,#112250);color:var(--color-ivory,#f5f4f0)}.ds-chip:focus-visible{outline:3px solid var(--color-sapphire,#3b507d);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-chip{transition:none}}"
     },
     {
       "name": "Contact field",
@@ -170,7 +150,7 @@
       "refersTo": "field",
       "description": "Label and text input.",
       "html": "<label class=\"ds-label\">Nombre y apellido<input type=\"text\" class=\"ds-field\"></label>",
-      "css": ".ds-label{display:block;font:600 1.125rem/1.65 var(--font-sans,Outfit,system-ui,sans-serif);color:var(--color-ink,#141114)}.ds-field{box-sizing:border-box;display:block;width:100%;min-height:52px;margin-top:.5rem;background:white;font:400 1.125rem/1.55556 var(--font-sans,Outfit,system-ui,sans-serif);padding:.75rem 1rem;color:var(--color-ink,#141114);caret-color:var(--color-plum,#301c4a);border:1px solid var(--color-field,#887969);border-radius:.75rem}.ds-field:focus{outline:none;border-color:var(--color-accent,#6131a5);box-shadow:0 0 0 4px color-mix(in srgb,var(--color-accent,#6131a5) 15%,transparent)}"
+      "css": ".ds-label{display:block;font:600 1.125rem/1.65 var(--font-sans,Outfit,system-ui,sans-serif);color:var(--color-navy,#112250)}.ds-field{box-sizing:border-box;display:block;width:100%;min-height:52px;margin-top:.5rem;background:var(--color-ivory,#f5f4f0);font:400 1.125rem/1.55556 var(--font-sans,Outfit,system-ui,sans-serif);padding:.75rem 1rem;color:var(--color-navy,#112250);caret-color:var(--color-navy,#112250);border:1px solid var(--color-sapphire,#3b507d);border-radius:.75rem}.ds-field:focus{outline:none;border-color:var(--color-sapphire,#3b507d);box-shadow:0 0 0 4px color-mix(in srgb,var(--color-sapphire,#3b507d) 15%,transparent)}"
     },
     {
       "name": "Legal article",
@@ -178,20 +158,20 @@
       "refersTo": "legal-article",
       "description": "Opening of a legal topic index.",
       "html": "<article class=\"ds-article\"><strong>En esta página</strong><a class=\"ds-topic\" href=\"#responsable\">1. Quién es responsable de los datos</a><a class=\"ds-topic\" href=\"#datos\">2. Qué datos recibimos</a></article>",
-      "css": ".ds-article{background:var(--color-paper,#faf7f1);color:var(--color-ink,#141114);border:1px solid var(--color-line,#dfd2c2);border-radius:1.5rem;padding:1.5rem;font:400 1.125rem/1.55556 var(--font-sans,Outfit,system-ui,sans-serif);max-width:48rem}.ds-article strong{font-weight:600}.ds-topic{display:block;min-height:44px;box-sizing:border-box;padding:.5rem 0;font-weight:500;color:var(--color-ink,#141114);text-decoration:underline var(--color-accent,#6131a5);text-underline-offset:.25em;border-bottom:1px solid var(--color-line,#dfd2c2)}.ds-topic:hover{color:var(--color-accent,#6131a5)}.ds-topic:focus-visible{outline:3px solid var(--color-accent,#6131a5);outline-offset:3px}@media(min-width:40rem){.ds-article{padding:2.5rem}}"
+      "css": ".ds-article{background:var(--color-ivory,#f5f4f0);color:var(--color-navy,#112250);border:1px solid var(--color-taupe,#beb7a7);border-radius:1.5rem;padding:1.5rem;font:400 1.125rem/1.55556 var(--font-sans,Outfit,system-ui,sans-serif);max-width:48rem}.ds-article strong{font-weight:600}.ds-topic{display:block;min-height:44px;box-sizing:border-box;padding:.5rem 0;font-weight:500;color:var(--color-navy,#112250);text-decoration:underline var(--color-sapphire,#3b507d);text-underline-offset:.25em;border-bottom:1px solid var(--color-taupe,#beb7a7)}.ds-topic:hover{color:var(--color-sapphire,#3b507d)}.ds-topic:focus-visible{outline:3px solid var(--color-sapphire,#3b507d);outline-offset:3px}@media(min-width:40rem){.ds-article{padding:2.5rem}}"
     }
   ],
   "narrative": {
     "northStar": "An illustrated legal guide",
-    "overview": "On the homepage, a family reads a document together. Fine outlines, a lavender glow and generous space around the drawing give the opening a personal tone.\n\nThe privacy and accessibility pages carry that warmth into long passages with cream margins, a light paper surface and the same serif headings.",
+    "overview": "On the homepage, a family reads a document together. A sapphire circle frames the family against the navy background. The illustration uses ivory, champagne and warm taupe for contrast.\n\nThe privacy and accessibility pages carry that warmth into long passages with champagne margins, an ivory reading surface and the same serif headings.",
     "keyCharacteristics": [
       "Light serif headings with short italic phrases",
-      "Cream and paper sections separated by fine rules",
-      "Plum actions and violet interaction cues"
+      "Ivory and champagne sections separated by warm taupe rules",
+      "Navy actions on light backgrounds and a champagne action on the cover"
     ],
     "rules": [],
     "dos": [
-      "Do keep the 3px keyboard focus outline visible, switching to white on plum.",
+      "Do keep the 3px keyboard focus outline visible, switching to champagne on navy.",
       "Do keep the section label and the heading visually distinct."
     ],
     "donts": [
@@ -199,5 +179,5 @@
       "Don't delay content reveals for visitors who prefer reduced motion."
     ]
   },
-  "generatedAt": "2026-12-20T04:51:00Z"
+  "generatedAt": "2026-12-20T17:34:42Z"
 }
