@@ -12,7 +12,6 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script>try{var s=localStorage.getItem("textSize");if(s)document.documentElement.setAttribute("data-text-size",s);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&amp;display=swap" rel="stylesheet">
@@ -20,19 +19,6 @@
 </head>
 <body class="pb-20 lg:pb-0">
 <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:rounded-none focus:bg-ink focus:px-5 focus:py-3 focus:text-white">Saltar al contenido</a>
-
-<!-- ================= BARRA DE AYUDA ================= -->
-<div class="bg-ink text-white">
-  <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2">
-    <p class="hidden text-base sm:block">Lunes a viernes de 9 a 16 hs · Atención con turno previo</p>
-    <div class="flex items-center gap-1 sm:gap-3" role="group" aria-label="Tamaño de letra">
-      <span class="text-base font-semibold">Tamaño de letra:</span>
-      <button type="button" class="text-size-btn" data-size="normal" aria-pressed="true" aria-label="Letra normal">A</button>
-      <button type="button" class="text-size-btn text-xl" data-size="grande" aria-pressed="false" aria-label="Letra grande">A+</button>
-      <button type="button" class="text-size-btn text-2xl" data-size="muy-grande" aria-pressed="false" aria-label="Letra muy grande">A++</button>
-    </div>
-  </div>
-</div>
 
 <!-- ================= NAV ================= -->
 <header class="sticky top-0 z-50 border-b border-line bg-cream">
@@ -109,13 +95,12 @@
       </section>
       <section id="letra" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">Cómo agrandar la letra</h2>
-        <p>Arriba de todo, en la barra azul, encontrará los botones <strong>A</strong>, <strong>A+</strong> y <strong>A++</strong>. Toque el que le resulte más cómodo: la página entera se agranda y el sitio recuerda su elección para la próxima visita.</p>
-        <p>También puede usar el zoom de su navegador: en la computadora, mantenga apretada la tecla <strong>Ctrl</strong> y toque <strong>+</strong>; en el celular, separe dos dedos sobre la pantalla.</p>
+        <p>El sitio ya se muestra con letra grande. Si necesita agrandarla todavía más, puede usar el zoom de su navegador: en la computadora, mantenga apretada la tecla <strong>Ctrl</strong> y toque <strong>+</strong>; en el celular, separe dos dedos sobre la pantalla.</p>
       </section>
       <section id="medidas" tabindex="-1" class="scroll-mt-28 space-y-4">
         <h2 class="text-2xl font-medium sm:text-3xl">Qué tuvimos en cuenta</h2>
         <ul class="list-disc space-y-2 pl-6">
-          <li>Texto base de 18 px, tipografías legibles y control para agrandar la letra.</li>
+          <li>Texto base de 18 px, tipografías legibles y letra grande en todas las páginas.</li>
           <li>Colores con contraste alto para leer sin esfuerzo (criterio WCAG 2.1 nivel AA o superior).</li>
           <li>Botones grandes, fáciles de tocar en el celular, y una barra fija para escribirnos por WhatsApp o email.</li>
           <li>Menú con palabras simples, siempre visible en la computadora.</li>
