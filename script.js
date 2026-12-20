@@ -100,28 +100,6 @@
     });
   }
 
-  // ===== TAMAÑO DE LETRA =====
-  const TEXT_SIZES = ["normal", "grande", "muy-grande"];
-  const sizeButtons = document.querySelectorAll(".text-size-btn");
-
-  function applyTextSize(size) {
-    if (TEXT_SIZES.indexOf(size) === -1) size = "normal";
-    if (size === "normal") {
-      document.documentElement.removeAttribute("data-text-size");
-    } else {
-      document.documentElement.setAttribute("data-text-size", size);
-    }
-    sizeButtons.forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-size") === size ? "true" : "false");
-    });
-    try { localStorage.setItem("textSize", size); } catch (e) { /* sin almacenamiento */ }
-  }
-
-  applyTextSize(document.documentElement.getAttribute("data-text-size") || "normal");
-  sizeButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () { applyTextSize(btn.getAttribute("data-size")); });
-  });
-
   // ===== FORM ELEMENTS =====
   const form = document.getElementById("contact-form");
   const nombre = document.getElementById("nombre");
