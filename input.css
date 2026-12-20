@@ -44,9 +44,8 @@
     caret-color: #8E3B46;
     text-underline-offset: 0.25em;
   }
-  /* Control de tamaño de letra: todo está en rem, así que escala la página entera */
-  html[data-text-size="grande"] { font-size: 112.5%; }
-  html[data-text-size="muy-grande"] { font-size: 125%; }
+  /* Letra grande fija: todo está en rem, así que escala la página entera */
+  html { font-size: 125%; }
   body {
     @apply bg-cream text-ink font-sans text-base antialiased;
   }
@@ -375,12 +374,6 @@
   }
   .menu-btn {
     @apply inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-none border-[1.5px] border-ink px-2 sm:px-4 font-semibold text-ink transition-colors hover:bg-ink hover:text-cream;
-  }
-  .text-size-btn {
-    @apply inline-flex h-11 min-w-[44px] shrink-0 whitespace-nowrap items-center justify-center rounded-none border-[1.5px] border-white/40 px-1 sm:px-2 font-semibold leading-none text-white transition-colors hover:border-white/80;
-  }
-  .text-size-btn[aria-pressed="true"] {
-    @apply border-cream bg-cream text-ink;
   }
 
   .faq summary {
