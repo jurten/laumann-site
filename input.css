@@ -429,6 +429,10 @@
   .video-toggle .icon-play { display: none; }
   .video-toggle[aria-pressed="true"] .icon-play { display: inline-block; fill: currentColor; }
   .video-toggle[aria-pressed="true"] .icon-pause { display: none; }
+  /* Firefox: sin el pie ni el botón sobre el video */
+  @supports (-moz-appearance: none) {
+    .hero-photo figcaption, .hero-photo .video-toggle { display: none; }
+  }
   /* Apariciones: Motion inView las anima al entrar en pantalla; acá solo el estado inicial */
   .js .reveal:not(.is-in) { opacity: 0; }
   .js .reveal-img:not(.is-in) img { transform: scale(1.06); }
