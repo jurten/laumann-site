@@ -339,29 +339,21 @@
     btn.addEventListener("click", function () { openPanel(btn.getAttribute("data-open-panel"), btn); });
   });
 
-  // ===== TARJETAS DE VIDRIO: inclinación y brillo que siguen al puntero (solo mouse) =====
-  const MAX_TILT = 6;
-  document.querySelectorAll(".svc-card").forEach(function (card) {
-    let frame = 0;
-    card.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse" || reduceMotion()) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(function () {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
-        card.style.setProperty("--ry", ((x - 0.5) * 2 * MAX_TILT).toFixed(2) + "deg");
-        card.style.setProperty("--rx", ((0.5 - y) * 2 * MAX_TILT).toFixed(2) + "deg");
-        card.style.setProperty("--glare", "1");
-      });
-    });
-    card.addEventListener("pointerleave", function () {
-      cancelAnimationFrame(frame);
-      ["--mx", "--my", "--rx", "--ry", "--glare"].forEach(function (p) { card.style.removeProperty(p); });
-    });
-  });
+  // ===== TARJETAS DE VIDRIO (isla React) =====
+  // React y el componente de vidrio pesan; se cargan recién cuando Servicios se acerca a la pantalla.
+  // Sin JS o si falla la carga, las tarjetas quedan con el vidrio de CSS.
+  const servicesSection = document.getElementById("servicios");
+  if (servicesSection && "IntersectionObserver" in window) {
+    const islandObserver = new IntersectionObserver(function (entries) {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      islandObserver.disconnect();
+      const s = document.createElement("script");
+      s.src = "/islands/servicios.min.js";
+      s.async = true;
+      document.body.appendChild(s);
+    }, { rootMargin: "800px 0px" });
+    islandObserver.observe(servicesSection);
+  }
 
   // ===== MENÚ DE SERVICIOS (escritorio) =====
   const servicesBtn = document.getElementById("services-btn");
@@ -425,18 +417,25 @@
   } else {
     const view = { margin: "0px 0px -10% 0px", amount: 0.15 };
 
-    // Bloques sueltos: suben 16 px y aparecen
+    // Bloques sueltos: suben y se enfocan. Si el bloque es una cabecera de sección
+    // (rótulo, título, bajada), sus partes entran en cascada.
+    const RISE = { opacity: [0, 1], transform: ["translateY(20px)", "none"], filter: ["blur(6px)", "blur(0px)"] };
     once(".reveal:not(.svc-card)", function (el) {
       el.classList.add("is-in");
-      M.animate(el, { opacity: [0, 1], transform: ["translateY(16px)", "none"] }, { duration: 0.7, delay: delayOf(el), ease: OUT_EXPO });
+      const parts = el.querySelector(":scope > .section-title") ? el.children : null;
+      if (parts && parts.length > 1) {
+        M.animate(parts, RISE, { duration: 0.8, delay: M.stagger(0.09, { startDelay: delayOf(el) }), ease: OUT_EXPO });
+      } else {
+        M.animate(el, RISE, { duration: 0.8, delay: delayOf(el), ease: OUT_EXPO });
+      }
     }, view);
 
     // Tarjetas de servicio: en cascada
     once(".svc-grid", function (grid) {
       const cards = grid.querySelectorAll(".svc-card");
       cards.forEach(card => card.classList.add("is-in"));
-      const enter = M.animate(cards, { opacity: [0, 1], transform: ["translateY(24px)", "none"] }, { duration: 0.6, delay: M.stagger(0.07), ease: OUT_EXPO });
-      // Al terminar, soltar la animación para que la inclinación de la tarjeta (CSS) vuelva a mandar
+      const enter = M.animate(cards, { opacity: [0, 1], transform: ["translateY(32px) scale(0.97)", "none"] }, { duration: 0.8, delay: M.stagger(0.08), ease: OUT_EXPO });
+      // Al terminar, soltar la animación para que el hover de CSS (sin React) vuelva a mandar
       Promise.resolve(enter.finished || enter).then(function () {
         cards.forEach(card => card.getAnimations().forEach(a => { if (!a.transitionProperty && !a.animationName) a.cancel(); }));
       });
@@ -444,8 +443,10 @@
 
     // Pasos: los números entran en cascada
     once(".steps", function (list) {
-      list.querySelectorAll(".step").forEach(step => step.classList.add("is-in"));
-      M.animate(list.querySelectorAll(".step-num"), { opacity: [0, 1], transform: ["translateY(12px)", "none"] }, { duration: 0.6, delay: M.stagger(0.15, { startDelay: 0.2 }), ease: OUT_EXPO });
+      const steps = list.querySelectorAll(".step");
+      steps.forEach(step => step.classList.add("is-in"));
+      M.animate(steps, { opacity: [0, 1], transform: ["translateY(18px)", "none"] }, { duration: 0.8, delay: M.stagger(0.12), ease: OUT_EXPO });
+      M.animate(list.querySelectorAll(".step-num"), { opacity: [0, 1], transform: ["translateY(14px) scale(0.85)", "none"] }, { duration: 0.7, delay: M.stagger(0.12, { startDelay: 0.15 }), ease: OUT_EXPO });
     }, view);
 
     once(".facts", function (el) {

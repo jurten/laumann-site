@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "main": "script.js",
   "scripts": {
-    "build": "npm run build:css && npm run build:js",
+    "build": "npm run build:css && npm run build:js && npm run build:islands",
     "build:css": "tailwindcss -i input.css -o style.css --minify",
     "build:js": "esbuild src/motion.js --bundle --minify --format=iife --global-name=Motion --target=es2019 --legal-comments=none --banner:js=\"/*! Motion (motion.dev), MIT. Solo inView, animate (mini) y stagger. */\" --outfile=vendor/motion.min.js",
-    "watch": "tailwindcss -i input.css -o style.css --watch"
+    "watch": "tailwindcss -i input.css -o style.css --watch",
+    "build:islands": "esbuild src/servicios.tsx --bundle --minify --format=iife --target=es2020 --legal-comments=none --banner:js=\"/*! Servicios island. React (MIT), Motion (MIT), LiquidGlassCard from 21st.dev. */\" --metafile=node_modules/.island-meta.json --outfile=islands/servicios.min.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "keywords": [],
   "author": "",
@@ -15,8 +17,17 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/forms": "^0.5.11",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
     "motion": "^15.0.3",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
   }
 }

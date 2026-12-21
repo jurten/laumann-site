@@ -5,7 +5,7 @@
 Web, mobile and desktop. The homepage, privacy policy and accessibility statement share navigation and contact actions.
 
 ## Stack
-Static Spanish HTML, Tailwind CSS, vanilla JavaScript, bundled Motion and a Cloudflare Pages form endpoint with Turnstile.
+Static Spanish HTML, Tailwind CSS, vanilla JavaScript, bundled Motion and a Cloudflare Pages form endpoint with Turnstile. Servicios is a React + TypeScript island (shadcn layout: `components/ui`, `lib/utils`) built by esbuild to `islands/servicios.min.js` and loaded when the section nears the viewport; the static card markup stays in `index.html`. Run `npm run build` after editing and commit the built files.
 
 ## Users
 People and families in La Plata seeking help with retirement, pensions, benefit adjustments, health coverage, inheritance or property.
