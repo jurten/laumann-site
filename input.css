@@ -416,12 +416,6 @@
   .section-navy .facts > div { border-color: rgb(245 244 240 / 0.2); }
   .section-navy .facts dt { color: rgb(245 244 240 / 0.8); }
 
-  /* Sección sobre turquesa: todo el texto en azul marino */
-  .how-panel {
-    @apply rounded-3xl bg-turquoise px-6 py-7 sm:px-10 lg:px-12 lg:py-8;
-  }
-  .section-turq .section-label { color: var(--color-navy); }
-  .section-turq .step { border-color: rgb(17 34 80 / 0.25); }
 
   /* El estudio: datos en tres columnas */
   .facts {
@@ -448,7 +442,7 @@
     @apply border-b border-taupe py-6 last:border-b-0 md:border-b-0 md:border-l md:px-8 md:py-0 md:first:border-0 md:first:pl-0 md:last:pr-0;
   }
   .step-num {
-    @apply mb-4 grid size-11 place-items-center rounded-full bg-ivory font-display text-xl text-navy;
+    @apply mb-4 grid size-11 place-items-center rounded-full bg-navy font-display text-xl text-champagne;
   }
   .step-title {
     @apply text-2xl leading-snug sm:text-[1.75rem];
