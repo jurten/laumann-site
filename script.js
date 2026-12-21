@@ -56,6 +56,28 @@
   });
   updateToggle();
 
+  // La sección completa se abre y se cierra con un solo botón
+  const faqSection = document.getElementById("preguntas");
+  const faqExpand = document.getElementById("faq-expand");
+  if (faqSection && faqExpand) {
+    const expandLabel = faqExpand.querySelector("span");
+    const panels = Array.from(faqSection.querySelectorAll(".faq-collapsible"));
+    const closedLabel = "Ver las " + questions.length + " preguntas";
+    expandLabel.textContent = closedLabel;
+    faqExpand.addEventListener("click", function () {
+      const open = !faqSection.classList.contains("is-open");
+      faqSection.classList.toggle("is-open", open);
+      faqExpand.setAttribute("aria-expanded", open ? "true" : "false");
+      expandLabel.textContent = open ? "Ocultar las preguntas" : closedLabel;
+      if (open && !reduceMotion()) {
+        panels.forEach(function (panel) {
+          if (panel.animate) panel.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: EASE });
+        });
+      }
+      if (!open) faqSection.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
+    });
+  }
+
   // Apertura y cierre con altura animada (sin animación si se pidió reducir movimiento)
   questions.forEach(function (question) {
     const summary = question.querySelector("summary");

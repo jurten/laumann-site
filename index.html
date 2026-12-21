@@ -478,6 +478,8 @@
       <h2 class="section-title">Preguntas <em>frecuentes</em></h2>
       <p class="section-lead max-w-xl">Elija un tema o abra cada pregunta por separado. Las respuestas son generales y cada caso requiere un análisis propio.</p>
     </div>
+    <button type="button" id="faq-expand" class="btn-ghost js-only mt-8" aria-expanded="false" aria-controls="faq-tools respuestas"><span>Ver las preguntas</span><svg class="btn-arrow faq-expand-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <div id="faq-tools" class="faq-collapsible">
     <div class="faq-filters js-only mt-8" role="group" aria-label="Filtrar preguntas por tema">
       <button type="button" class="chip" data-topic="todas" aria-pressed="true">Todas</button>
       <button type="button" class="chip" data-topic="jubilaciones" aria-pressed="false">Jubilaciones</button>
@@ -489,7 +491,8 @@
     <p id="faq-count" class="sr-only" aria-live="polite"></p>
     <button type="button" id="faq-toggle" class="mt-6 hidden" aria-controls="respuestas">Mostrar todas las respuestas</button>
     </div>
-    <div id="respuestas" class="divide-y divide-taupe border-y border-navy">
+    </div>
+    <div id="respuestas" class="faq-collapsible divide-y divide-taupe border-y border-navy">
       <details class="faq" data-topic="jubilaciones">
         <summary>¿A qué edad me puedo jubilar?<span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-body"><p>En el régimen general, las mujeres pueden jubilarse a partir de los 60 años y los varones a partir de los 65, con 30 años de aportes. Hay regímenes especiales (docentes, investigadores, tareas insalubres, entre otros) con requisitos distintos. Conviene revisar su historia laboral antes de iniciar el trámite.</p></div>
