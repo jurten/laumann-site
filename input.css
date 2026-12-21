@@ -189,7 +189,11 @@
 
   /* Portada y títulos */
   .cover { overflow: clip; }
-  .cover em { color: var(--color-sapphire); }
+  .cover h1, .cover .hero-copy, .cover .experience { color: var(--color-ivory); }
+  .cover em, .cover .experience strong { color: var(--color-champagne); }
+  .cover .section-label { color: var(--color-turquoise); }
+  .cover .btn-primary { @apply hover:bg-ivory hover:text-navy; }
+  .cover .btn-ghost { @apply border-ivory/70 text-ivory hover:border-ivory hover:bg-ivory hover:text-navy; }
   .cover .btn-ghost .icon { @apply size-6; }
   .hero {
     display: grid;
@@ -255,12 +259,13 @@
   .hero-art::before {
     left: 9%;
     bottom: 1%;
-    background-color: var(--color-sapphire);
+    background-color: var(--color-turquoise);
   }
   .hero-art::after {
     left: 12%;
     bottom: 3%;
-    border: 2px solid var(--color-turquoise);
+    border: 1px solid var(--color-champagne);
+    opacity: .6;
   }
   .hero-art img { width: 100%; height: auto; }
   @media (width >= 56rem) and (height < 46rem) {
@@ -331,6 +336,9 @@
     padding: 0 var(--inset) var(--inset);
   }
   .svc-card:target { border-color: var(--color-sapphire); }
+  .svc-card-accent { @apply border-turquoise bg-turquoise; }
+  .svc-card-accent .svc-art { @apply border-navy/20 bg-turquoise; }
+  .svc-card-accent .svc-card-text { @apply text-navy; }
   .svc-art {
     @apply mb-7 flex items-center justify-center border-b border-taupe py-6;
     margin-inline: calc(-1 * var(--inset));
@@ -407,6 +415,10 @@
   .section-navy .facts > div { border-color: rgb(245 244 240 / 0.2); }
   .section-navy .facts dt { color: rgb(245 244 240 / 0.8); }
 
+  /* Sección sobre turquesa: todo el texto en azul marino */
+  .section-turq .section-label { color: var(--color-navy); }
+  .section-turq .step { border-color: rgb(17 34 80 / 0.25); }
+
   /* El estudio: datos en tres columnas */
   .facts {
     @apply grid grid-cols-3 border-t border-navy;
@@ -440,8 +452,9 @@
 
   /* WhatsApp: tarjeta con una conversación de ejemplo */
   .wa-card {
-    @apply rounded-3xl border border-taupe bg-ivory p-5 sm:p-8;
+    @apply rounded-3xl border border-navy p-5 sm:p-8;
   }
+  .wa-card .iphone { box-shadow: inset 0 0 0 1.5px #2b2b2e, 0 30px 60px -30px rgb(0 0 0 / 0.6); }
   /* iPhone dibujado en CSS que contiene la conversación de ejemplo */
   .iphone {
     @apply relative mx-auto w-full;
