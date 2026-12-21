@@ -151,10 +151,10 @@
         </button>
         <div id="services-menu" class="services-menu" hidden>
           <ul>
-            <li><a href="#servicio-jubilaciones" data-open-panel="panel-jubilaciones"><span>Jubilaciones y pensiones</span><small>Jubilarse, pensión, aportes que faltan</small></a></li>
-            <li><a href="#servicio-reajustes" data-open-panel="panel-reajustes"><span>Reajustes de haberes</span><small>Cobrar lo que le corresponde</small></a></li>
             <li><a href="#servicio-salud" data-open-panel="panel-salud"><span>Amparos de salud</span><small>Medicamentos, tratamientos, prepagas</small></a></li>
             <li><a href="#servicio-sucesiones" data-open-panel="panel-sucesiones"><span>Sucesiones</span><small>Herederos, bienes y acuerdos de familia</small></a></li>
+            <li><a href="#servicio-jubilaciones" data-open-panel="panel-jubilaciones"><span>Jubilaciones y pensiones</span><small>Jubilarse, pensión, aportes que faltan</small></a></li>
+            <li><a href="#servicio-reajustes" data-open-panel="panel-reajustes"><span>Reajustes de haberes</span><small>Cobrar lo que le corresponde</small></a></li>
             <li><a href="#servicio-inmobiliario" data-open-panel="panel-inmobiliario"><span>Derecho inmobiliario</span><small>Compra, venta, alquiler y títulos</small></a></li>
           </ul>
           <a href="#servicios" class="services-menu-all">Ver todos los servicios</a>
@@ -187,10 +187,10 @@
   <div class="flex flex-col px-6 pt-4 text-2xl">
     <a href="#servicios" class="border-b border-taupe py-4 font-display text-navy">Servicios</a>
     <ul class="mobile-services border-b border-taupe py-2 text-lg">
-      <li><a href="#servicio-jubilaciones">Jubilaciones y pensiones</a></li>
-      <li><a href="#servicio-reajustes">Reajustes de haberes</a></li>
       <li><a href="#servicio-salud">Amparos de salud</a></li>
       <li><a href="#servicio-sucesiones">Sucesiones</a></li>
+      <li><a href="#servicio-jubilaciones">Jubilaciones y pensiones</a></li>
+      <li><a href="#servicio-reajustes">Reajustes de haberes</a></li>
       <li><a href="#servicio-inmobiliario">Derecho inmobiliario</a></li>
     </ul>
     <a href="#el-estudio" class="border-b border-taupe py-4 font-display text-navy">El estudio</a>
@@ -266,8 +266,63 @@
     </div>
 
     <ul class="svc-grid mt-14">
+      <!-- Amparos de salud -->
+      <li id="servicio-salud" class="svc-card reveal scroll-mt-4">
+        <div class="svc-art"><img src="/img/salud.webp" width="400" height="400" alt="" loading="lazy"></div>
+        <h3 class="svc-card-title">Amparos de salud</h3>
+        <p class="svc-card-text">Cuando la obra social o la prepaga niega o demora un medicamento, un tratamiento o una prestación.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de amparos de salud">
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="es un caso urgente de salud">Es urgente</a></li>
+        </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-salud" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        <div id="panel-salud" class="svc-detail" data-tramite="Amparos de Salud" hidden>
+          <p class="svc-detail-lead">Si es urgente, escríbanos por WhatsApp y dígalo en el primer mensaje.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Reclamamos por escrito a su obra social o prepaga.</li>
+            <li>Si niegan la cobertura o no responden, presentamos un amparo.</li>
+            <li>En casos urgentes pedimos una medida cautelar para que la cobertura empiece mientras dura el juicio.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>DNI y credencial de la obra social o prepaga.</li>
+            <li>La receta u orden médica y un informe de su médico.</li>
+            <li>La respuesta negativa, si se la dieron por escrito.</li>
+          </ul>
+        </div>
+      </li>
+      <!-- Sucesiones -->
+      <li id="servicio-sucesiones" class="svc-card reveal scroll-mt-4" style="--d:60ms">
+        <div class="svc-art"><img src="/img/sucesiones.webp" width="400" height="400" alt="" loading="lazy"></div>
+        <h3 class="svc-card-title">Sucesiones</h3>
+        <p class="svc-card-text">Para que los bienes de un familiar fallecido pasen a nombre de sus herederos.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de sucesiones">
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdo entre familiares</a></li>
+        </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-sucesiones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        <div id="panel-sucesiones" class="svc-detail" data-tramite="Sucesiones" hidden>
+          <p class="svc-detail-lead">Ordenamos los papeles de la familia y llevamos el trámite en el juzgado.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Iniciamos la sucesión y obtenemos la declaratoria de herederos.</li>
+            <li>Inscribimos los bienes a nombre de los herederos: casas, autos y cuentas.</li>
+            <li>Ayudamos a la familia a llegar a un acuerdo para repartir los bienes.</li>
+            <li>Lo orientamos si quieren vender un bien heredado.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>Partida de defunción.</li>
+            <li>DNI de los herederos y partidas que muestren el parentesco.</li>
+            <li>Escrituras o títulos de los bienes, si los tiene.</li>
+          </ul>
+        </div>
+      </li>
       <!-- Jubilaciones -->
-      <li id="servicio-jubilaciones" class="svc-card reveal scroll-mt-4">
+      <li id="servicio-jubilaciones" class="svc-card reveal scroll-mt-4" style="--d:120ms">
         <div class="svc-art"><img src="/img/jubilaciones.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Jubilaciones y pensiones</h3>
         <p class="svc-card-text">Iniciar la jubilación, pedir una pensión o completar los aportes que faltan.</p>
@@ -295,7 +350,7 @@
         </div>
       </li>
       <!-- Reajustes -->
-      <li id="servicio-reajustes" class="svc-card reveal scroll-mt-4" style="--d:60ms">
+      <li id="servicio-reajustes" class="svc-card reveal scroll-mt-4">
         <div class="svc-art"><img src="/img/reajustes.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Reajustes de haberes</h3>
         <p class="svc-card-text">Si su jubilación o pensión se calculó mal o quedó atrasada, se puede reclamar.</p>
@@ -317,61 +372,6 @@
             <li>DNI y número de CUIL.</li>
             <li>Sus últimos recibos de haberes.</li>
             <li>La resolución de su jubilación o pensión, si la tiene.</li>
-          </ul>
-        </div>
-      </li>
-      <!-- Amparos de salud -->
-      <li id="servicio-salud" class="svc-card reveal scroll-mt-4" style="--d:120ms">
-        <div class="svc-art"><img src="/img/salud.webp" width="400" height="400" alt="" loading="lazy"></div>
-        <h3 class="svc-card-title">Amparos de salud</h3>
-        <p class="svc-card-text">Cuando la obra social o la prepaga niega o demora un medicamento, un tratamiento o una prestación.</p>
-        <ul class="svc-chips" aria-label="Situaciones frecuentes de amparos de salud">
-          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento</a></li>
-          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
-          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="es un caso urgente de salud">Es urgente</a></li>
-        </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-salud" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
-        <div id="panel-salud" class="svc-detail" data-tramite="Amparos de Salud" hidden>
-          <p class="svc-detail-lead">Si es urgente, escríbanos por WhatsApp y dígalo en el primer mensaje.</p>
-          <h4>Qué hacemos</h4>
-          <ul>
-            <li>Reclamamos por escrito a su obra social o prepaga.</li>
-            <li>Si niegan la cobertura o no responden, presentamos un amparo.</li>
-            <li>En casos urgentes pedimos una medida cautelar para que la cobertura empiece mientras dura el juicio.</li>
-          </ul>
-          <h4>Qué conviene tener a mano</h4>
-          <ul>
-            <li>DNI y credencial de la obra social o prepaga.</li>
-            <li>La receta u orden médica y un informe de su médico.</li>
-            <li>La respuesta negativa, si se la dieron por escrito.</li>
-          </ul>
-        </div>
-      </li>
-      <!-- Sucesiones -->
-      <li id="servicio-sucesiones" class="svc-card reveal scroll-mt-4">
-        <div class="svc-art"><img src="/img/sucesiones.webp" width="400" height="400" alt="" loading="lazy"></div>
-        <h3 class="svc-card-title">Sucesiones</h3>
-        <p class="svc-card-text">Para que los bienes de un familiar fallecido pasen a nombre de sus herederos.</p>
-        <ul class="svc-chips" aria-label="Situaciones frecuentes de sucesiones">
-          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
-          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
-          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdo entre familiares</a></li>
-        </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-sucesiones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
-        <div id="panel-sucesiones" class="svc-detail" data-tramite="Sucesiones" hidden>
-          <p class="svc-detail-lead">Ordenamos los papeles de la familia y llevamos el trámite en el juzgado.</p>
-          <h4>Qué hacemos</h4>
-          <ul>
-            <li>Iniciamos la sucesión y obtenemos la declaratoria de herederos.</li>
-            <li>Inscribimos los bienes a nombre de los herederos: casas, autos y cuentas.</li>
-            <li>Ayudamos a la familia a llegar a un acuerdo para repartir los bienes.</li>
-            <li>Lo orientamos si quieren vender un bien heredado.</li>
-          </ul>
-          <h4>Qué conviene tener a mano</h4>
-          <ul>
-            <li>Partida de defunción.</li>
-            <li>DNI de los herederos y partidas que muestren el parentesco.</li>
-            <li>Escrituras o títulos de los bienes, si los tiene.</li>
           </ul>
         </div>
       </li>
@@ -652,10 +652,10 @@
           <label for="tramite" class="field-label">¿Sobre qué es su consulta?</label>
           <select id="tramite" name="tramite" class="field" aria-describedby="tramite-error">
             <option value="" selected disabled>Elija una opción</option>
-            <option value="Jubilaciones">Jubilaciones y pensiones</option>
-            <option value="Reajustes">Reajustes de haberes</option>
             <option value="Amparos de Salud">Amparos de salud</option>
             <option value="Sucesiones">Sucesiones</option>
+            <option value="Jubilaciones">Jubilaciones y pensiones</option>
+            <option value="Reajustes">Reajustes de haberes</option>
             <option value="Inmobiliario">Derecho inmobiliario (compra, venta, alquiler)</option>
             <option value="Otro">Otro tema</option>
           </select>
@@ -694,10 +694,10 @@
     <div>
       <h2 class="footer-title">Servicios</h2>
       <ul class="mt-4 space-y-2">
-        <li><a href="#servicio-jubilaciones" class="footer-link">Jubilaciones y pensiones</a></li>
-        <li><a href="#servicio-reajustes" class="footer-link">Reajustes de haberes</a></li>
         <li><a href="#servicio-salud" class="footer-link">Amparos de salud</a></li>
         <li><a href="#servicio-sucesiones" class="footer-link">Sucesiones</a></li>
+        <li><a href="#servicio-jubilaciones" class="footer-link">Jubilaciones y pensiones</a></li>
+        <li><a href="#servicio-reajustes" class="footer-link">Reajustes de haberes</a></li>
         <li><a href="#servicio-inmobiliario" class="footer-link">Derecho inmobiliario</a></li>
       </ul>
     </div>
