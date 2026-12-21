@@ -140,7 +140,7 @@
 <header id="site-header" class="sticky top-0 z-50 border-b border-ivory/20 bg-navy text-ivory">
   <nav class="wrap flex items-center justify-between gap-4" aria-label="Principal">
     <a href="/" class="logo-link" aria-label="Laumann &amp; Asociados, ir al inicio">
-      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="816" height="256" class="logo-img">
+      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="750" height="240" class="logo-img">
     </a>
 
     <div class="nav-links hidden items-center min-[1180px]:flex">
@@ -151,10 +151,10 @@
         </button>
         <div id="services-menu" class="services-menu" hidden>
           <ul>
-            <li><a href="#servicio-jubilaciones" data-open-panel="panel-jubilaciones"><span>Jubilaciones y pensiones</span><small>Jubilarse, pensión, aportes que faltan</small></a></li>
-            <li><a href="#servicio-reajustes" data-open-panel="panel-reajustes"><span>Reajustes de haberes</span><small>Cobrar lo que le corresponde</small></a></li>
             <li><a href="#servicio-salud" data-open-panel="panel-salud"><span>Amparos de salud</span><small>Medicamentos, tratamientos, prepagas</small></a></li>
             <li><a href="#servicio-sucesiones" data-open-panel="panel-sucesiones"><span>Sucesiones</span><small>Herederos, bienes y acuerdos de familia</small></a></li>
+            <li><a href="#servicio-jubilaciones" data-open-panel="panel-jubilaciones"><span>Jubilaciones y pensiones</span><small>Jubilarse, pensión, aportes que faltan</small></a></li>
+            <li><a href="#servicio-reajustes" data-open-panel="panel-reajustes"><span>Reajustes de haberes</span><small>Cobrar lo que le corresponde</small></a></li>
             <li><a href="#servicio-inmobiliario" data-open-panel="panel-inmobiliario"><span>Derecho inmobiliario</span><small>Compra, venta, alquiler y títulos</small></a></li>
           </ul>
           <a href="#servicios" class="services-menu-all">Ver todos los servicios</a>
@@ -178,7 +178,7 @@
 
 <div id="mobile-menu" class="fixed inset-0 z-60 overflow-y-auto bg-ivory opacity-0 pointer-events-none invisible transition-opacity duration-300 min-[1180px]:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="wrap flex items-center justify-between py-3">
-    <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="816" height="256" class="logo-img">
+    <img src="/img/logo.svg" alt="Laumann &amp; Asociados" width="750" height="240" class="logo-img">
     <button id="close-menu-btn" type="button" class="menu-btn" aria-label="Cerrar menú">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       Cerrar
@@ -187,10 +187,10 @@
   <div class="flex flex-col px-6 pt-4 text-2xl">
     <a href="#servicios" class="border-b border-taupe py-4 font-display text-navy">Servicios</a>
     <ul class="mobile-services border-b border-taupe py-2 text-lg">
-      <li><a href="#servicio-jubilaciones">Jubilaciones y pensiones</a></li>
-      <li><a href="#servicio-reajustes">Reajustes de haberes</a></li>
       <li><a href="#servicio-salud">Amparos de salud</a></li>
       <li><a href="#servicio-sucesiones">Sucesiones</a></li>
+      <li><a href="#servicio-jubilaciones">Jubilaciones y pensiones</a></li>
+      <li><a href="#servicio-reajustes">Reajustes de haberes</a></li>
       <li><a href="#servicio-inmobiliario">Derecho inmobiliario</a></li>
     </ul>
     <a href="#el-estudio" class="border-b border-taupe py-4 font-display text-navy">El estudio</a>
@@ -231,7 +231,7 @@
 <!-- ================= CÓMO TRABAJAMOS ================= -->
 <section id="como-trabajamos" class="border-b border-taupe bg-ivory pt-8 pb-16 lg:pt-12 lg:pb-20">
   <div class="wrap">
-    <div class="max-w-2xl">
+    <div class="reveal max-w-2xl">
       <p class="section-label">Cómo trabajamos</p>
       <h2 class="section-title">De la consulta a la resolución.</h2>
     </div>
@@ -257,7 +257,7 @@
 
 <!-- ================= SERVICIOS ================= -->
 <!-- Cada situación precarga el formulario y el mensaje de WhatsApp. "Qué hacemos" abre el panel lateral. -->
-<section id="servicios" class="border-b border-taupe bg-champagne py-20 lg:py-28">
+<section id="servicios" class="svc-wall border-b border-taupe py-20 lg:py-28">
   <div class="wrap">
     <div class="reveal max-w-3xl">
       <p class="section-label">Servicios</p>
@@ -266,8 +266,63 @@
     </div>
 
     <ul class="svc-grid mt-14">
+      <!-- Amparos de salud -->
+      <li id="servicio-salud" class="svc-card reveal scroll-mt-4">
+        <div class="svc-art"><img src="/img/salud.webp" width="400" height="400" alt="" loading="lazy"></div>
+        <h3 class="svc-card-title">Amparos de salud</h3>
+        <p class="svc-card-text">Cuando la obra social o la prepaga niega o demora un medicamento, un tratamiento o una prestación.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de amparos de salud">
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="es un caso urgente de salud">Es urgente</a></li>
+        </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-salud" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        <div id="panel-salud" class="svc-detail" data-tramite="Amparos de Salud" hidden>
+          <p class="svc-detail-lead">Si es urgente, escríbanos por WhatsApp y dígalo en el primer mensaje.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Reclamamos por escrito a su obra social o prepaga.</li>
+            <li>Si niegan la cobertura o no responden, presentamos un amparo.</li>
+            <li>En casos urgentes pedimos una medida cautelar para que la cobertura empiece mientras dura el juicio.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>DNI y credencial de la obra social o prepaga.</li>
+            <li>La receta u orden médica y un informe de su médico.</li>
+            <li>La respuesta negativa, si se la dieron por escrito.</li>
+          </ul>
+        </div>
+      </li>
+      <!-- Sucesiones -->
+      <li id="servicio-sucesiones" class="svc-card reveal scroll-mt-4" style="--d:60ms">
+        <div class="svc-art"><img src="/img/sucesiones.webp" width="400" height="400" alt="" loading="lazy"></div>
+        <h3 class="svc-card-title">Sucesiones</h3>
+        <p class="svc-card-text">Para que los bienes de un familiar fallecido pasen a nombre de sus herederos.</p>
+        <ul class="svc-chips" aria-label="Situaciones frecuentes de sucesiones">
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
+          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdo entre familiares</a></li>
+        </ul>
+        <button type="button" class="svc-more js-only" data-open-panel="panel-sucesiones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        <div id="panel-sucesiones" class="svc-detail" data-tramite="Sucesiones" hidden>
+          <p class="svc-detail-lead">Ordenamos los papeles de la familia y llevamos el trámite en el juzgado.</p>
+          <h4>Qué hacemos</h4>
+          <ul>
+            <li>Iniciamos la sucesión y obtenemos la declaratoria de herederos.</li>
+            <li>Inscribimos los bienes a nombre de los herederos: casas, autos y cuentas.</li>
+            <li>Ayudamos a la familia a llegar a un acuerdo para repartir los bienes.</li>
+            <li>Lo orientamos si quieren vender un bien heredado.</li>
+          </ul>
+          <h4>Qué conviene tener a mano</h4>
+          <ul>
+            <li>Partida de defunción.</li>
+            <li>DNI de los herederos y partidas que muestren el parentesco.</li>
+            <li>Escrituras o títulos de los bienes, si los tiene.</li>
+          </ul>
+        </div>
+      </li>
       <!-- Jubilaciones -->
-      <li id="servicio-jubilaciones" class="svc-card reveal scroll-mt-4">
+      <li id="servicio-jubilaciones" class="svc-card reveal scroll-mt-4" style="--d:120ms">
         <div class="svc-art"><img src="/img/jubilaciones.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Jubilaciones y pensiones</h3>
         <p class="svc-card-text">Iniciar la jubilación, pedir una pensión o completar los aportes que faltan.</p>
@@ -295,7 +350,7 @@
         </div>
       </li>
       <!-- Reajustes -->
-      <li id="servicio-reajustes" class="svc-card reveal scroll-mt-4" style="--d:60ms">
+      <li id="servicio-reajustes" class="svc-card reveal scroll-mt-4">
         <div class="svc-art"><img src="/img/reajustes.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Reajustes de haberes</h3>
         <p class="svc-card-text">Si su jubilación o pensión se calculó mal o quedó atrasada, se puede reclamar.</p>
@@ -317,61 +372,6 @@
             <li>DNI y número de CUIL.</li>
             <li>Sus últimos recibos de haberes.</li>
             <li>La resolución de su jubilación o pensión, si la tiene.</li>
-          </ul>
-        </div>
-      </li>
-      <!-- Amparos de salud -->
-      <li id="servicio-salud" class="svc-card reveal scroll-mt-4" style="--d:120ms">
-        <div class="svc-art"><img src="/img/salud.webp" width="400" height="400" alt="" loading="lazy"></div>
-        <h3 class="svc-card-title">Amparos de salud</h3>
-        <p class="svc-card-text">Cuando la obra social o la prepaga niega o demora un medicamento, un tratamiento o una prestación.</p>
-        <ul class="svc-chips" aria-label="Situaciones frecuentes de amparos de salud">
-          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="me negaron un medicamento o tratamiento">Me negaron un medicamento</a></li>
-          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="tengo un problema con mi obra social o prepaga">Obra social o prepaga</a></li>
-          <li><a href="#formulario" class="chip" data-tramite="Amparos de Salud" data-situacion="es un caso urgente de salud">Es urgente</a></li>
-        </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-salud" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
-        <div id="panel-salud" class="svc-detail" data-tramite="Amparos de Salud" hidden>
-          <p class="svc-detail-lead">Si es urgente, escríbanos por WhatsApp y dígalo en el primer mensaje.</p>
-          <h4>Qué hacemos</h4>
-          <ul>
-            <li>Reclamamos por escrito a su obra social o prepaga.</li>
-            <li>Si niegan la cobertura o no responden, presentamos un amparo.</li>
-            <li>En casos urgentes pedimos una medida cautelar para que la cobertura empiece mientras dura el juicio.</li>
-          </ul>
-          <h4>Qué conviene tener a mano</h4>
-          <ul>
-            <li>DNI y credencial de la obra social o prepaga.</li>
-            <li>La receta u orden médica y un informe de su médico.</li>
-            <li>La respuesta negativa, si se la dieron por escrito.</li>
-          </ul>
-        </div>
-      </li>
-      <!-- Sucesiones -->
-      <li id="servicio-sucesiones" class="svc-card reveal scroll-mt-4">
-        <div class="svc-art"><img src="/img/sucesiones.webp" width="400" height="400" alt="" loading="lazy"></div>
-        <h3 class="svc-card-title">Sucesiones</h3>
-        <p class="svc-card-text">Para que los bienes de un familiar fallecido pasen a nombre de sus herederos.</p>
-        <ul class="svc-chips" aria-label="Situaciones frecuentes de sucesiones">
-          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito iniciar una sucesión">Iniciar una sucesión</a></li>
-          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="necesito la declaratoria de herederos">Declaratoria de herederos</a></li>
-          <li><a href="#formulario" class="chip" data-tramite="Sucesiones" data-situacion="queremos llegar a un acuerdo entre familiares">Acuerdo entre familiares</a></li>
-        </ul>
-        <button type="button" class="svc-more js-only" data-open-panel="panel-sucesiones" aria-haspopup="dialog">Qué hacemos y qué necesita <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
-        <div id="panel-sucesiones" class="svc-detail" data-tramite="Sucesiones" hidden>
-          <p class="svc-detail-lead">Ordenamos los papeles de la familia y llevamos el trámite en el juzgado.</p>
-          <h4>Qué hacemos</h4>
-          <ul>
-            <li>Iniciamos la sucesión y obtenemos la declaratoria de herederos.</li>
-            <li>Inscribimos los bienes a nombre de los herederos: casas, autos y cuentas.</li>
-            <li>Ayudamos a la familia a llegar a un acuerdo para repartir los bienes.</li>
-            <li>Lo orientamos si quieren vender un bien heredado.</li>
-          </ul>
-          <h4>Qué conviene tener a mano</h4>
-          <ul>
-            <li>Partida de defunción.</li>
-            <li>DNI de los herederos y partidas que muestren el parentesco.</li>
-            <li>Escrituras o títulos de los bienes, si los tiene.</li>
           </ul>
         </div>
       </li>
@@ -437,7 +437,7 @@
 </dialog>
 
 <!-- ================= EL ESTUDIO ================= -->
-<section id="el-estudio" class="bg-ivory border-b border-taupe">
+<section id="el-estudio" class="section-navy bg-navy text-ivory">
   <div class="wrap grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-20 lg:py-24">
     <figure class="studio-video">
       <!-- Video sin sonido. Arranca solo si la persona no pidió reducir el movimiento; si no, queda el póster. -->
@@ -464,7 +464,7 @@
         <div><dt>áreas de trabajo</dt><dd><span data-count="5">5</span></dd></div>
         <div><dt>de atención por WhatsApp</dt><dd>24&nbsp;h</dd></div>
       </dl>
-      <p class="reveal mt-10 text-sapphire">Dirección profesional: Dra. María Angélica Laumann.</p>
+      <p class="reveal mt-10 text-ivory/80">Dirección profesional: Dra. María Angélica Laumann.</p>
       <a href="#formulario" class="btn-primary reveal mt-8 self-start">Cuéntenos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </div>
@@ -478,6 +478,8 @@
       <h2 class="section-title">Preguntas <em>frecuentes</em></h2>
       <p class="section-lead max-w-xl">Elija un tema o abra cada pregunta por separado. Las respuestas son generales y cada caso requiere un análisis propio.</p>
     </div>
+    <button type="button" id="faq-expand" class="btn-ghost js-only mt-8" aria-expanded="false" aria-controls="faq-tools respuestas"><span>Ver las preguntas</span><svg class="btn-arrow faq-expand-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <div id="faq-tools" class="faq-collapsible">
     <div class="faq-filters js-only mt-8" role="group" aria-label="Filtrar preguntas por tema">
       <button type="button" class="chip" data-topic="todas" aria-pressed="true">Todas</button>
       <button type="button" class="chip" data-topic="jubilaciones" aria-pressed="false">Jubilaciones</button>
@@ -489,7 +491,8 @@
     <p id="faq-count" class="sr-only" aria-live="polite"></p>
     <button type="button" id="faq-toggle" class="mt-6 hidden" aria-controls="respuestas">Mostrar todas las respuestas</button>
     </div>
-    <div id="respuestas" class="divide-y divide-taupe border-y border-navy">
+    </div>
+    <div id="respuestas" class="faq-collapsible divide-y divide-taupe border-y border-navy">
       <details class="faq" data-topic="jubilaciones">
         <summary>¿A qué edad me puedo jubilar?<span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-body"><p>En el régimen general, las mujeres pueden jubilarse a partir de los 60 años y los varones a partir de los 65, con 30 años de aportes. Hay regímenes especiales (docentes, investigadores, tareas insalubres, entre otros) con requisitos distintos. Conviene revisar su historia laboral antes de iniciar el trámite.</p></div>
@@ -549,14 +552,14 @@
 </section>
 
 <!-- ================= CONTACTO ================= -->
-<section id="consulta" class="bg-ivory py-20 lg:py-28">
+<section id="consulta" class="contact-sky py-20 lg:py-28">
   <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
     <div class="min-w-0">
       <p class="section-label">Contacto</p>
       <h2 class="section-title reveal">Escríbanos</h2>
       <p class="section-lead reveal">La forma más rápida es WhatsApp. Si prefiere, complete el formulario y le respondemos el siguiente día hábil.</p>
 
-      <div class="wa-card reveal mt-10">
+      <div class="wa-card contact-glass reveal mt-10">
         <!-- Conversación de ejemplo. Burbujas adaptadas de Penguin UI (MIT). -->
         <p class="mb-4 font-medium text-sapphire">Ejemplo de conversación</p>
         <div class="iphone" aria-hidden="true">
@@ -610,7 +613,7 @@
         </a>
       </div>
 
-      <dl class="reveal mt-10 border-t border-taupe">
+      <dl class="contact-list contact-glass reveal mt-10">
         <div class="contact-row"><dt>Email</dt><dd><a class="link break-all" href="mailto:malaumann@gmail.com">malaumann@gmail.com</a></dd></div>
         <div class="contact-row"><dt>Atención</dt><dd>Lunes a viernes de 9 a 16 hs<span class="block text-base text-sapphire">WhatsApp recibe mensajes a toda hora.</span></dd></div>
         <!-- La dirección NO se publica. -->
@@ -618,7 +621,7 @@
       </dl>
     </div>
 
-    <div id="formulario" class="reveal scroll-mt-4 min-w-0 self-start rounded-3xl border border-taupe bg-ivory p-5 sm:p-10">
+    <div id="formulario" class="contact-glass reveal scroll-mt-4 min-w-0 self-start p-5 sm:p-10">
       <p class="mb-6 text-sapphire">Los campos marcados como <span class="font-semibold">(opcional)</span> se pueden dejar vacíos.</p>
       <form id="contact-form" class="space-y-6" novalidate>
         <div class="hidden" aria-hidden="true">
@@ -649,10 +652,10 @@
           <label for="tramite" class="field-label">¿Sobre qué es su consulta?</label>
           <select id="tramite" name="tramite" class="field" aria-describedby="tramite-error">
             <option value="" selected disabled>Elija una opción</option>
-            <option value="Jubilaciones">Jubilaciones y pensiones</option>
-            <option value="Reajustes">Reajustes de haberes</option>
             <option value="Amparos de Salud">Amparos de salud</option>
             <option value="Sucesiones">Sucesiones</option>
+            <option value="Jubilaciones">Jubilaciones y pensiones</option>
+            <option value="Reajustes">Reajustes de haberes</option>
             <option value="Inmobiliario">Derecho inmobiliario (compra, venta, alquiler)</option>
             <option value="Otro">Otro tema</option>
           </select>
@@ -683,7 +686,7 @@
 <footer class="bg-navy text-ivory">
   <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
     <div>
-      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="816" height="256" class="h-[64px] w-auto" loading="lazy">
+      <img src="/img/logo-light.svg" alt="Laumann &amp; Asociados" width="750" height="240" class="h-[64px] w-auto" loading="lazy">
       <p class="mt-3 text-ivory/90">Estudio jurídico · La Plata</p>
       <!-- PENDIENTE: matrícula profesional -->
       <a href="#contenido" class="mt-4 inline-flex items-center gap-2 py-2 font-semibold text-ivory underline underline-offset-4"><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Volver arriba</a>
@@ -691,10 +694,10 @@
     <div>
       <h2 class="footer-title">Servicios</h2>
       <ul class="mt-4 space-y-2">
-        <li><a href="#servicio-jubilaciones" class="footer-link">Jubilaciones y pensiones</a></li>
-        <li><a href="#servicio-reajustes" class="footer-link">Reajustes de haberes</a></li>
         <li><a href="#servicio-salud" class="footer-link">Amparos de salud</a></li>
         <li><a href="#servicio-sucesiones" class="footer-link">Sucesiones</a></li>
+        <li><a href="#servicio-jubilaciones" class="footer-link">Jubilaciones y pensiones</a></li>
+        <li><a href="#servicio-reajustes" class="footer-link">Reajustes de haberes</a></li>
         <li><a href="#servicio-inmobiliario" class="footer-link">Derecho inmobiliario</a></li>
       </ul>
     </div>

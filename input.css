@@ -2,6 +2,8 @@
 @plugin "@tailwindcss/forms";
 @source "./*.html";
 @source "./script.js";
+@source "./components";
+@source "./src";
 
 @font-face {
   font-family: Fraunces;
@@ -29,6 +31,7 @@
   --color-taupe: #beb7a7;
   --color-champagne: #e7e2ce;
   --color-ivory: #f5f4f0;
+  --color-turquoise: #64dbe8;
   --color-error: #b42318;
 
   --font-display: Fraunces, Georgia, serif;
@@ -40,7 +43,7 @@
 
 /* Botón base: los botones del sitio lo componen con @apply btn */
 @utility btn {
-  @apply inline-flex select-none items-center justify-center gap-3 rounded-full px-6 text-center sm:px-7 text-lg font-medium leading-tight no-underline transition-[color,background-color,border-color,translate] duration-150 active:translate-y-px;
+  @apply inline-flex select-none items-center justify-center gap-3 rounded-full px-6 text-center sm:px-7 text-lg font-medium leading-tight no-underline transition-[color,background-color,border-color,translate,box-shadow,scale] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
   min-height: 56px;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   & .icon { @apply h-5 w-5; }
@@ -87,7 +90,7 @@
     outline-offset: 3px;
   }
   .bg-navy :is(a, button):focus-visible {
-    outline-color: var(--color-champagne);
+    outline-color: var(--color-turquoise);
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
@@ -104,8 +107,8 @@
     margin-inline: auto;
   }
   #site-header nav { min-height: 5.5rem; padding-block: 0.5rem; }
-  #site-header .nav-link, #menu-btn { @apply text-ivory decoration-champagne; }
-  #site-header :is(.nav-link, #menu-btn):hover { @apply text-champagne; }
+  #site-header .nav-link, #menu-btn { @apply text-ivory decoration-turquoise; }
+  #site-header :is(.nav-link, #menu-btn):hover { @apply text-turquoise; }
   #site-header .services-menu :focus-visible { outline-color: var(--color-sapphire); outline-offset: -4px; }
   @media (width >= 1180px) {
     .nav-links .nav-link { font-size: clamp(1rem, 1.25vw, 1.125rem); }
@@ -161,9 +164,13 @@
     .fixed.bottom-0 .icon { display: none; }
     .fixed.bottom-0 a { padding-inline: 0; }
   }
-  .btn-primary, .btn-whatsapp {
+  .btn-primary {
+    @apply btn bg-turquoise text-navy hover:bg-navy hover:text-ivory;
+  }
+  .btn-whatsapp {
     @apply btn bg-navy text-ivory hover:bg-sapphire;
   }
+  .bg-navy .btn-primary { @apply hover:bg-ivory hover:text-navy; }
   .btn-ghost {
     @apply btn border-2 border-navy bg-transparent text-navy hover:bg-navy hover:text-ivory;
   }
@@ -180,8 +187,8 @@
   /* Portada y títulos */
   .cover { overflow: clip; }
   .cover h1, .cover .hero-copy, .cover .experience { color: var(--color-ivory); }
-  .cover em, .cover .section-label, .cover .experience strong { color: var(--color-champagne); }
-  .cover .btn-primary { @apply bg-champagne text-navy hover:bg-ivory; }
+  .cover em, .cover .experience strong { color: var(--color-champagne); }
+  .cover .section-label { color: var(--color-turquoise); }
   .cover .btn-ghost { @apply border-ivory/70 text-ivory hover:border-ivory hover:bg-ivory hover:text-navy; }
   .cover .btn-ghost .icon { @apply size-6; }
   .hero {
@@ -199,7 +206,11 @@
   .section-label::before {
     content: "";
     @apply h-0.5 w-9 bg-current;
+    transform-origin: left;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
   }
+  /* La raya del rótulo se dibuja cuando el bloque entra en pantalla */
+  .js .reveal:not(.is-in) .section-label::before { transform: scaleX(0); }
   .hero h1, .legal h1, .section-title {
     font-weight: 365;
     line-height: 1.04;
@@ -253,8 +264,7 @@
   .hero-art::after {
     left: 12%;
     bottom: 3%;
-    border: 1px solid var(--color-taupe);
-    opacity: .55;
+    border: 2px solid var(--color-turquoise);
   }
   .hero-art img { width: 100%; height: auto; }
   @media (width >= 56rem) and (height < 46rem) {
@@ -319,18 +329,142 @@
   .svc-grid {
     @apply grid items-stretch gap-6 md:grid-cols-2;
   }
+  /* Fondo: foto de la Facultad de Derecho (ampliada 4x con Topaz en Higgsfield). Solo un velo
+     leve detrás del título; más abajo la foto queda con su color. La versión de 1920 px también en
+     celulares: la de 960 px se veía blanda en pantallas de alta densidad */
+  .svc-wall {
+    position: relative;
+    isolation: isolate;
+    --svc-photo: url("/img/servicios-fondo.webp");
+    background-color: #b8b7b2;
+    background-image:
+      linear-gradient(180deg, rgb(226 225 221 / 0.5) 0%, rgb(226 225 221 / 0.22) 16%, rgb(226 225 221 / 0) 34%),
+      var(--svc-photo);
+    background-size: 100% 100%, cover;
+    background-position: 0 0, 70% 30%;
+    background-repeat: no-repeat;
+  }
+  /* Celulares: las tarjetas se apilan y la sección mide ~3500 px, así que la foto estirada a todo
+     ese alto se veía blanda. Se fija a una pantalla (alto lvh) y las tarjetas pasan por encima.
+     background-attachment: fixed no funciona en iOS; se usa un ::before fijo recortado por
+     clip-path de la sección, y el velo del título va en ::after para que se desplace con ella */
+  @media (max-width: 47.99rem) {
+    .svc-wall {
+      background-image: none;
+      clip-path: inset(0);
+    }
+    .svc-wall::before,
+    .svc-wall::after {
+      content: "";
+      pointer-events: none;
+    }
+    .svc-wall::before {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100lvh;
+      z-index: -2;
+      background: var(--svc-photo) 70% 30% / cover no-repeat;
+    }
+    .svc-wall::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgb(226 225 221 / 0.5) 0, rgb(226 225 221 / 0.22) 30rem, rgb(226 225 221 / 0) 60rem);
+    }
+  }
+
+  /* Tarjeta de vidrio estilo iOS (Liquid Glass): casi transparente, fondo saturado,
+     con luz puntual bajo el cursor. */
   .svc-card {
     --inset: clamp(1.25rem, 2.25vw, 2rem);
-    @apply flex flex-col overflow-hidden rounded-3xl border border-taupe bg-ivory;
+    @apply relative flex flex-col overflow-hidden;
+    border-radius: 2.25rem;
+    padding: 0 var(--inset) var(--inset);
+    isolation: isolate;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(160deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.16) 40%, rgb(255 255 255 / 0.22)) padding-box,
+      linear-gradient(135deg,
+        rgb(255 255 255 / 0.85) 0%,
+        rgb(255 255 255 / 0.18) 28%,
+        rgb(255 255 255 / 0.05) 50%,
+        rgb(255 255 255 / 0.18) 72%,
+        rgb(255 255 255 / 0.65) 100%) border-box;
+    -webkit-backdrop-filter: blur(10px) saturate(190%) brightness(1.06);
+    backdrop-filter: blur(10px) saturate(190%) brightness(1.06);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.55),
+      inset 0 0 22px rgb(255 255 255 / 0.22),
+      inset 0 -10px 24px -14px rgb(255 255 255 / 0.35),
+      0 2px 6px rgb(30 30 28 / 0.08),
+      0 18px 40px -16px rgb(30 30 28 / 0.32);
+  }
+  /* La luz queda entre el vidrio y el contenido, incluso antes de cargar React. */
+  .svc-card:not(.is-glass)::before, .svc-glass::before, .contact-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle 155px at var(--light-x, 50%) var(--light-y, 50%),
+      rgb(255 255 255 / 0.75), rgb(190 247 255 / 0.28) 42%, transparent 100%);
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .svc-glass::before { z-index: 21; }
+  .svc-card.has-light:not(.is-glass)::before,
+  .svc-card.has-light .svc-glass::before,
+  .contact-glass.has-light::after { opacity: 1; }
+
+  .svc-card > * { position: relative; z-index: 1; }
+  .svc-card:target { outline: 2px solid var(--color-sapphire); outline-offset: 3px; }
+  .svc-card.is-glass {
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    overflow: visible;
+    isolation: auto;
+  }
+  .svc-glass {
+    box-shadow: 0 2px 6px rgb(30 30 28 / 0.08), 0 18px 40px -16px rgb(30 30 28 / 0.32);
+    @apply flex flex-1 flex-col;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.48), rgb(255 255 255 / 0.32) 45%, rgb(255 255 255 / 0.4));
+  }
+  /* Sobre la piedra oscura el zafiro no llega a 4.5:1; en el vidrio el texto va en azul marino */
+  .svc-card .svc-card-text, .svc-card .svc-more { color: var(--color-navy); }
+  .js .svc-card { cursor: pointer; }
+  .svc-card:hover .svc-more { text-decoration: underline; }
+  .svc-body {
+    @apply relative flex flex-1 flex-col;
+    z-index: 1;
     padding: 0 var(--inset) var(--inset);
   }
-  .svc-card:target { border-color: var(--color-sapphire); }
   .svc-art {
-    @apply mb-7 flex items-center justify-center border-b border-taupe py-6;
+    @apply mb-7 flex items-center justify-center py-4;
     margin-inline: calc(-1 * var(--inset));
-    background-color: color-mix(in srgb, var(--color-champagne) 62%, var(--color-ivory));
+    border-bottom: 1px solid rgb(255 255 255 / 0.4);
   }
-  .svc-art img { width: auto; height: clamp(8.5rem, 12vw, 11rem); }
+  .svc-art img { width: auto; height: clamp(8rem, 11vw, 10rem); transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .svc-card:hover .svc-art img { transform: translateY(-4px) scale(1.04); }
+  @media (width < 48rem) {
+    .svc-art { @apply mb-6 py-3; }
+    .svc-art img { height: 6.5rem; }
+  }
+  /* Situaciones como cápsulas de vidrio, como los botones de iOS */
+  .svc-card .chip:not([aria-pressed="true"]) {
+    border-color: rgb(255 255 255 / 0.65);
+    background-color: rgb(255 255 255 / 0.42);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 2px rgb(30 30 28 / 0.06);
+  }
+  .svc-card .chip:not([aria-pressed="true"]):hover {
+    border-color: var(--color-sapphire);
+    background-color: rgb(255 255 255 / 0.7);
+  }
   .svc-card-title {
     @apply text-[1.75rem] font-medium leading-tight tracking-tight;
   }
@@ -394,6 +528,13 @@
     @apply grid gap-3 border-t border-taupe px-5 py-4 sm:px-8 sm:py-6;
   }
 
+  /* Secciones sobre azul marino */
+  .section-navy :is(h2, p, .facts dd) { color: var(--color-ivory); }
+  .section-navy .section-label { color: var(--color-turquoise); }
+  .section-navy .facts { border-color: var(--color-turquoise); }
+  .section-navy .facts > div { border-color: rgb(245 244 240 / 0.2); }
+  .section-navy .facts dt { color: rgb(245 244 240 / 0.8); }
+
   /* El estudio: datos en tres columnas */
   .facts {
     @apply grid grid-cols-3 border-t border-navy;
@@ -419,7 +560,7 @@
     @apply border-b border-taupe py-6 last:border-b-0 md:border-b-0 md:border-l md:px-8 md:py-0 md:first:border-0 md:first:pl-0 md:last:pr-0;
   }
   .step-num {
-    @apply mb-4 grid size-11 place-items-center rounded-full bg-navy font-display text-xl text-champagne;
+    @apply mb-4 grid size-11 place-items-center rounded-full bg-navy font-display text-xl text-turquoise;
   }
   .step-title {
     @apply text-2xl leading-snug sm:text-[1.75rem];
@@ -427,8 +568,55 @@
 
   /* WhatsApp: tarjeta con una conversación de ejemplo */
   .wa-card {
-    @apply rounded-3xl border border-taupe bg-ivory p-5 sm:p-8;
+    @apply p-5 sm:p-8;
   }
+
+  /* Contacto: cielo detrás (foto de la demo de 21st, ampliada 3x con Topaz en Higgsfield) */
+  .contact-sky {
+    --sky-photo: url("/img/contacto-cielo-960.webp");
+    background-color: #5a8fcf;
+    background-image:
+      linear-gradient(180deg, rgb(245 244 240 / 0.88) 0%, rgb(245 244 240 / 0.7) 12%, rgb(245 244 240 / 0) 30%),
+      var(--sky-photo);
+    background-size: 100% 100%, cover;
+    background-position: 0 0, center 40%;
+    background-repeat: no-repeat;
+  }
+  @media (min-width: 48rem) {
+    .contact-sky { --sky-photo: url("/img/contacto-cielo.webp"); }
+  }
+  /* Sobre el cielo el zafiro no se lee; el rótulo y la bajada van en azul marino */
+  .contact-sky .section-label, .contact-sky .section-lead { color: var(--color-navy); }
+  /* Tarjetas de vidrio de Contacto. Sin React queda un vidrio de CSS; con React (src/glass.tsx)
+     el LiquidGlassCard se dibuja detrás del contenido, sin mover el formulario ni Turnstile */
+  .contact-glass {
+    position: relative;
+    border-radius: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    background-color: rgb(250 249 246 / 0.7);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: 0 2px 6px rgb(17 34 80 / 0.08), 0 24px 48px -20px rgb(17 34 80 / 0.35);
+  }
+  .contact-glass.is-glass {
+    border-color: transparent;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .contact-glass > :not(.glass-host) { position: relative; z-index: 1; }
+  .glass-host {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  .glass-fill {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.58) 45%, rgb(255 255 255 / 0.66));
+  }
+  .contact-list { @apply px-5 sm:px-8; }
+  .contact-list .contact-row:last-child { border-bottom: 0; }
   /* iPhone dibujado en CSS que contiene la conversación de ejemplo */
   .iphone {
     @apply relative mx-auto w-full;
@@ -545,10 +733,10 @@
     @apply inline-flex min-h-[48px] items-center whitespace-nowrap text-lg font-medium text-navy underline-offset-[6px] hover:underline hover:decoration-sapphire hover:decoration-2;
   }
   .footer-link {
-    @apply inline-block py-2 text-ivory/90 hover:text-ivory hover:underline;
+    @apply inline-block py-2 text-ivory/90 hover:text-turquoise hover:underline;
   }
   .footer-title {
-    @apply font-sans text-lg font-semibold text-champagne;
+    @apply font-sans text-lg font-semibold text-turquoise;
   }
   .menu-btn {
     @apply inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-full border border-navy px-2 sm:px-4 font-semibold text-navy transition-colors hover:bg-navy hover:text-ivory;
@@ -618,13 +806,37 @@
 @keyframes drawer-in { from { transform: translateX(100%); } }
 @keyframes drawer-out { to { transform: translateX(100%); } }
 @keyframes menu-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+@keyframes art-in { from { opacity: 0; transform: scale(1.04) translateY(10px); } }
+@keyframes line-in { from { transform: scaleX(0); } }
+
+/* Portada: entra en cascada al cargar, sin esperar a JavaScript */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div:first-child > * { animation: rise-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero > div:first-child > :nth-child(2) { animation-delay: 80ms; }
+  .hero > div:first-child > :nth-child(3) { animation-delay: 180ms; }
+  .hero > div:first-child > :nth-child(4) { animation-delay: 280ms; }
+  .hero > div:first-child > :nth-child(5) { animation-delay: 380ms; }
+  .hero .section-label::before { animation: line-in 900ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+  .hero-art { animation: art-in 1200ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both; }
+}
+
 @keyframes typing-dot { 0%, 60%, 100% { transform: none; opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
 
 /* Sin movimiento si la persona lo pidió: todo aparece en su lugar final */
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .wa-chat .chat-row { opacity: 1 !important; transform: none !important; }
   .chat-typing { display: none !important; }
+  .svc-card:hover .svc-art img { transform: none; }
+  .js .reveal .section-label::before { transform: none; transition: none; }
 }
+
+/* Preguntas frecuentes plegadas: con JS la lista queda detrás de un botón */
+.js #preguntas:not(.is-open) .faq-collapsible { display: none; }
+.js #preguntas:not(.is-open) > .wrap { grid-template-columns: minmax(0, 1fr); }
+#faq-expand { gap: 0.625rem; }
+.faq-expand-icon { transition: rotate 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+#faq-expand[aria-expanded="true"] .faq-expand-icon { rotate: 180deg; }
 
 @layer utilities {
   .border-error {

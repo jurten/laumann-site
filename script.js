@@ -56,6 +56,28 @@
   });
   updateToggle();
 
+  // La sección completa se abre y se cierra con un solo botón
+  const faqSection = document.getElementById("preguntas");
+  const faqExpand = document.getElementById("faq-expand");
+  if (faqSection && faqExpand) {
+    const expandLabel = faqExpand.querySelector("span");
+    const panels = Array.from(faqSection.querySelectorAll(".faq-collapsible"));
+    const closedLabel = "Ver las " + questions.length + " preguntas";
+    expandLabel.textContent = closedLabel;
+    faqExpand.addEventListener("click", function () {
+      const open = !faqSection.classList.contains("is-open");
+      faqSection.classList.toggle("is-open", open);
+      faqExpand.setAttribute("aria-expanded", open ? "true" : "false");
+      expandLabel.textContent = open ? "Ocultar las preguntas" : closedLabel;
+      if (open && !reduceMotion()) {
+        panels.forEach(function (panel) {
+          if (panel.animate) panel.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: EASE });
+        });
+      }
+      if (!open) faqSection.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
+    });
+  }
+
   // Apertura y cierre con altura animada (sin animación si se pidió reducir movimiento)
   questions.forEach(function (question) {
     const summary = question.querySelector("summary");
@@ -339,6 +361,49 @@
     btn.addEventListener("click", function () { openPanel(btn.getAttribute("data-open-panel"), btn); });
   });
 
+  // Conservar los enlaces de situaciones y el acceso por teclado de cada control.
+  document.querySelectorAll(".svc-card").forEach(function (card) {
+    const action = card.querySelector(".svc-more, .btn-primary");
+    if (!action) return;
+    card.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.target.closest("a, button")) return;
+      const selection = window.getSelection();
+      if (selection && !selection.isCollapsed && card.contains(selection.anchorNode)) return;
+      action.click();
+    });
+  });
+
+  // ===== TARJETAS DE VIDRIO (isla React) =====
+  document.querySelectorAll(".svc-card, .contact-glass").forEach(function (card) {
+    function light(event) {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+      card.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+      card.classList.add("has-light");
+    }
+    function clearLight() { card.classList.remove("has-light"); }
+    card.addEventListener("pointerenter", light);
+    card.addEventListener("pointermove", light);
+    card.addEventListener("pointerleave", clearLight);
+    card.addEventListener("pointercancel", clearLight);
+  });
+
+  // React y el componente de vidrio pesan; se cargan recién cuando Servicios o Contacto se acercan
+  // a la pantalla. Sin JS o si falla la carga, las tarjetas quedan con el vidrio de CSS.
+  const glassSections = ["servicios", "consulta"].map(id => document.getElementById(id)).filter(Boolean);
+  if (glassSections.length && "IntersectionObserver" in window) {
+    const islandObserver = new IntersectionObserver(function (entries) {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      islandObserver.disconnect();
+      const s = document.createElement("script");
+      s.src = "/islands/glass.min.js";
+      s.async = true;
+      document.body.appendChild(s);
+    }, { rootMargin: "800px 0px" });
+    glassSections.forEach(section => islandObserver.observe(section));
+  }
+
   // ===== MENÚ DE SERVICIOS (escritorio) =====
   const servicesBtn = document.getElementById("services-btn");
   const servicesMenu = document.getElementById("services-menu");
@@ -401,23 +466,56 @@
   } else {
     const view = { margin: "0px 0px -10% 0px", amount: 0.15 };
 
-    // Bloques sueltos: suben 16 px y aparecen
+    // Bloques sueltos: suben y se enfocan. Si el bloque es una cabecera de sección
+    // (rótulo, título, bajada), sus partes entran en cascada.
+    const RISE = { opacity: [0, 1], transform: ["translateY(20px)", "none"], filter: ["blur(6px)", "blur(0px)"] };
     once(".reveal:not(.svc-card)", function (el) {
       el.classList.add("is-in");
-      M.animate(el, { opacity: [0, 1], transform: ["translateY(16px)", "none"] }, { duration: 0.7, delay: delayOf(el), ease: OUT_EXPO });
+      // Vidrio de Contacto: ni filter ni opacidad sobre la tarjeta, porque apagan el desenfoque.
+      // La tarjeta sube y se funden sus capas y su contenido.
+      if (el.classList.contains("contact-glass")) {
+        const parts = el.classList.contains("is-glass")
+          ? Array.from(el.querySelectorAll(".glass-fill > div, :scope > :not(.glass-host)"))
+          : [el];
+        const timing = { duration: 0.8, delay: delayOf(el), ease: OUT_EXPO };
+        M.animate(el, { transform: ["translateY(20px)", "none"] }, timing);
+        M.animate(parts, { opacity: [0, 1] }, timing);
+        return;
+      }
+      const parts = el.querySelector(":scope > .section-title") ? el.children : null;
+      if (parts && parts.length > 1) {
+        M.animate(parts, RISE, { duration: 0.8, delay: M.stagger(0.09, { startDelay: delayOf(el) }), ease: OUT_EXPO });
+      } else {
+        M.animate(el, RISE, { duration: 0.8, delay: delayOf(el), ease: OUT_EXPO });
+      }
     }, view);
 
     // Tarjetas de servicio: en cascada
     once(".svc-grid", function (grid) {
-      const cards = grid.querySelectorAll(".svc-card");
+      const cards = Array.from(grid.querySelectorAll(".svc-card"));
       cards.forEach(card => card.classList.add("is-in"));
-      M.animate(cards, { opacity: [0, 1], transform: ["translateY(24px)", "none"] }, { duration: 0.6, delay: M.stagger(0.07), ease: OUT_EXPO });
+      const opts = i => ({ duration: 0.8, delay: i * 0.08, ease: OUT_EXPO });
+      const runs = cards.map(function (card, i) {
+        const lift = M.animate(card, { transform: ["translateY(32px) scale(0.97)", "none"] }, opts(i));
+        // Un ancestro con opacidad < 1 apaga el desenfoque del vidrio, así que en las tarjetas
+        // de React se funden las capas del vidrio y no la tarjeta entera
+        const layers = card.classList.contains("is-glass") ? card.querySelectorAll(".svc-glass > div") : [card];
+        const fade = M.animate(layers, { opacity: [0, 1] }, opts(i));
+        return Promise.all([lift.finished || lift, fade.finished || fade]);
+      });
+      // Al terminar, soltar las animaciones para que el hover de CSS (sin React) vuelva a mandar
+      Promise.all(runs).then(function () {
+        cards.forEach(card => [card].concat(Array.from(card.querySelectorAll(".svc-glass > div"))).forEach(el =>
+          el.getAnimations().forEach(a => { if (!a.transitionProperty && !a.animationName) a.cancel(); })));
+      });
     }, { amount: 0.1 });
 
     // Pasos: los números entran en cascada
     once(".steps", function (list) {
-      list.querySelectorAll(".step").forEach(step => step.classList.add("is-in"));
-      M.animate(list.querySelectorAll(".step-num"), { opacity: [0, 1], transform: ["translateY(12px)", "none"] }, { duration: 0.6, delay: M.stagger(0.15, { startDelay: 0.2 }), ease: OUT_EXPO });
+      const steps = list.querySelectorAll(".step");
+      steps.forEach(step => step.classList.add("is-in"));
+      M.animate(steps, { opacity: [0, 1], transform: ["translateY(18px)", "none"] }, { duration: 0.8, delay: M.stagger(0.12), ease: OUT_EXPO });
+      M.animate(list.querySelectorAll(".step-num"), { opacity: [0, 1], transform: ["translateY(14px) scale(0.85)", "none"] }, { duration: 0.7, delay: M.stagger(0.12, { startDelay: 0.15 }), ease: OUT_EXPO });
     }, view);
 
     once(".facts", function (el) {
