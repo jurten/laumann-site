@@ -432,12 +432,21 @@
 
     // Tarjetas de servicio: en cascada
     once(".svc-grid", function (grid) {
-      const cards = grid.querySelectorAll(".svc-card");
+      const cards = Array.from(grid.querySelectorAll(".svc-card"));
       cards.forEach(card => card.classList.add("is-in"));
-      const enter = M.animate(cards, { opacity: [0, 1], transform: ["translateY(32px) scale(0.97)", "none"] }, { duration: 0.8, delay: M.stagger(0.08), ease: OUT_EXPO });
-      // Al terminar, soltar la animación para que el hover de CSS (sin React) vuelva a mandar
-      Promise.resolve(enter.finished || enter).then(function () {
-        cards.forEach(card => card.getAnimations().forEach(a => { if (!a.transitionProperty && !a.animationName) a.cancel(); }));
+      const opts = i => ({ duration: 0.8, delay: i * 0.08, ease: OUT_EXPO });
+      const runs = cards.map(function (card, i) {
+        const lift = M.animate(card, { transform: ["translateY(32px) scale(0.97)", "none"] }, opts(i));
+        // Un ancestro con opacidad < 1 apaga el desenfoque del vidrio, así que en las tarjetas
+        // de React se funden las capas del vidrio y no la tarjeta entera
+        const layers = card.classList.contains("is-glass") ? card.querySelectorAll(".svc-glass > div") : [card];
+        const fade = M.animate(layers, { opacity: [0, 1] }, opts(i));
+        return Promise.all([lift.finished || lift, fade.finished || fade]);
+      });
+      // Al terminar, soltar las animaciones para que el hover de CSS (sin React) vuelva a mandar
+      Promise.all(runs).then(function () {
+        cards.forEach(card => [card].concat(Array.from(card.querySelectorAll(".svc-glass > div"))).forEach(el =>
+          el.getAnimations().forEach(a => { if (!a.transitionProperty && !a.animationName) a.cancel(); })));
       });
     }, { amount: 0.1 });
 

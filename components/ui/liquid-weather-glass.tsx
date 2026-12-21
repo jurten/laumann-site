@@ -1,6 +1,6 @@
 // @ts-nocheck
 'use client';
-// LiquidGlassCard from 21st.dev (liquid-weather-glass). Copied as published, with two additions
+// LiquidGlassCard from 21st.dev (liquid-weather-glass). Copied as published, with changes
 // marked "Laumann": `refraction` turns the SVG distortion off where browsers can't render it
 // (Safari, Firefox), and `contentClassName` lets the content wrapper fill the card.
 import React, { useState } from 'react';
@@ -60,6 +60,9 @@ export const LiquidGlassCard = ({
     lg: 'backdrop-blur-lg',
     xl: 'backdrop-blur-xl',
   };
+
+  // Laumann: same radii as Tailwind's backdrop-blur-* classes, for the refraction chain below
+  const blurPixels = { sm: 8, md: 12, lg: 16, xl: 24 };
 
   const shadowStyles = {
     none: 'inset 0 0 0 0 rgba(255, 255, 255, 0)',
@@ -181,7 +184,11 @@ export const LiquidGlassCard = ({
           className={`absolute inset-0 ${blurClasses[blurIntensity]} z-0`}
           style={{
             borderRadius,
-            filter: refraction ? 'url(#glass-blur)' : undefined,
+            // Laumann: the published `filter: url(#glass-blur)` on this layer cancels its own
+            // backdrop blur in Chromium. Chaining the distortion inside backdrop-filter keeps both.
+            ...(refraction && {
+              backdropFilter: `url(#glass-blur) blur(${blurPixels[blurIntensity]}px)`,
+            }),
           }}
         />
 
