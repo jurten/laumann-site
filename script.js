@@ -339,6 +339,30 @@
     btn.addEventListener("click", function () { openPanel(btn.getAttribute("data-open-panel"), btn); });
   });
 
+  // ===== TARJETAS DE VIDRIO: inclinación y brillo que siguen al puntero (solo mouse) =====
+  const MAX_TILT = 6;
+  document.querySelectorAll(".svc-card").forEach(function (card) {
+    let frame = 0;
+    card.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || reduceMotion()) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        card.style.setProperty("--ry", ((x - 0.5) * 2 * MAX_TILT).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - y) * 2 * MAX_TILT).toFixed(2) + "deg");
+        card.style.setProperty("--glare", "1");
+      });
+    });
+    card.addEventListener("pointerleave", function () {
+      cancelAnimationFrame(frame);
+      ["--mx", "--my", "--rx", "--ry", "--glare"].forEach(function (p) { card.style.removeProperty(p); });
+    });
+  });
+
   // ===== MENÚ DE SERVICIOS (escritorio) =====
   const servicesBtn = document.getElementById("services-btn");
   const servicesMenu = document.getElementById("services-menu");
@@ -411,7 +435,11 @@
     once(".svc-grid", function (grid) {
       const cards = grid.querySelectorAll(".svc-card");
       cards.forEach(card => card.classList.add("is-in"));
-      M.animate(cards, { opacity: [0, 1], transform: ["translateY(24px)", "none"] }, { duration: 0.6, delay: M.stagger(0.07), ease: OUT_EXPO });
+      const enter = M.animate(cards, { opacity: [0, 1], transform: ["translateY(24px)", "none"] }, { duration: 0.6, delay: M.stagger(0.07), ease: OUT_EXPO });
+      // Al terminar, soltar la animación para que la inclinación de la tarjeta (CSS) vuelva a mandar
+      Promise.resolve(enter.finished || enter).then(function () {
+        cards.forEach(card => card.getAnimations().forEach(a => { if (!a.transitionProperty && !a.animationName) a.cancel(); }));
+      });
     }, { amount: 0.1 });
 
     // Pasos: los números entran en cascada
