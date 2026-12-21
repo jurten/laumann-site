@@ -584,8 +584,55 @@
 
   /* WhatsApp: tarjeta con una conversación de ejemplo */
   .wa-card {
-    @apply rounded-3xl border border-taupe bg-ivory p-5 sm:p-8;
+    @apply p-5 sm:p-8;
   }
+
+  /* Contacto: cielo detrás (foto de la demo de 21st, ampliada 3x con Topaz en Higgsfield) */
+  .contact-sky {
+    --sky-photo: url("/img/contacto-cielo-960.webp");
+    background-color: #5a8fcf;
+    background-image:
+      linear-gradient(180deg, rgb(245 244 240 / 0.88) 0%, rgb(245 244 240 / 0.7) 12%, rgb(245 244 240 / 0) 30%),
+      var(--sky-photo);
+    background-size: 100% 100%, cover;
+    background-position: 0 0, center 40%;
+    background-repeat: no-repeat;
+  }
+  @media (min-width: 48rem) {
+    .contact-sky { --sky-photo: url("/img/contacto-cielo.webp"); }
+  }
+  /* Sobre el cielo el zafiro no se lee; el rótulo y la bajada van en azul marino */
+  .contact-sky .section-label, .contact-sky .section-lead { color: var(--color-navy); }
+  /* Tarjetas de vidrio de Contacto. Sin React queda un vidrio de CSS; con React (src/glass.tsx)
+     el LiquidGlassCard se dibuja detrás del contenido, sin mover el formulario ni Turnstile */
+  .contact-glass {
+    position: relative;
+    border-radius: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    background-color: rgb(250 249 246 / 0.7);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: 0 2px 6px rgb(17 34 80 / 0.08), 0 24px 48px -20px rgb(17 34 80 / 0.35);
+  }
+  .contact-glass.is-glass {
+    border-color: transparent;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .contact-glass > :not(.glass-host) { position: relative; z-index: 1; }
+  .glass-host {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  .glass-fill {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.58) 45%, rgb(255 255 255 / 0.66));
+  }
+  .contact-list { @apply px-5 sm:px-8; }
+  .contact-list .contact-row:last-child { border-bottom: 0; }
   /* iPhone dibujado en CSS que contiene la conversación de ejemplo */
   .iphone {
     @apply relative mx-auto w-full;

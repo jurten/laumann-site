@@ -340,19 +340,19 @@
   });
 
   // ===== TARJETAS DE VIDRIO (isla React) =====
-  // React y el componente de vidrio pesan; se cargan recién cuando Servicios se acerca a la pantalla.
-  // Sin JS o si falla la carga, las tarjetas quedan con el vidrio de CSS.
-  const servicesSection = document.getElementById("servicios");
-  if (servicesSection && "IntersectionObserver" in window) {
+  // React y el componente de vidrio pesan; se cargan recién cuando Servicios o Contacto se acercan
+  // a la pantalla. Sin JS o si falla la carga, las tarjetas quedan con el vidrio de CSS.
+  const glassSections = ["servicios", "consulta"].map(id => document.getElementById(id)).filter(Boolean);
+  if (glassSections.length && "IntersectionObserver" in window) {
     const islandObserver = new IntersectionObserver(function (entries) {
       if (!entries.some(entry => entry.isIntersecting)) return;
       islandObserver.disconnect();
       const s = document.createElement("script");
-      s.src = "/islands/servicios.min.js";
+      s.src = "/islands/glass.min.js";
       s.async = true;
       document.body.appendChild(s);
     }, { rootMargin: "800px 0px" });
-    islandObserver.observe(servicesSection);
+    glassSections.forEach(section => islandObserver.observe(section));
   }
 
   // ===== MENÚ DE SERVICIOS (escritorio) =====
@@ -422,6 +422,17 @@
     const RISE = { opacity: [0, 1], transform: ["translateY(20px)", "none"], filter: ["blur(6px)", "blur(0px)"] };
     once(".reveal:not(.svc-card)", function (el) {
       el.classList.add("is-in");
+      // Vidrio de Contacto: ni filter ni opacidad sobre la tarjeta, porque apagan el desenfoque.
+      // La tarjeta sube y se funden sus capas y su contenido.
+      if (el.classList.contains("contact-glass")) {
+        const parts = el.classList.contains("is-glass")
+          ? Array.from(el.querySelectorAll(".glass-fill > div, :scope > :not(.glass-host)"))
+          : [el];
+        const timing = { duration: 0.8, delay: delayOf(el), ease: OUT_EXPO };
+        M.animate(el, { transform: ["translateY(20px)", "none"] }, timing);
+        M.animate(parts, { opacity: [0, 1] }, timing);
+        return;
+      }
       const parts = el.querySelector(":scope > .section-title") ? el.children : null;
       if (parts && parts.length > 1) {
         M.animate(parts, RISE, { duration: 0.8, delay: M.stagger(0.09, { startDelay: delayOf(el) }), ease: OUT_EXPO });

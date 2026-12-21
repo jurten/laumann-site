@@ -7,7 +7,7 @@
     "build:css": "tailwindcss -i input.css -o style.css --minify",
     "build:js": "esbuild src/motion.js --bundle --minify --format=iife --global-name=Motion --target=es2019 --legal-comments=none --banner:js=\"/*! Motion (motion.dev), MIT. Solo inView, animate (mini) y stagger. */\" --outfile=vendor/motion.min.js",
     "watch": "tailwindcss -i input.css -o style.css --watch",
-    "build:islands": "esbuild src/servicios.tsx --bundle --minify --format=iife --target=es2020 --legal-comments=none --banner:js=\"/*! Servicios island. React (MIT), Motion (MIT), LiquidGlassCard from 21st.dev. */\" --metafile=node_modules/.island-meta.json --outfile=islands/servicios.min.js",
+    "build:islands": "esbuild src/glass.tsx --bundle --minify --format=iife --target=es2020 --legal-comments=none --banner:js=\"/*! Glass island. React (MIT), Motion (MIT), LiquidGlassCard from 21st.dev. */\" --metafile=node_modules/.island-meta.json --outfile=islands/glass.min.js",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "keywords": [],
