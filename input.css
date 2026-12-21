@@ -105,23 +105,18 @@
   }
   #site-header nav { min-height: 5.5rem; padding-block: 0.5rem; }
   #site-header .nav-link, #menu-btn { @apply text-ivory decoration-champagne; }
-  #site-header :is(.phone-link, .nav-link, #menu-btn):hover { @apply text-champagne; }
+  #site-header :is(.nav-link, #menu-btn):hover { @apply text-champagne; }
   #site-header .services-menu :focus-visible { outline-color: var(--color-sapphire); outline-offset: -4px; }
-  .nav-contact .nav-link { @apply text-[1rem]; }
   @media (width >= 1180px) {
-    .phone-link { @apply rounded-full border border-taupe/60 px-4 text-[1rem] hover:border-champagne; }
     .nav-links .nav-link { font-size: clamp(1rem, 1.25vw, 1.125rem); }
   }
   .nav-links { gap: clamp(1rem, 2.1vw, 2.25rem); }
-  .nav-contact, .phone-link {
-    @apply flex items-center justify-center gap-5 font-medium;
+  .nav-contact {
+    @apply flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full bg-champagne font-medium text-navy transition-colors hover:bg-ivory sm:px-5;
   }
-  .phone-link { @apply min-h-11 min-w-11 gap-2; }
-  .phone-link .icon { @apply size-5; }
   @media (width < 1180px) {
     #site-header nav { min-height: 4.75rem; }
     .nav-contact { margin-left: auto; }
-    .phone-link .icon { @apply size-6; }
     #site-header nav { gap: 0.375rem; }
     #menu-btn { @apply min-w-11 justify-center border-0 p-0; }
     #menu-btn .icon { @apply size-9; }
