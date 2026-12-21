@@ -29,6 +29,7 @@
   --color-taupe: #beb7a7;
   --color-champagne: #e7e2ce;
   --color-ivory: #f5f4f0;
+  --color-turquoise: #64dbe8;
   --color-error: #b42318;
 
   --font-display: Fraunces, Georgia, serif;
@@ -87,7 +88,7 @@
     outline-offset: 3px;
   }
   .bg-navy :is(a, button):focus-visible {
-    outline-color: var(--color-champagne);
+    outline-color: var(--color-turquoise);
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
@@ -104,12 +105,12 @@
     margin-inline: auto;
   }
   #site-header nav { min-height: 5.5rem; padding-block: 0.5rem; }
-  #site-header .nav-link, #menu-btn { @apply text-ivory decoration-champagne; }
-  #site-header :is(.phone-link, .nav-link, #menu-btn):hover { @apply text-champagne; }
+  #site-header .nav-link, #menu-btn { @apply text-ivory decoration-turquoise; }
+  #site-header :is(.phone-link, .nav-link, #menu-btn):hover { @apply text-turquoise; }
   #site-header .services-menu :focus-visible { outline-color: var(--color-sapphire); outline-offset: -4px; }
   .nav-contact .nav-link { @apply text-[1rem]; }
   @media (width >= 1180px) {
-    .phone-link { @apply rounded-full border border-taupe/60 px-4 text-[1rem] hover:border-champagne; }
+    .phone-link { @apply rounded-full border border-taupe/60 px-4 text-[1rem] hover:border-turquoise; }
     .nav-links .nav-link { font-size: clamp(1rem, 1.25vw, 1.125rem); }
   }
   .nav-links { gap: clamp(1rem, 2.1vw, 2.25rem); }
@@ -166,9 +167,13 @@
     .fixed.bottom-0 .icon { display: none; }
     .fixed.bottom-0 a { padding-inline: 0; }
   }
-  .btn-primary, .btn-whatsapp {
+  .btn-primary {
+    @apply btn bg-turquoise text-navy hover:bg-navy hover:text-ivory;
+  }
+  .btn-whatsapp {
     @apply btn bg-navy text-ivory hover:bg-sapphire;
   }
+  .bg-navy .btn-primary { @apply hover:bg-ivory hover:text-navy; }
   .btn-ghost {
     @apply btn border-2 border-navy bg-transparent text-navy hover:bg-navy hover:text-ivory;
   }
@@ -185,8 +190,8 @@
   /* Portada y títulos */
   .cover { overflow: clip; }
   .cover h1, .cover .hero-copy, .cover .experience { color: var(--color-ivory); }
-  .cover em, .cover .section-label, .cover .experience strong { color: var(--color-champagne); }
-  .cover .btn-primary { @apply bg-champagne text-navy hover:bg-ivory; }
+  .cover em, .cover .experience strong { color: var(--color-champagne); }
+  .cover .section-label { color: var(--color-turquoise); }
   .cover .btn-ghost { @apply border-ivory/70 text-ivory hover:border-ivory hover:bg-ivory hover:text-navy; }
   .cover .btn-ghost .icon { @apply size-6; }
   .hero {
@@ -258,8 +263,7 @@
   .hero-art::after {
     left: 12%;
     bottom: 3%;
-    border: 1px solid var(--color-taupe);
-    opacity: .55;
+    border: 2px solid var(--color-turquoise);
   }
   .hero-art img { width: 100%; height: auto; }
   @media (width >= 56rem) and (height < 46rem) {
@@ -331,11 +335,15 @@
   }
   .svc-card:target { border-color: var(--color-sapphire); }
   .svc-art {
-    @apply mb-7 flex items-center justify-center border-b border-taupe py-6;
+    @apply mb-7 flex items-center justify-center border-b border-taupe py-4;
     margin-inline: calc(-1 * var(--inset));
-    background-color: color-mix(in srgb, var(--color-champagne) 62%, var(--color-ivory));
+    background-color: var(--color-turquoise);
   }
-  .svc-art img { width: auto; height: clamp(8.5rem, 12vw, 11rem); }
+  .svc-art img { width: auto; height: clamp(8rem, 11vw, 10rem); }
+  @media (width < 48rem) {
+    .svc-art { @apply mb-6 py-3; }
+    .svc-art img { height: 6.5rem; }
+  }
   .svc-card-title {
     @apply text-[1.75rem] font-medium leading-tight tracking-tight;
   }
@@ -399,6 +407,13 @@
     @apply grid gap-3 border-t border-taupe px-5 py-4 sm:px-8 sm:py-6;
   }
 
+  /* Secciones sobre azul marino */
+  .section-navy :is(h2, p, .facts dd) { color: var(--color-ivory); }
+  .section-navy .section-label { color: var(--color-turquoise); }
+  .section-navy .facts { border-color: var(--color-turquoise); }
+  .section-navy .facts > div { border-color: rgb(245 244 240 / 0.2); }
+  .section-navy .facts dt { color: rgb(245 244 240 / 0.8); }
+
   /* El estudio: datos en tres columnas */
   .facts {
     @apply grid grid-cols-3 border-t border-navy;
@@ -424,7 +439,7 @@
     @apply border-b border-taupe py-6 last:border-b-0 md:border-b-0 md:border-l md:px-8 md:py-0 md:first:border-0 md:first:pl-0 md:last:pr-0;
   }
   .step-num {
-    @apply mb-4 grid size-11 place-items-center rounded-full bg-navy font-display text-xl text-champagne;
+    @apply mb-4 grid size-11 place-items-center rounded-full bg-navy font-display text-xl text-turquoise;
   }
   .step-title {
     @apply text-2xl leading-snug sm:text-[1.75rem];
@@ -550,10 +565,10 @@
     @apply inline-flex min-h-[48px] items-center whitespace-nowrap text-lg font-medium text-navy underline-offset-[6px] hover:underline hover:decoration-sapphire hover:decoration-2;
   }
   .footer-link {
-    @apply inline-block py-2 text-ivory/90 hover:text-ivory hover:underline;
+    @apply inline-block py-2 text-ivory/90 hover:text-turquoise hover:underline;
   }
   .footer-title {
-    @apply font-sans text-lg font-semibold text-champagne;
+    @apply font-sans text-lg font-semibold text-turquoise;
   }
   .menu-btn {
     @apply inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-full border border-navy px-2 sm:px-4 font-semibold text-navy transition-colors hover:bg-navy hover:text-ivory;
