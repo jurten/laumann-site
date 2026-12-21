@@ -344,6 +344,36 @@
     background-position: 0 0, 70% 30%;
     background-repeat: no-repeat;
   }
+  /* Celulares: las tarjetas se apilan y la sección mide ~3500 px, así que la foto estirada a todo
+     ese alto se veía blanda. Se fija a una pantalla (alto lvh) y las tarjetas pasan por encima.
+     background-attachment: fixed no funciona en iOS; se usa un ::before fijo recortado por
+     clip-path de la sección, y el velo del título va en ::after para que se desplace con ella */
+  @media (max-width: 47.99rem) {
+    .svc-wall {
+      background-image: none;
+      clip-path: inset(0);
+    }
+    .svc-wall::before,
+    .svc-wall::after {
+      content: "";
+      pointer-events: none;
+    }
+    .svc-wall::before {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100lvh;
+      z-index: -2;
+      background: var(--svc-photo) 70% 30% / cover no-repeat;
+    }
+    .svc-wall::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgb(226 225 221 / 0.5) 0, rgb(226 225 221 / 0.22) 30rem, rgb(226 225 221 / 0) 60rem);
+    }
+  }
 
   /* Tarjeta de vidrio estilo iOS (Liquid Glass): casi transparente, fondo saturado,
      borde especular brillante arriba a la izquierda y abajo a la derecha.
