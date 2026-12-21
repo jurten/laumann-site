@@ -7,6 +7,7 @@ colors:
   taupe: "#beb7a7"
   champagne: "#e7e2ce"
   ivory: "#f5f4f0"
+  turquoise: "#64dbe8"
   error: "#b42318"
 typography:
   display:
@@ -56,16 +57,17 @@ spacing:
   wide-section: "7rem"
 components:
   button-primary:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.ivory}"
+    backgroundColor: "{colors.turquoise}"
+    textColor: "{colors.navy}"
     typography: "{typography.action}"
     rounded: "{rounded.full}"
     padding: "0 1.5rem"
   button-primary-hover:
-    backgroundColor: "{colors.sapphire}"
-  cover-action:
-    backgroundColor: "{colors.champagne}"
-    textColor: "{colors.navy}"
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.ivory}"
+  button-whatsapp:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.ivory}"
     rounded: "{rounded.full}"
   button-ghost:
     backgroundColor: "transparent"
@@ -104,7 +106,7 @@ components:
 
 **Creative North Star** “An illustrated legal guide”
 
-On the homepage, a family reads a document together. A sapphire circle frames the family against the navy background. The illustration uses ivory, champagne and warm taupe for contrast.
+On the homepage, a family reads a document together. A sapphire circle with a turquoise ring frames the family against the navy background. The illustration uses ivory, champagne and warm taupe for contrast.
 
 The privacy and accessibility pages carry that warmth into long passages with champagne margins, an ivory reading surface and the same serif headings.
 
@@ -112,11 +114,13 @@ The privacy and accessibility pages carry that warmth into long passages with ch
 
 - Light serif headings with short italic phrases
 - Ivory and champagne sections separated by warm taupe rules
-- Navy actions on light backgrounds and a champagne action on the cover
+- Turquoise primary actions with navy text, navy WhatsApp actions
 
 ## Colors
 
-Navy anchors the header, homepage introduction and footer. On navy, use ivory for body text and champagne for emphasis, focus rings and the main consultation button. On light backgrounds, use navy for headings and primary buttons, sapphire for supporting text and field borders, and warm taupe for dividers. Reserve red for form errors.
+Aim for roughly 60% light (ivory, champagne), 30% blue (navy, sapphire) and 10% turquoise.
+
+Navy anchors the header, homepage introduction, “El estudio” and footer. On navy, use ivory for body text, champagne for the italic emphasis, and turquoise for section labels, hovers and focus rings. On light backgrounds, use navy for headings, sapphire for supporting text and field borders, and warm taupe for dividers. Service illustrations sit on turquoise panels. Primary buttons are turquoise with navy text; WhatsApp buttons are navy. Never set turquoise text on a light background, and don't place a large turquoise block directly against a navy section. Reserve red for form errors.
 
 ## Typography
 
@@ -134,7 +138,7 @@ Thin borders separate most surfaces. A subtle navy shadow lifts the services men
 
 ## Shapes
 
-Use pill shapes for actions and filters, smaller rounded corners for fields, and broad curves for articles, service cards and video. Service illustrations sit over a tint of champagne above a fine divider.
+Use pill shapes for actions and filters, smaller rounded corners for fields, and broad curves for articles, service cards and video. Service illustrations sit on a turquoise panel above a fine divider.
 
 ## Components
 
@@ -146,7 +150,7 @@ Use pill shapes for actions and filters, smaller rounded corners for fields, and
 
 ## Do's and Don'ts
 
-- **Do** keep the 3px keyboard focus outline visible, switching to champagne on navy.
+- **Do** keep the 3px keyboard focus outline visible, switching to turquoise on navy.
 - **Do** keep the section label and the heading visually distinct.
 - **Don't** hide field labels when showing an error.
 - **Don't** delay content reveals for visitors who prefer reduced motion.
