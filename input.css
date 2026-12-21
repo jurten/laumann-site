@@ -31,6 +31,7 @@
   --color-taupe: #beb7a7;
   --color-champagne: #e7e2ce;
   --color-ivory: #f5f4f0;
+  --color-turquoise: #64dbe8;
   --color-error: #b42318;
 
   --font-display: Fraunces, Georgia, serif;
@@ -89,7 +90,7 @@
     outline-offset: 3px;
   }
   .bg-navy :is(a, button):focus-visible {
-    outline-color: var(--color-champagne);
+    outline-color: var(--color-turquoise);
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
@@ -106,8 +107,8 @@
     margin-inline: auto;
   }
   #site-header nav { min-height: 5.5rem; padding-block: 0.5rem; }
-  #site-header .nav-link, #menu-btn { @apply text-ivory decoration-champagne; }
-  #site-header :is(.nav-link, #menu-btn):hover { @apply text-champagne; }
+  #site-header .nav-link, #menu-btn { @apply text-ivory decoration-turquoise; }
+  #site-header :is(.nav-link, #menu-btn):hover { @apply text-turquoise; }
   #site-header .services-menu :focus-visible { outline-color: var(--color-sapphire); outline-offset: -4px; }
   @media (width >= 1180px) {
     .nav-links .nav-link { font-size: clamp(1rem, 1.25vw, 1.125rem); }
@@ -163,9 +164,13 @@
     .fixed.bottom-0 .icon { display: none; }
     .fixed.bottom-0 a { padding-inline: 0; }
   }
-  .btn-primary, .btn-whatsapp {
+  .btn-primary {
+    @apply btn bg-turquoise text-navy hover:bg-navy hover:text-ivory;
+  }
+  .btn-whatsapp {
     @apply btn bg-navy text-ivory hover:bg-sapphire;
   }
+  .bg-navy .btn-primary { @apply hover:bg-ivory hover:text-navy; }
   .btn-ghost {
     @apply btn border-2 border-navy bg-transparent text-navy hover:bg-navy hover:text-ivory;
   }
@@ -182,8 +187,8 @@
   /* Portada y títulos */
   .cover { overflow: clip; }
   .cover h1, .cover .hero-copy, .cover .experience { color: var(--color-ivory); }
-  .cover em, .cover .section-label, .cover .experience strong { color: var(--color-champagne); }
-  .cover .btn-primary { @apply bg-champagne text-navy hover:bg-ivory; }
+  .cover em, .cover .experience strong { color: var(--color-champagne); }
+  .cover .section-label { color: var(--color-turquoise); }
   .cover .btn-ghost { @apply border-ivory/70 text-ivory hover:border-ivory hover:bg-ivory hover:text-navy; }
   .cover .btn-ghost .icon { @apply size-6; }
   .hero {
@@ -259,8 +264,7 @@
   .hero-art::after {
     left: 12%;
     bottom: 3%;
-    border: 1px solid var(--color-taupe);
-    opacity: .55;
+    border: 2px solid var(--color-turquoise);
   }
   .hero-art img { width: 100%; height: auto; }
   @media (width >= 56rem) and (height < 46rem) {
@@ -471,12 +475,16 @@
     padding: 0 var(--inset) var(--inset);
   }
   .svc-art {
-    @apply mb-7 flex items-center justify-center py-6;
+    @apply mb-7 flex items-center justify-center py-4;
     margin-inline: calc(-1 * var(--inset));
     border-bottom: 1px solid rgb(255 255 255 / 0.4);
   }
-  .svc-art img { transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .svc-art img { width: auto; height: clamp(8rem, 11vw, 10rem); transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
   .svc-card:hover .svc-art img { transform: translateY(-4px) scale(1.04); }
+  @media (width < 48rem) {
+    .svc-art { @apply mb-6 py-3; }
+    .svc-art img { height: 6.5rem; }
+  }
   /* Situaciones como cápsulas de vidrio, como los botones de iOS */
   .svc-card .chip:not([aria-pressed="true"]) {
     border-color: rgb(255 255 255 / 0.65);
@@ -487,7 +495,6 @@
     border-color: var(--color-sapphire);
     background-color: rgb(255 255 255 / 0.7);
   }
-  .svc-art img { width: auto; height: clamp(8.5rem, 12vw, 11rem); }
   .svc-card-title {
     @apply text-[1.75rem] font-medium leading-tight tracking-tight;
   }
@@ -551,6 +558,13 @@
     @apply grid gap-3 border-t border-taupe px-5 py-4 sm:px-8 sm:py-6;
   }
 
+  /* Secciones sobre azul marino */
+  .section-navy :is(h2, p, .facts dd) { color: var(--color-ivory); }
+  .section-navy .section-label { color: var(--color-turquoise); }
+  .section-navy .facts { border-color: var(--color-turquoise); }
+  .section-navy .facts > div { border-color: rgb(245 244 240 / 0.2); }
+  .section-navy .facts dt { color: rgb(245 244 240 / 0.8); }
+
   /* El estudio: datos en tres columnas */
   .facts {
     @apply grid grid-cols-3 border-t border-navy;
@@ -576,7 +590,7 @@
     @apply border-b border-taupe py-6 last:border-b-0 md:border-b-0 md:border-l md:px-8 md:py-0 md:first:border-0 md:first:pl-0 md:last:pr-0;
   }
   .step-num {
-    @apply mb-4 grid size-11 place-items-center rounded-full bg-navy font-display text-xl text-champagne;
+    @apply mb-4 grid size-11 place-items-center rounded-full bg-navy font-display text-xl text-turquoise;
   }
   .step-title {
     @apply text-2xl leading-snug sm:text-[1.75rem];
@@ -749,10 +763,10 @@
     @apply inline-flex min-h-[48px] items-center whitespace-nowrap text-lg font-medium text-navy underline-offset-[6px] hover:underline hover:decoration-sapphire hover:decoration-2;
   }
   .footer-link {
-    @apply inline-block py-2 text-ivory/90 hover:text-ivory hover:underline;
+    @apply inline-block py-2 text-ivory/90 hover:text-turquoise hover:underline;
   }
   .footer-title {
-    @apply font-sans text-lg font-semibold text-champagne;
+    @apply font-sans text-lg font-semibold text-turquoise;
   }
   .menu-btn {
     @apply inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-full border border-navy px-2 sm:px-4 font-semibold text-navy transition-colors hover:bg-navy hover:text-ivory;
@@ -849,6 +863,13 @@
   .js .reveal .section-label::before { transform: none; transition: none; }
   .svc-tilt, .svc-tilt:hover { transition: none; }
 }
+
+/* Preguntas frecuentes plegadas: con JS la lista queda detrás de un botón */
+.js #preguntas:not(.is-open) .faq-collapsible { display: none; }
+.js #preguntas:not(.is-open) > .wrap { grid-template-columns: minmax(0, 1fr); }
+#faq-expand { gap: 0.625rem; }
+.faq-expand-icon { transition: rotate 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+#faq-expand[aria-expanded="true"] .faq-expand-icon { rotate: 180deg; }
 
 @layer utilities {
   .border-error {

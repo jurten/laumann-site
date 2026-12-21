@@ -437,7 +437,7 @@
 </dialog>
 
 <!-- ================= EL ESTUDIO ================= -->
-<section id="el-estudio" class="bg-ivory border-b border-taupe">
+<section id="el-estudio" class="section-navy bg-navy text-ivory">
   <div class="wrap grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-20 lg:py-24">
     <figure class="studio-video">
       <!-- Video sin sonido. Arranca solo si la persona no pidió reducir el movimiento; si no, queda el póster. -->
@@ -464,7 +464,7 @@
         <div><dt>áreas de trabajo</dt><dd><span data-count="5">5</span></dd></div>
         <div><dt>de atención por WhatsApp</dt><dd>24&nbsp;h</dd></div>
       </dl>
-      <p class="reveal mt-10 text-sapphire">Dirección profesional: Dra. María Angélica Laumann.</p>
+      <p class="reveal mt-10 text-ivory/80">Dirección profesional: Dra. María Angélica Laumann.</p>
       <a href="#formulario" class="btn-primary reveal mt-8 self-start">Cuéntenos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </div>
@@ -478,6 +478,8 @@
       <h2 class="section-title">Preguntas <em>frecuentes</em></h2>
       <p class="section-lead max-w-xl">Elija un tema o abra cada pregunta por separado. Las respuestas son generales y cada caso requiere un análisis propio.</p>
     </div>
+    <button type="button" id="faq-expand" class="btn-ghost js-only mt-8" aria-expanded="false" aria-controls="faq-tools respuestas"><span>Ver las preguntas</span><svg class="btn-arrow faq-expand-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <div id="faq-tools" class="faq-collapsible">
     <div class="faq-filters js-only mt-8" role="group" aria-label="Filtrar preguntas por tema">
       <button type="button" class="chip" data-topic="todas" aria-pressed="true">Todas</button>
       <button type="button" class="chip" data-topic="jubilaciones" aria-pressed="false">Jubilaciones</button>
@@ -489,7 +491,8 @@
     <p id="faq-count" class="sr-only" aria-live="polite"></p>
     <button type="button" id="faq-toggle" class="mt-6 hidden" aria-controls="respuestas">Mostrar todas las respuestas</button>
     </div>
-    <div id="respuestas" class="divide-y divide-taupe border-y border-navy">
+    </div>
+    <div id="respuestas" class="faq-collapsible divide-y divide-taupe border-y border-navy">
       <details class="faq" data-topic="jubilaciones">
         <summary>¿A qué edad me puedo jubilar?<span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-body"><p>En el régimen general, las mujeres pueden jubilarse a partir de los 60 años y los varones a partir de los 65, con 30 años de aportes. Hay regímenes especiales (docentes, investigadores, tareas insalubres, entre otros) con requisitos distintos. Conviene revisar su historia laboral antes de iniciar el trámite.</p></div>
