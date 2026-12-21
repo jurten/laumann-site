@@ -124,7 +124,7 @@ Fraunces sets headings and introductory text. Balance large headings and keep th
 
 ## Layout
 
-Center the homepage within 83rem with fluid side gutters. The opening pairs text and art in a 1.2 to 1 ratio. Below 56rem the art follows the text and the heading scales to `min(9.35vw, 3.75rem)`. Below 32rem the actions stack.
+Center the homepage within 83rem with fluid side gutters. The opening pairs text and art in a 1.2 to 1 ratio. Reserve room for “Cómo trabajamos” in the first viewport. Below 56rem the illustration follows the text and scales with available height. Omit the illustration on short, narrow screens. Keep the actions side by side when they fit and allow them to wrap.
 
 Service cards form two columns from 48rem. The studio, FAQ and contact sections split at 64rem. Legal articles stay in one column up to 48rem wide.
 
@@ -139,7 +139,7 @@ Use pill shapes for actions and filters, smaller rounded corners for fields, and
 ## Components
 
 - **Navigation** stays on a sticky navy header. Below 1180px the menu button replaces the full link row.
-- **Actions** have a minimum height of 56px. The outlined alternative fills with navy on hover on light backgrounds and ivory on the cover. The primary arrow moves diagonally on hover.
+- **Actions** have a minimum height of 56px, or 48px in the cover below 62rem. The outlined alternative fills with navy on hover on light backgrounds and ivory on the cover. The primary arrow moves diagonally on hover.
 - **Chips** wrap and keep a minimum height of 44px. Service suggestions link to the form. FAQ filters show the pressed state in navy.
 - **Fields** pair a visible label with an ivory input at least 52px tall. Focus adds a sapphire border and a translucent ring.
 - **Legal articles** start with underlined topic links and use 2.5rem between sections.

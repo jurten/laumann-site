@@ -86,7 +86,7 @@
     ],
     "breakpoints": [
       {
-        "name": "Hero actions",
+        "name": "Phone hero",
         "value": "32rem"
       },
       {
@@ -100,6 +100,10 @@
       {
         "name": "Hero",
         "value": "56rem"
+      },
+      {
+        "name": "Compact hero actions",
+        "value": "62rem"
       },
       {
         "name": "Contact and FAQ",

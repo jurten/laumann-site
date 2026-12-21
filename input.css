@@ -194,7 +194,9 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
     gap: 3%;
-    padding-block: clamp(5rem, 8vw, 8rem);
+    /* Reservar espacio para la cabecera y el comienzo de «Cómo trabajamos». */
+    min-height: min(43rem, 100svh - 14.5rem);
+    padding-block: 3.25rem 2.75rem;
   }
   .section-label {
     @apply mb-4 flex items-center gap-3.5 font-sans text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-sapphire;
@@ -237,6 +239,8 @@
   .hero-art {
     position: relative;
     isolation: isolate;
+    width: min(100%, 66svh);
+    justify-self: center;
   }
   .hero-art::before, .hero-art::after {
     content: "";
@@ -258,25 +262,49 @@
     opacity: .55;
   }
   .hero-art img { width: 100%; height: auto; }
+  @media (width >= 56rem) and (height < 46rem) {
+    .hero { padding-block: 2.75rem 1.75rem; }
+    .hero h1, .hero-copy, .hero-actions, .experience { margin-top: 1rem; }
+  }
+  @media (width >= 56rem) and (height < 40rem) {
+    .hero h1 { font-size: min(5vw, 3.5rem); }
+    .hero-copy { font-size: 1.25rem; }
+  }
   @media (width < 56rem) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
-      gap: 4.25rem;
-      padding-block: 2.75rem 3.5rem;
+      min-height: auto;
+      gap: 3rem;
+      padding-block: 2rem;
       max-width: 40rem;
     }
     .hero h1 { font-size: min(9.35vw, 3.75rem); margin-top: 0; }
     .hero-copy { margin-top: 1rem; }
     .hero-actions { margin-top: 1.125rem; }
-    .hero-art { width: min(100%, 29rem); margin: auto; }
+    .hero-art { width: min(100%, clamp(10rem, 120svh - 46rem, 29rem)); }
     .experience { @apply mt-6; }
   }
-  @media (width < 32rem) {
-    .hero-actions { @apply flex-col items-start; }
-    .hero-actions a { width: min(100%, 14.75rem); }
+  @media (width < 62rem) {
+    .hero-actions { gap: .5rem; }
+    .hero-actions a { @apply gap-1.5 px-3 text-[1rem]; min-height: 48px; }
     .hero-actions .btn-ghost { min-width: 0; }
+  }
+  @media (width < 32rem) {
+    .hero { padding-block: 1.5rem; gap: 2.5rem; }
+    .hero-art { width: min(100%, max(9rem, 120svh - 41rem)); }
+    .hero-copy, .hero-actions, .experience { margin-top: .875rem; }
+    .hero-actions a { flex: auto; }
+    .hero-actions .btn-arrow { display: none; }
+    .hero-copy { font-size: 1.125rem; }
+    .hero .section-label { margin-bottom: .875rem; }
     .section-label { font-size: .75rem; letter-spacing: .14em; }
     .experience { font-size: 1rem; text-wrap: balance; }
+  }
+  /* Si falta espacio, conservar el texto y los botones a su tamaño de lectura. */
+  @media (32rem <= width < 56rem) and (height < 47rem),
+         (width < 32rem) and (height < 41.5rem),
+         (width < 22rem) and (height < 52rem) {
+    .hero-art { display: none; }
   }
   .section-title {
     font-size: clamp(2.25rem, 4vw, 3.375rem);
