@@ -1,5 +1,5 @@
 // React glass island. index.html keeps the full markup (SEO, no-JS visitors); this upgrades it:
-// - Servicios cards move their original nodes into the liquid-glass card (tilt, glare, lift)
+// - Servicios cards move their original nodes into the liquid-glass card
 // - Contacto cards get the glass drawn behind their content, without moving anything,
 //   because the form holds the Turnstile iframe, which would reload if moved
 import { flushSync } from "react-dom";
