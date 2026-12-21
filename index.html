@@ -166,10 +166,10 @@
       <a href="#consulta" class="nav-link">Contacto</a>
     </div>
 
-    <div class="nav-contact">
-      <a href="https://wa.me/5492215250538" class="nav-link js-whatsapp hidden min-[1180px]:inline-flex" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="tel:+5492215250538" class="phone-link" aria-label="Llamar al 221 525-0538"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A20 20 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.5 2l-1.4 1.4a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2-.5l3 .7a2 2 0 0 1 1.7 2Z"/></svg><span class="hidden min-[1180px]:inline">221 525-0538</span></a>
-    </div>
+    <a href="https://wa.me/5492215250538" class="nav-contact js-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg class="icon size-6" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.3l1.2-1.1 2 .9c-.2 1-1 1.7-2 1.7C10.6 15.3 8 12.6 8 9.5c0-1 .8-1.8 1.7-2l.9 2-1.1 1"/></svg>
+      <span class="hidden sm:inline">WhatsApp</span>
+    </a>
     <button id="menu-btn" type="button" class="menu-btn min-[1180px]:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -231,7 +231,7 @@
 <!-- ================= CÓMO TRABAJAMOS ================= -->
 <section id="como-trabajamos" class="border-b border-taupe bg-ivory pt-8 pb-16 lg:pt-12 lg:pb-20">
   <div class="wrap">
-    <div class="max-w-2xl">
+    <div class="reveal max-w-2xl">
       <p class="section-label">Cómo trabajamos</p>
       <h2 class="section-title">De la consulta a la resolución.</h2>
     </div>
@@ -257,7 +257,7 @@
 
 <!-- ================= SERVICIOS ================= -->
 <!-- Cada situación precarga el formulario y el mensaje de WhatsApp. "Qué hacemos" abre el panel lateral. -->
-<section id="servicios" class="border-b border-taupe bg-champagne py-20 lg:py-28">
+<section id="servicios" class="svc-wall border-b border-taupe py-20 lg:py-28">
   <div class="wrap">
     <div class="reveal max-w-3xl">
       <p class="section-label">Servicios</p>
@@ -552,14 +552,14 @@
 </section>
 
 <!-- ================= CONTACTO ================= -->
-<section id="consulta" class="bg-ivory py-20 lg:py-28">
+<section id="consulta" class="contact-sky py-20 lg:py-28">
   <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
     <div class="min-w-0">
       <p class="section-label">Contacto</p>
       <h2 class="section-title reveal">Escríbanos</h2>
       <p class="section-lead reveal">La forma más rápida es WhatsApp. Si prefiere, complete el formulario y le respondemos el siguiente día hábil.</p>
 
-      <div class="wa-card reveal mt-10">
+      <div class="wa-card contact-glass reveal mt-10">
         <!-- Conversación de ejemplo. Burbujas adaptadas de Penguin UI (MIT). -->
         <p class="mb-4 font-medium text-sapphire">Ejemplo de conversación</p>
         <div class="iphone" aria-hidden="true">
@@ -613,7 +613,7 @@
         </a>
       </div>
 
-      <dl class="reveal mt-10 border-t border-taupe">
+      <dl class="contact-list contact-glass reveal mt-10">
         <div class="contact-row"><dt>Email</dt><dd><a class="link break-all" href="mailto:malaumann@gmail.com">malaumann@gmail.com</a></dd></div>
         <div class="contact-row"><dt>Atención</dt><dd>Lunes a viernes de 9 a 16 hs<span class="block text-base text-sapphire">WhatsApp recibe mensajes a toda hora.</span></dd></div>
         <!-- La dirección NO se publica. -->
@@ -621,7 +621,7 @@
       </dl>
     </div>
 
-    <div id="formulario" class="reveal scroll-mt-4 min-w-0 self-start rounded-3xl border border-taupe bg-ivory p-5 sm:p-10">
+    <div id="formulario" class="contact-glass reveal scroll-mt-4 min-w-0 self-start p-5 sm:p-10">
       <p class="mb-6 text-sapphire">Los campos marcados como <span class="font-semibold">(opcional)</span> se pueden dejar vacíos.</p>
       <form id="contact-form" class="space-y-6" novalidate>
         <div class="hidden" aria-hidden="true">
