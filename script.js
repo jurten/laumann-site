@@ -361,7 +361,34 @@
     btn.addEventListener("click", function () { openPanel(btn.getAttribute("data-open-panel"), btn); });
   });
 
+  // Conservar los enlaces de situaciones y el acceso por teclado de cada control.
+  document.querySelectorAll(".svc-card").forEach(function (card) {
+    const action = card.querySelector(".svc-more, .btn-primary");
+    if (!action) return;
+    card.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.target.closest("a, button")) return;
+      const selection = window.getSelection();
+      if (selection && !selection.isCollapsed && card.contains(selection.anchorNode)) return;
+      action.click();
+    });
+  });
+
   // ===== TARJETAS DE VIDRIO (isla React) =====
+  document.querySelectorAll(".svc-card, .contact-glass").forEach(function (card) {
+    function light(event) {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+      card.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+      card.classList.add("has-light");
+    }
+    function clearLight() { card.classList.remove("has-light"); }
+    card.addEventListener("pointerenter", light);
+    card.addEventListener("pointermove", light);
+    card.addEventListener("pointerleave", clearLight);
+    card.addEventListener("pointercancel", clearLight);
+  });
+
   // React y el componente de vidrio pesan; se cargan recién cuando Servicios o Contacto se acercan
   // a la pantalla. Sin JS o si falla la carga, las tarjetas quedan con el vidrio de CSS.
   const glassSections = ["servicios", "consulta"].map(id => document.getElementById(id)).filter(Boolean);
