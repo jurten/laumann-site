@@ -378,7 +378,7 @@
       <!-- Inmobiliario -->
       <!-- PENDIENTE: confirmar con el estudio el alcance exacto de los servicios inmobiliarios -->
       <!-- OCULTO por ahora: para volver a mostrarlo, quitar "hidden" de esta tarjeta y de los enlaces a
-           #servicio-inmobiliario (menú, menú móvil y pie), y quitar "md:col-span-2" de la tarjeta "Otro" -->
+           #servicio-inmobiliario (menú, menú móvil y pie), y quitar "svc-card-wide" de la tarjeta "Otro" -->
       <li id="servicio-inmobiliario" hidden class="svc-card reveal scroll-mt-4" style="--d:60ms">
         <div class="svc-art"><img src="/img/inmobiliario.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">Derecho inmobiliario</h3>
@@ -407,11 +407,11 @@
         </div>
       </li>
       <!-- Otro -->
-      <li class="svc-card reveal md:col-span-2" style="--d:120ms">
+      <li class="svc-card svc-card-wide reveal" style="--d:120ms">
         <div class="svc-art"><img src="/img/consulta.webp" width="400" height="400" alt="" loading="lazy"></div>
         <h3 class="svc-card-title">¿No sabe cómo se llama su trámite?</h3>
-        <p class="svc-card-text mb-7">No hace falta. Cuéntenos qué le pasa con sus palabras y le decimos por dónde empezar.</p>
-        <a href="#formulario" data-tramite="Otro" class="btn-primary mt-auto self-start">Contarnos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <p class="svc-card-text">No hace falta. Cuéntenos qué le pasa con sus palabras y le decimos por dónde empezar.</p>
+        <a href="#formulario" data-tramite="Otro" class="btn-primary">Contarnos su caso <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </li>
     </ul>
   </div>
