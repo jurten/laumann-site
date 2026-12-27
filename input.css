@@ -379,6 +379,7 @@
      con luz puntual bajo el cursor. */
   .svc-card {
     --inset: clamp(1.25rem, 2.25vw, 2rem);
+    --svc-shadow: 0 2px 6px rgb(30 30 28 / 0.08), 0 18px 40px -16px rgb(30 30 28 / 0.32);
     @apply relative flex flex-col overflow-hidden;
     border-radius: 2.25rem;
     padding: 0 var(--inset) var(--inset);
@@ -398,8 +399,7 @@
       inset 0 1px 1px rgb(255 255 255 / 0.55),
       inset 0 0 22px rgb(255 255 255 / 0.22),
       inset 0 -10px 24px -14px rgb(255 255 255 / 0.35),
-      0 2px 6px rgb(30 30 28 / 0.08),
-      0 18px 40px -16px rgb(30 30 28 / 0.32);
+      var(--svc-shadow);
   }
   /* La luz queda entre el vidrio y el contenido, incluso antes de cargar React. */
   .svc-card:not(.is-glass)::before, .svc-glass::before, .contact-glass::after {
@@ -431,7 +431,7 @@
     isolation: auto;
   }
   .svc-glass {
-    box-shadow: 0 2px 6px rgb(30 30 28 / 0.08), 0 18px 40px -16px rgb(30 30 28 / 0.32);
+    box-shadow: var(--svc-shadow);
     @apply flex flex-1 flex-col;
     background: linear-gradient(160deg, rgb(255 255 255 / 0.48), rgb(255 255 255 / 0.32) 45%, rgb(255 255 255 / 0.4));
   }
@@ -439,6 +439,18 @@
   .svc-card .svc-card-text, .svc-card .svc-more { color: var(--color-navy); }
   .js .svc-card { cursor: pointer; }
   .svc-card:hover .svc-more { text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .svc-card, .svc-glass {
+      transition: translate 260ms, scale 260ms, box-shadow 260ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .svc-card:hover {
+      /* Mantener el borde inferior bajo el cursor sin interferir con el transform de entrada. */
+      translate: 0 -1%;
+      scale: 1.02;
+      --svc-shadow: 0 4px 10px rgb(30 30 28 / 0.12), 0 26px 48px -16px rgb(30 30 28 / 0.42);
+    }
+  }
   .svc-body {
     @apply relative flex flex-1 flex-col;
     z-index: 1;
